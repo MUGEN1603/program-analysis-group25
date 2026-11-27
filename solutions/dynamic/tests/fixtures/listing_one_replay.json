@@ -1,0 +1,22 @@
+{
+  "schema": "scalar-leaf-trial-v1",
+  "runner": "controlled-listing-one",
+  "trial": {
+    "revision": "Rev0",
+    "entry": "ListingOne.caller:(I)I",
+    "arguments": [1],
+    "outcome": 2,
+    "entry_path": [0, 1, 4, 5, 6, 7, 8, 9, 10],
+    "calls": [
+      {
+        "site": 6,
+        "callee": "ListingOne.helper:(I)I",
+        "arguments": [1],
+        "returned": {"value": 5, "steps": 5}
+      }
+    ]
+  },
+  "edited_leaf": "ListingOne.helper:(I)I",
+  "new_revision": "Rev1",
+  "decision": {"action": "rerun", "reason": "Return changed from 5 to 1", "call_index": 0}
+}

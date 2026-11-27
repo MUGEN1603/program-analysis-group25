@@ -1,87 +1,153 @@
+import operator
 import random
 import sys
+
+from recorded_calls import int_arguments
+from scalar_execution import CallTrace, ScalarBytecode, ScalarExecution
 
 import jpamb
 import jvm
 import jvm.state as jvmc
 
 
+def int32(value: int) -> int:
+    return (value + (1 << 31)) % (1 << 32) - (1 << 31)
+
+
 def binary(op, v1: int, v2: int) -> int | str:
     match op:
-        case jvm.BinaryOpr.Div:
-            try:
-                return v1 // v2
-            except ZeroDivisionError:
+        case jvm.BinaryOpr.Add:
+            return int32(v1 + v2)
+        case jvm.BinaryOpr.Sub:
+            return int32(v1 - v2)
+        case jvm.BinaryOpr.Mul:
+            return int32(v1 * v2)
+        case jvm.BinaryOpr.Div | jvm.BinaryOpr.Rem:
+            if v2 == 0:
                 return "divide by zero"
-        case a:
+            quotient = abs(v1) // abs(v2)
+            if (v1 < 0) != (v2 < 0):
+                quotient = -quotient
+            if op == jvm.BinaryOpr.Div:
+                return int32(quotient)
+            return v1 - quotient * v2
+        case _:
             raise NotImplementedError(f"Unhandled binary {op!r}")
 
 
+_COMPARISONS = {
+    jvm.CmpOpr.Eq: operator.eq,
+    jvm.CmpOpr.Ne: operator.ne,
+    jvm.CmpOpr.Lt: operator.lt,
+    jvm.CmpOpr.Le: operator.le,
+    jvm.CmpOpr.Gt: operator.gt,
+    jvm.CmpOpr.Ge: operator.ge,
+}
+
+
 def compare(op, v1: int, v2: int) -> bool:
-    match op:
-        case jvm.CmpOpr.Eq:
-            return v1 == v2
-        case _:
-            raise NotImplementedError(f"Unhandled comparation {op!r}")
+    return _COMPARISONS[op](v1, v2)
 
 
-def step(bc: jpamb.Bytecode, state: jvmc.State) -> tuple[jvmc.PC, jvmc.State | str]:
-    assert isinstance(state, jvmc.State), f"expected state but got {state}"
+def integer(value: jvmc.StackValue) -> int:
+    if not isinstance(value, jvmc.StackInt):
+        raise NotImplementedError(f"Expected an integer operand, received {value!r}")
+    return value.value
+
+
+_ASSERTION = jvm.ClassName("java.lang.AssertionError")
+_ASSERTION_INIT = jvm.AbsMethodID.decode("java.lang.AssertionError.<init>:()V")
+
+
+def is_assertion(heap: jvmc.Heap, value: jvmc.StackValue) -> bool:
+    if not isinstance(value, jvmc.StackReference) or value.value == 0:
+        return False
+    obj = heap[value]
+    return isinstance(obj, jvmc.HeapObject) and obj.classname == _ASSERTION
+
+
+def step(
+    bc: jpamb.Bytecode, state: jvmc.State, *, trace: CallTrace | None = None
+) -> tuple[jvmc.PC, jvmc.State | str]:
     frame = state.frames.peek()
     pc = frame.pc
     opr = bc[pc]
-    output = state
-    print(f"Stepping {pc}:\n > {opr}", file=sys.stderr)
+    if trace is None:
+        print(f"Stepping {pc}:\n > {opr}", file=sys.stderr)
     match opr:
-        case jvm.Push(type=t, value=v):
-            if t is jvm.Int():
-                frame.stack.push(jvmc.StackInt(v))
-            else:
-                raise NotImplementedError("Error")
-            frame.pc += 1
-
+        case jvm.Push(type=jvm.Int(), value=v):
+            frame.stack.push(jvmc.StackInt(v))
+        case jvm.Load(type=jvm.Int(), index=i):
+            frame.stack.push(frame.locals[i])
+        case jvm.Store(type=jvm.Int(), index=i):
+            frame.locals[i] = frame.stack.pop()
+        case jvm.Incr(index=i, amount=n):
+            frame.locals[i] = jvmc.StackInt(int32(integer(frame.locals[i]) + n))
         case jvm.Binary(type=jvm.Int(), operant=op):
-            v2, v1 = frame.stack.pop(), frame.stack.pop()
-            assert isinstance(v1, jvmc.StackInt), f"expected int, but got {v1}"
-            assert isinstance(v2, jvmc.StackInt), f"expected int, but got {v2}"
-
-            value = binary(op, v1.value, v2.value)
-
+            right = integer(frame.stack.pop())
+            value = binary(op, integer(frame.stack.pop()), right)
             if isinstance(value, str):
-                output = value
-            else:
-                frame.stack.push(jvmc.StackInt(value))
-                frame.pc += 1
-
-        case jvm.Return(type=t):
-            if t is not None:
-                raise NotImplementedError("Still to be done")
-
-            state.frames.pop()
-
-            if state.frames:
-                raise NotImplementedError("Still to be done")
-            else:
-                output = "ok"
-
-        case jvm.Get(static=True, field=field):
-            # Hack - Only handle the assertion case
-            assert field.extension.name == "$assertionsDisabled"
-
-            # Hack - Assuming assertions are never disabled
-            frame.stack.push(jvmc.StackInt(0))
+                return pc, value
+            frame.stack.push(jvmc.StackInt(value))
+        case jvm.If(condition=op, target=target) | jvm.Ifz(condition=op, target=target):
+            right = integer(frame.stack.pop()) if isinstance(opr, jvm.If) else 0
+            left = integer(frame.stack.pop())
+            if compare(op, left, right):
+                frame.pc = pc % target
+                return pc, state
+        case jvm.Goto(target=target):
+            frame.pc = pc % target
+            return pc, state
+        case jvm.InvokeStatic(method=method):
+            if any(
+                t != jvm.Int() for t in method.extension.params
+            ) or method.extension.return_type not in (None, jvm.Int()):
+                raise NotImplementedError(f"Unsupported static call signature {method}")
+            callee = jvmc.Frame.from_method(bc.getmethod(method))
+            count = len(method.extension.params)
+            args = tuple(reversed([integer(frame.stack.pop()) for _ in range(count)]))
+            for i, arg in enumerate(args):
+                callee.locals[i] = jvmc.StackInt(arg)
             frame.pc += 1
-
-        case jvm.New(classname=jvm.ClassName("java.lang.AssertionError")):
-            # Hack -- if we create an assertion error, we probably also throw it.
-            output = "assertion error"
-
-        case a:
-            raise NotImplementedError(a.help())
-
-    assert isinstance(output, (jvmc.State, str))
-
-    return pc, output
+            state.frames.push(callee)
+            if trace is not None:
+                trace.enter(pc.offset, method, args)
+            return pc, state
+        case jvm.Return(type=t) if t in (None, jvm.Int()):
+            value = integer(frame.stack.pop()) if t is not None else None
+            state.frames.pop()
+            if not state.frames:
+                if trace is not None:
+                    trace.root_value = value
+                return pc, "ok"
+            if value is not None:
+                state.frames.peek().stack.push(jvmc.StackInt(value))
+            if trace is not None:
+                trace.finish_call(value)
+            return pc, state
+        case jvm.Get(static=True, field=field) if (
+            field.extension.name == "$assertionsDisabled"
+            and field.extension.type == jvm.Boolean()
+        ):
+            frame.stack.push(jvmc.StackInt(0))
+        case jvm.New(classname=name) if name == _ASSERTION:
+            frame.stack.push(state.heap.new(jvmc.HeapObject(name, {})))
+        case jvm.Dup(words=1):
+            value = frame.stack.pop()
+            frame.stack.push(value).push(value)
+        case jvm.InvokeSpecial(method=method) if method == _ASSERTION_INIT:
+            receiver = frame.stack.pop()
+            if not is_assertion(state.heap, receiver):
+                raise NotImplementedError("Unsupported assertion constructor receiver")
+        case jvm.Throw():
+            receiver = frame.stack.pop()
+            if is_assertion(state.heap, receiver):
+                return pc, "assertion error"
+            raise NotImplementedError("Unsupported thrown object")
+        case _:
+            raise NotImplementedError(f"Unsupported instruction {opr!r}")
+    frame.pc += 1
+    return pc, state
 
 
 def initial(bc: jpamb.Bytecode, methodid: jvm.AbsMethodID, input: jpamb.Input):
@@ -112,6 +178,56 @@ def initial(bc: jpamb.Bytecode, methodid: jvm.AbsMethodID, input: jpamb.Input):
                 )
 
     return state
+
+
+def execute_scalar(
+    bc: ScalarBytecode, entry: jvm.AbsMethodID, arguments: tuple[int, ...], limit: int
+) -> ScalarExecution:
+    """Execute supplied inputs with assertions enabled and one global instruction limit."""
+    if not isinstance(bc, ScalarBytecode):
+        raise TypeError("Scalar execution requires a checked ScalarBytecode snapshot")
+    args = int_arguments(arguments)
+    if len(args) != len(entry.extension.params):
+        raise ValueError(f"Wrong number of arguments for {entry}")
+    if type(limit) is not int or limit < 0:
+        raise ValueError("Instruction limit must be a nonnegative integer")
+    trace = CallTrace()
+    outcome: int | str = "step limit reached"
+    diagnostic = None
+    location = entry.encode()
+    try:
+        state = initial(bc, entry, jpamb.Input([jpamb.case.Int(a) for a in args]))
+        for _ in range(limit):
+            pc = state.frames.peek().pc
+            location = pc.encode()
+            if not trace.active:
+                trace.entry_path.append(pc.offset)
+            trace.steps += 1
+            _, after = step(bc, state, trace=trace)
+            if isinstance(after, str):
+                if after == "ok":
+                    assert trace.root_value is not None
+                    outcome = trace.root_value
+                else:
+                    outcome = after
+                    while trace.active:
+                        trace.finish_call(outcome)
+                break
+            state = after
+    except NotImplementedError as exc:
+        outcome = "unsupported"
+        diagnostic = f"{location}: {exc}"
+    return ScalarExecution(
+        bc.revision,
+        entry.encode(),
+        args,
+        limit,
+        trace.steps,
+        outcome,
+        tuple(trace.entry_path),
+        tuple(trace.calls),
+        diagnostic,
+    )
 
 
 def interpret():
@@ -146,7 +262,7 @@ def fuzz_input(rand: random.Random, methodid: jvm.AbsMethodID) -> jpamb.case.Inp
     for p in methodid.extension.params:
         match p:
             case jvm.Int():
-                input.append(jpamb.case.Int(rand.randint(-(1 << 31), 1 << 31)))
+                input.append(jpamb.case.Int(rand.randint(-(1 << 31), (1 << 31) - 1)))
             case jvm.Boolean():
                 input.append(jpamb.case.Boolean(1 == rand.randint(0, 1)))
             case a:
