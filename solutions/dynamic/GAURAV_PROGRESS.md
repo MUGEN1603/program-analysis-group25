@@ -1,5 +1,7 @@
 # Gaurav Pandey · Dynamic analysis progress
 
+The 27 November integration results and reproduction command are available in the [independent coding handoff](INDEPENDENT_HANDOFF.md).
+
 18 November 2026. Team checkout at `957d2e6`. All changes are local and uncommitted. The work folder is `program-analysis-group25/solutions/dynamic/`.
 
 The first milestone established the replay rule on a controlled Listing 1 fixture. This milestone connects that rule to the team's decoded JVM bytecode. Four pagination methods now run on supplied inputs with a shared instruction budget. The executor records the outer input, actual callee arguments, call sites, parent invocations, return values and exceptions. The main outstanding deliverable is the coverage-guided campaign that chooses the next input and decides reuse across **all** trials of an eligible caller.
