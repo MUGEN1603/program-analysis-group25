@@ -153,7 +153,7 @@ def _decide(key, mode, record, old, new, config, changes, changed, affected):
     if key in old.unsupported:
         return Decision("rerun", "Previously unsupported dependencies", fallback=True)
     if key not in affected:
-        if old.identity != new.identity and any(
+        if old.physical != new.physical and any(
             t.execution.outcome == "unsupported" for t in record.trials
         ):
             return Decision(

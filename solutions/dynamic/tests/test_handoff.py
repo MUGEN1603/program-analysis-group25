@@ -215,3 +215,35 @@ def test_exported_trace_bundle_can_be_loaded_for_the_next_edit():
             len(t.execution.calls) > 1 for r in records.values() for t in r.trials
         )
         assert any(t.execution.calls == () for r in records.values() for t in r.trials)
+
+
+def test_all_twenty_methods_use_matching_nullable_input_domains():
+    env = dict(
+        os.environ,
+        PYTHONPATH=os.environ["PYTHONPATH"]
+        + os.pathsep
+        + str(ROOT / "solutions/incremental/src"),
+    )
+    report = json.loads(
+        subprocess.check_output(
+            [
+                sys.executable,
+                "-m",
+                "campaign_experiment",
+                "pagination",
+                "--policy",
+                "potential",
+                "--all-team-entries",
+            ],
+            env=env,
+            cwd=ROOT,
+            text=True,
+        )
+    )
+    assert len(report["selected"]) == 20
+    assert not report["discrepancies"]
+    for method in ("lcmOf:([I)I", "prefixSums:([I)[I", "rangeSum:([III)I"):
+        key = "jpamb.cases.Incremental." + method
+        assert "null pointer" in report["static"]["new"][key]["outcomes"]
+        assert report["outcomes"][key]["null pointer"] == "confirmed"
+    assert not any(mode["mismatches"] for mode in report["modes"].values())

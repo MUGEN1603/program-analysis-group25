@@ -10,6 +10,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
+from array_values import INT_ARRAY
 from campaign import Config, run_campaign
 from campaign_io import decode_records, encode_records
 from hybrid import update
@@ -38,6 +39,14 @@ def static_reference(view, entries):
                 ai = AbstractInterpreter.initial(
                     view.bytecode, method, None, SignInterval
                 )
+                # The JPAMB CLI starts reference parameters non-null. Campaign
+                # inputs include null, so widen each entry array before stepping.
+                pc = ai.worklist[0]
+                state = ai.states[pc]
+                for i, parameter in enumerate(method.extension.params):
+                    if parameter == INT_ARRAY:
+                        state = state.store(i, Ref(True, state.locals[i].length))
+                ai.states[pc] = state
                 outcomes = set()
                 for _ in range(100_000):
                     if not ai.worklist:
@@ -201,6 +210,7 @@ def compare(
         "implementation_sha": git.stdout.strip() or None,
         "config": asdict(config),
         "policy": policy,
+        "array_input_domain": "nullable int[]",
         "old_revision": old.identity,
         "new_revision": new.identity,
         "graph_to_behaviour_time_ratio": modes["graph"]["elapsed_ns"]
@@ -260,6 +270,11 @@ def main():
     demo = commands.add_parser(
         "pagination", help="change the default page size from 10 to 11"
     )
+    demo.add_argument(
+        "--all-team-entries",
+        action="store_true",
+        help="select all 20 team Rev0 methods",
+    )
     demo.add_argument("--edit", choices=["default", "boundary"], default="default")
     files = commands.add_parser("compare", help="compare complete JVM2JSON folders")
     files.add_argument("before", type=Path)
@@ -315,6 +330,13 @@ def main():
                     "gcd:(II)I",
                 )
             }
+            if args.all_team_entries:
+                team = Snapshot.load(before, old_rev)
+                entries = {
+                    key
+                    for key, physical in team.physical.items()
+                    if "Rev0:" in physical
+                }
             edit = (
                 "pagination-default-10-to-11"
                 if args.edit == "default"

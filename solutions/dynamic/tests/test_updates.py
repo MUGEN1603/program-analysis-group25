@@ -258,3 +258,18 @@ def test_repeated_calls_use_the_second_distinct_operand(tmp_path):
     assert (decision.action, decision.call) == ("rerun", 1)
     assert [r.arguments for r in decision.replays] == [(10,), (10,), (0,), (0,)]
     assert result.records[COUNT] == run(new, COUNT, cfg)
+
+
+def test_unrelated_array_allocation_limit_preserves_identical_physical_diagnostic(
+    pagination,
+):
+    from hybrid import update
+
+    old, new = pagination
+    key = PREFIX + "makeBuckets:(I)[I"
+    cfg = Config(51, 5, 200)
+    saved = run_campaign(old, key, cfg)
+    assert saved.trials[-1].execution.outcome == "unsupported"
+    result = update(old, new, {key: saved}, {key}, cfg, "graph")
+    assert result.decisions[key].action == "reuse"
+    assert result.records[key] == run_campaign(new, key, cfg)
