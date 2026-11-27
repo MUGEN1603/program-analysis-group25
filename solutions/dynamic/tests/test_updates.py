@@ -194,3 +194,67 @@ def test_two_edits_refresh_dependencies(tmp_path):
     assert two.decisions[COUNT].action == "rerun"
     assert two.records[COUNT] == runner(second, COUNT, config)
     assert two.records[COUNT].trials[0].execution.outcome == 19
+
+
+@pytest.mark.parametrize("mode", ["cost", "exception", "cutoff"])
+def test_scalar_reruns_on_changed_cost_or_inconclusive_observation(tmp_path, mode):
+    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    old = make_snapshot(tmp_path, "old-cost", raw)
+    leaf = next(m for m in raw["methods"] if m["name"] == "pageSizeRev0")
+    ops = leaf["code"]["bytecode"]
+    # Add a goto on the reached path. Values and entry coverage in pageCount agree.
+    if mode == "cost":
+        end = dict(ops[-1], offset=ops[-1]["offset"] + 1)
+        ops[-1] = {"offset": ops[-1]["offset"], "opr": "goto", "target": len(ops)}
+        ops.append(end)
+    else:
+        ops[2]["value"]["value"] = 11
+    new = make_snapshot(tmp_path, "new-cost", raw)
+    args = (-1, 10) if mode == "exception" else (95, 10)
+    cfg = Config(19, 1, 10 if mode == "cutoff" else 200)
+    run = scripted([args], [])
+    saved = {COUNT: run(old, COUNT, cfg)}
+    from hybrid import update
+
+    result = update(old, new, saved, {COUNT}, cfg, "behaviour", runner=run)
+    assert result.decisions[COUNT].action == "rerun"
+    assert result.decisions[COUNT].complete == (mode != "cutoff")
+    assert result.records[COUNT] == run(new, COUNT, cfg)
+    if mode == "cost":
+        assert "cost changed" in result.decisions[COUNT].reason
+
+
+def test_repeated_calls_use_the_second_distinct_operand(tmp_path):
+    import copy
+
+    from hybrid import update
+
+    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    count = next(m for m in raw["methods"] if m["name"] == "pageCountRev0")
+    leaf_call = copy.deepcopy(count["code"]["bytecode"][9])
+    count["code"]["bytecode"] = [
+        dict(op, offset=i)
+        for i, op in enumerate(
+            [
+                {"opr": "load", "index": 0, "type": "int"},
+                leaf_call,
+                {"opr": "load", "index": 1, "type": "int"},
+                leaf_call,
+                {"opr": "binary", "type": "int", "operant": "add"},
+                {"opr": "return", "type": "int"},
+            ]
+        )
+    ]
+    old = make_snapshot(tmp_path, "repeated-before", raw)
+    leaf = next(m for m in raw["methods"] if m["name"] == "pageSizeRev0")
+    leaf["code"]["bytecode"][2]["value"]["value"] = 11
+    new = make_snapshot(tmp_path, "repeated-after", raw)
+    run = scripted([(10, 0)], [])
+    cfg = Config(3, 1, 200)
+    result = update(
+        old, new, {COUNT: run(old, COUNT, cfg)}, {COUNT}, cfg, "behaviour", runner=run
+    )
+    decision = result.decisions[COUNT]
+    assert (decision.action, decision.call) == ("rerun", 1)
+    assert [r.arguments for r in decision.replays] == [(10,), (10,), (0,), (0,)]
+    assert result.records[COUNT] == run(new, COUNT, cfg)

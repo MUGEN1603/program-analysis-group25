@@ -36,19 +36,25 @@ def test_cross_process_records_are_identical(tmp_path):
     folder = tmp_path / "classes"
     folder.mkdir()
     (folder / "Incremental.json").write_bytes((ROOT / CLASS_FILE).read_bytes())
-    program = """
-import json, sys
-from dataclasses import asdict
-from pathlib import Path
-from invalidation import Snapshot
-from campaign import Config, run_campaign
-view = Snapshot.load(Path(sys.argv[1]), 0)
-print(json.dumps({k: asdict(run_campaign(view, k, Config(91, 31, 150))) for k in sys.argv[2:]}, sort_keys=True))
-"""
 
     def record(methods, hashseed):
         return subprocess.check_output(
-            [sys.executable, "-c", program, str(folder), *methods],
+            [
+                sys.executable,
+                "-m",
+                "campaign_experiment",
+                "fresh",
+                str(folder),
+                "--revision",
+                "0",
+                "--attempts",
+                "31",
+                "--seed",
+                "91",
+                "--limit",
+                "150",
+                *methods,
+            ],
             env={**os.environ, "PYTHONHASHSEED": hashseed},
         )
 
@@ -113,3 +119,22 @@ def test_boolean_and_void_against_jvm():
         assert result.arguments == args
         if method.endswith("(Z)V"):
             assert type(result.calls[0].arguments[0]) is bool
+
+
+def test_analysis_cli_uses_logical_seed_for_revision_entries(monkeypatch, capsys):
+    import campaign
+    import dynamic
+
+    calls = []
+    run = campaign.run_campaign
+
+    def record(view, key, cfg):
+        calls.append((key, view.physical[key]))
+        return run(view, key, cfg)
+
+    monkeypatch.setattr(campaign, "run_campaign", record)
+    monkeypatch.chdir(ROOT)
+    physical = SIZE.replace("pageSize:", "pageSizeRev0:")
+    monkeypatch.setattr(sys, "argv", ["dynamic-analysis", physical])
+    dynamic.analyse()
+    assert calls == [(SIZE, physical)]

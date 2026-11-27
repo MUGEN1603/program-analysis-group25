@@ -148,3 +148,70 @@ def test_storage_round_trip_preserves_evidence_across_updates(pagination):
     del payload[COUNT]["trials"]
     recovered = decode_records(json.dumps(payload))
     assert set(recovered) == PAGINATION - {SIZE, COUNT}
+
+
+def test_cli_rejects_unknown_selected_entry(tmp_path):
+    folder = ROOT / "solutions/dynamic/tests/fixtures/listing_one"
+    cmd = [
+        sys.executable,
+        "-m",
+        "campaign_experiment",
+        "compare",
+        str(folder),
+        str(folder),
+        "--entry",
+        "Typo.nope:()V",
+    ]
+    result = subprocess.run(cmd, capture_output=True, text=True, check=False)
+    assert result.returncode != 0 and "Unknown selected" in result.stderr
+
+
+def test_boundary_restructure_reuses_reached_page_count_campaign():
+    report = json.loads(
+        subprocess.check_output(
+            [
+                sys.executable,
+                "-m",
+                "campaign_experiment",
+                "pagination",
+                "--edit",
+                "boundary",
+                "--attempts",
+                "2",
+            ],
+            cwd=ROOT,
+            text=True,
+        )
+    )
+    assert report["edit"] == "pagination-equivalent-upper-bound"
+    assert report["modes"]["behaviour"]["mismatches"] == []
+    decision = report["modes"]["behaviour"]["decisions"][COUNT]
+    assert decision["action"] == "reuse" and len(decision["replays"]) == 4
+    assert report["modes"]["graph"]["counts"]["campaigns_rerun"] == 4
+
+
+def test_exported_trace_bundle_can_be_loaded_for_the_next_edit():
+    from campaign_io import decode_records
+
+    report = json.loads(
+        subprocess.check_output(
+            [
+                sys.executable,
+                "-m",
+                "campaign_experiment",
+                "pagination",
+                "--attempts",
+                "7",
+                "--traces",
+            ],
+            cwd=ROOT,
+            text=True,
+        )
+    )
+    for field in ("old_campaigns", "campaigns"):
+        records = decode_records(json.dumps(report[field]))
+        assert set(records) == set(report["selected"])
+        assert any(
+            len(t.execution.calls) > 1 for r in records.values() for t in r.trials
+        )
+        assert any(t.execution.calls == () for r in records.values() for t in r.trials)

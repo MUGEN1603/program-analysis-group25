@@ -8,13 +8,14 @@ from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
 
+from array_values import INT_ARRAY, IntArray, supports_signature
 from dynamic import execute_scalar, int32
 from invalidation import Snapshot
 from scalar_execution import ScalarExecution
 
 import jvm
 
-SCHEMA = 1
+SCHEMA = 2
 BOUNDARIES = (0, 1, -1, -(2**31), 2**31 - 1)
 INCONCLUSIVE = {"step limit reached", "unsupported"}
 
@@ -27,6 +28,9 @@ def engine_identity() -> str:
         here / f
         for f in (
             "campaign.py",
+            "array_values.py",
+            "hybrid.py",
+            "campaign_io.py",
             "dynamic.py",
             "scalar_execution.py",
             "recorded_calls.py",
@@ -91,11 +95,20 @@ class Campaign:
         )
 
 
-def supports_signature(method):
-    scalar = (jvm.Int(), jvm.Boolean())
-    return all(
-        p in scalar for p in method.extension.params
-    ) and method.extension.return_type in (*scalar, None)
+def _starting_input(params, index):
+    n = BOUNDARIES[index]
+    array_seeds = (None, (), (0,), (-1, 1), (0, 1, 2))
+    array = array_seeds[index]
+    args = []
+    for param in params:
+        if param == INT_ARRAY:
+            # Seed aliasing if there are multiple array parameters.
+            args.append(IntArray(0 if array is None else 1, array or ()))
+        elif param == jvm.Boolean():
+            args.append(bool(n & 1))
+        else:
+            args.append(n)
+    return tuple(args)
 
 
 def _mutate(arguments, rand):
@@ -103,7 +116,17 @@ def _mutate(arguments, rand):
     if result:
         for i in rand.sample(range(len(result)), rand.randint(1, len(result))):
             x = result[i]
-            if type(x) is bool:
+            if isinstance(x, IntArray):
+                # A mutation creates a distinct input array or a null reference.
+                values = rand.choice(
+                    (None, (), x.values[:7] + (rand.choice(BOUNDARIES),), x.values[1:])
+                )
+                ref = (
+                    max((a.ref for a in result if isinstance(a, IntArray)), default=0)
+                    + 1
+                )
+                result[i] = IntArray(ref if values is not None else 0, values or ())
+            elif type(x) is bool:
                 result[i] = not x
             else:
                 result[i] = rand.choice(
@@ -113,6 +136,10 @@ def _mutate(arguments, rand):
                         int32(x ^ (1 << rand.randrange(32))),
                     )
                 )
+    refs = {}
+    for i, x in enumerate(result):
+        if isinstance(x, IntArray) and x.ref:
+            result[i] = IntArray(refs.setdefault(x.ref, len(refs) + 1), x.values)
     return tuple(result)
 
 
@@ -130,11 +157,7 @@ def run_campaign(view: Snapshot, entry: str, config: Config) -> Campaign:
     for ordinal in range(config.attempts):
         parent = None
         if ordinal < len(BOUNDARIES) or not corpus:
-            n = BOUNDARIES[ordinal % len(BOUNDARIES)]
-            args = tuple(
-                bool(n & 1) if p == jvm.Boolean() else n
-                for p in physical.extension.params
-            )
+            args = _starting_input(physical.extension.params, ordinal % len(BOUNDARIES))
         else:
             parent = rand.choice(corpus)
             args = _mutate(trials[parent].execution.arguments, rand)

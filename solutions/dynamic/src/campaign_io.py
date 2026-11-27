@@ -4,8 +4,14 @@ import hashlib
 import json
 from dataclasses import asdict
 
+from array_values import IntArray
 from campaign import SCHEMA, Campaign, Config, Trial
-from scalar_execution import Invocation, ScalarExecution
+from scalar_execution import (
+    ArrayExecution,
+    ArrayInvocation,
+    Invocation,
+    ScalarExecution,
+)
 
 
 def _checksum(payload):
@@ -20,6 +26,22 @@ def encode_records(records):
         data = asdict(record)
         payload[key] = {**data, "checksum": _checksum(data)}
     return json.dumps(payload, sort_keys=True, separators=(",", ":"))
+
+
+def _value(data):
+    return (
+        IntArray(data["ref"], tuple(data["values"])) if isinstance(data, dict) else data
+    )
+
+
+def _observation(data, scalar, array):
+    data["arguments"] = tuple(_value(a) for a in data["arguments"])
+    data["outcome"] = _value(data["outcome"])
+    if "arguments_after" in data:
+        if data["arguments_after"] is not None:
+            data["arguments_after"] = tuple(_value(a) for a in data["arguments_after"])
+        return array(**data)
+    return scalar(**data)
 
 
 def decode_records(text):
@@ -41,9 +63,8 @@ def decode_records(text):
             for trial in data["trials"]:
                 ex = trial["execution"]
                 ex["entry_path"] = tuple(ex["entry_path"])
-                ex["arguments"] = tuple(ex["arguments"])
                 ex["calls"] = tuple(
-                    Invocation(**{**call, "arguments": tuple(call["arguments"])})
+                    _observation(call, Invocation, ArrayInvocation)
                     for call in ex["calls"]
                 )
                 trials.append(
@@ -51,7 +72,7 @@ def decode_records(text):
                         trial["ordinal"],
                         trial["parent"],
                         tuple(trial["new_coverage"]),
-                        ScalarExecution(**ex),
+                        _observation(ex, ScalarExecution, ArrayExecution),
                     )
                 )
             records[key] = Campaign(

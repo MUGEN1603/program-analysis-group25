@@ -1,9 +1,17 @@
 import operator
 import random
+import re
 import sys
 
-from recorded_calls import int_arguments
-from scalar_execution import CallTrace, ScalarBytecode, ScalarExecution
+from array_values import (
+    MAX_ARRAY_CELLS,
+    IntArray,
+    arguments_after,
+    initialize_arguments,
+    observe,
+    supports_signature,
+)
+from scalar_execution import ArrayExecution, CallTrace, ScalarBytecode, ScalarExecution
 
 import jpamb
 import jvm
@@ -77,9 +85,11 @@ def step(
     match opr:
         case jvm.Push(type=jvm.Int(), value=v):
             frame.stack.push(jvmc.StackInt(v))
-        case jvm.Load(type=jvm.Int(), index=i):
+        case jvm.Push(type=jvm.Reference(), value=0):
+            frame.stack.push(jvmc.StackReference(0))
+        case jvm.Load(type=jvm.Int() | jvm.Reference(), index=i):
             frame.stack.push(frame.locals[i])
-        case jvm.Store(type=jvm.Int(), index=i):
+        case jvm.Store(type=jvm.Int() | jvm.Reference(), index=i):
             frame.locals[i] = frame.stack.pop()
         case jvm.Incr(index=i, amount=n):
             frame.locals[i] = jvmc.StackInt(int32(integer(frame.locals[i]) + n))
@@ -99,37 +109,76 @@ def step(
             frame.pc = pc % target
             return pc, state
         case jvm.InvokeStatic(method=method):
-            if any(
-                t not in (jvm.Int(), jvm.Boolean()) for t in method.extension.params
-            ) or method.extension.return_type not in (None, jvm.Int(), jvm.Boolean()):
+            if not supports_signature(method):
                 raise NotImplementedError(f"Unsupported static call signature {method}")
             callee = jvmc.Frame.from_method(bc.getmethod(method))
-            count = len(method.extension.params)
-            args = tuple(reversed([integer(frame.stack.pop()) for _ in range(count)]))
-            for i, arg in enumerate(args):
-                callee.locals[i] = jvmc.StackInt(arg)
+            params = method.extension.params
+            operands = tuple(reversed([frame.stack.pop() for _ in params]))
+            for i, operand in enumerate(operands):
+                callee.locals[i] = operand
             frame.pc += 1
             state.frames.push(callee)
             if trace is not None:
-                typed = tuple(
-                    bool(a & 1) if t == jvm.Boolean() else a
-                    for a, t in zip(args, method.extension.params, strict=True)
+                args = tuple(
+                    observe(state.heap, v, t)
+                    for v, t in zip(operands, params, strict=True)
                 )
-                trace.enter(pc.offset, method, typed)
+                trace.enter(pc.offset, method, args)
             return pc, state
-        case jvm.Return(type=t) if t in (None, jvm.Int()):
-            value = integer(frame.stack.pop()) if t is not None else None
-            if value is not None and pc.method.extension.return_type == jvm.Boolean():
-                value = bool(value & 1)
+        case jvm.NewArray(type=jvm.Int(), dim=1):
+            size = integer(frame.stack.pop())
+            if size < 0:
+                return pc, "negative array size"
+            if size + (trace.allocated_cells if trace else 0) > MAX_ARRAY_CELLS:
+                raise NotImplementedError("Bounded array allocation limit exceeded")
+            if trace is not None:
+                trace.allocated_cells += size
+            frame.stack.push(state.heap.new(jvmc.HeapArray(jvm.Int(), [0] * size)))
+        case (
+            jvm.ArrayLength()
+            | jvm.ArrayLoad(type=jvm.Int())
+            | jvm.ArrayStore(type=jvm.Int())
+        ):
+            store = isinstance(opr, jvm.ArrayStore)
+            value = integer(frame.stack.pop()) if store else None
+            index = (
+                None if isinstance(opr, jvm.ArrayLength) else integer(frame.stack.pop())
+            )
+            ref = frame.stack.pop()
+            if not isinstance(ref, jvmc.StackReference):
+                raise NotImplementedError("Expected an array reference")
+            if ref.value == 0:
+                return pc, "null pointer"
+            array = state.heap[ref]
+            if not isinstance(array, jvmc.HeapArray) or array.contains != jvm.Int():
+                raise NotImplementedError("Only int arrays are supported")
+            if index is None:
+                frame.stack.push(jvmc.StackInt(len(array.values)))
+            elif index < 0 or index >= len(array.values):
+                return pc, "out of bounds"
+            elif store:
+                array.values[index] = value
+            else:
+                frame.stack.push(jvmc.StackInt(array.values[index]))
+        case jvm.Return(type=t) if t in (None, jvm.Int(), jvm.Reference()):
+            operand = frame.stack.pop() if t is not None else None
+            declared = pc.method.extension.return_type
+            if declared == jvm.Boolean():
+                operand = jvmc.StackInt(integer(operand) & 1)
+            value = (
+                observe(state.heap, operand, declared)
+                if trace and operand is not None
+                else None
+            )
             state.frames.pop()
             if not state.frames:
                 if trace is not None:
                     trace.root_value = value
                 return pc, "ok"
-            if value is not None:
-                state.frames.peek().stack.push(jvmc.StackInt(int(value)))
+            if operand is not None:
+                state.frames.peek().stack.push(operand)
             if trace is not None:
-                trace.finish_call(value)
+                trace.finish_call(value, state.heap)
             return pc, state
         case jvm.Get(static=True, field=field) if (
             field.extension.name == "$assertionsDisabled"
@@ -187,7 +236,10 @@ def initial(bc: jpamb.Bytecode, methodid: jvm.AbsMethodID, input: jpamb.Input):
 
 
 def execute_scalar(
-    bc: ScalarBytecode, entry: jvm.AbsMethodID, arguments: tuple[int, ...], limit: int
+    bc: ScalarBytecode,
+    entry: jvm.AbsMethodID,
+    arguments: tuple[int | bool | IntArray, ...],
+    limit: int,
 ) -> ScalarExecution:
     """Execute supplied inputs with assertions enabled and one global instruction limit."""
     if not isinstance(bc, ScalarBytecode):
@@ -198,22 +250,18 @@ def execute_scalar(
     if type(limit) is not int or limit < 0:
         raise ValueError("Instruction limit must be a nonnegative integer")
     trace = CallTrace()
-    outcome: int | str | None = "step limit reached"
+    outcome: int | str | IntArray | None = "step limit reached"
     diagnostic = None
     location = entry.encode()
+    state = None
+    initialized = False
     try:
-        inputs = []
-        for arg, param in zip(args, entry.extension.params, strict=True):
-            if param == jvm.Boolean():
-                if type(arg) is not bool:
-                    raise ValueError("Expected a boolean argument")
-                inputs.append(jpamb.case.Boolean(arg))
-            elif param == jvm.Int():
-                int_arguments((arg,))
-                inputs.append(jpamb.case.Int(arg))
-            else:
-                raise NotImplementedError(f"Unsupported scalar parameter {param}")
-        state = initial(bc, entry, jpamb.Input(tuple(inputs)))
+        frame = jvmc.Frame.from_method(bc.getmethod(entry))
+        state = jvmc.State(jvmc.Heap(), jvmc.CallStack.from_frames([frame]))
+        trace.allocated_cells = initialize_arguments(
+            frame, state.heap, args, entry.extension.params
+        )
+        initialized = True
         for _ in range(limit):
             pc = state.frames.peek().pc
             location = pc.encode()
@@ -227,13 +275,20 @@ def execute_scalar(
                 else:
                     outcome = after
                     while trace.active:
-                        trace.finish_call(outcome)
+                        trace.finish_call(outcome, state.heap)
                 break
             state = after
     except NotImplementedError as exc:
         outcome = "unsupported"
         diagnostic = f"{location}: {exc}"
-    return ScalarExecution(
+    record_type = ScalarExecution
+    extra = {}
+    if any(isinstance(a, IntArray) for a in args):
+        record_type = ArrayExecution
+        extra["arguments_after"] = (
+            arguments_after(state.heap, args) if initialized else None
+        )
+    return record_type(
         bc.revision,
         entry.encode(),
         args,
@@ -243,6 +298,7 @@ def execute_scalar(
         tuple(trace.entry_path),
         tuple(trace.calls),
         diagnostic,
+        **extra,
     )
 
 
@@ -291,15 +347,16 @@ def fuzz_input(rand: random.Random, methodid: jvm.AbsMethodID) -> jpamb.case.Inp
 
 def analyse():
     """Run the same deterministic campaign as the incremental driver."""
-    from campaign import Config, run_campaign, supports_signature
+    from campaign import Config, run_campaign
     from invalidation import Snapshot
 
     entry = jpamb.getmethodid(
         "dynamic", "1.0", "Group 25", ["dynamic", "python"], for_science=True
     )
     suite, _ = jpamb.setup()
-    view = Snapshot.load(suite.decompiled_folder)
-    key = entry.encode()
+    suffix = re.fullmatch(r".+Rev(\d+)", entry.extension.name)
+    view = Snapshot.load(suite.decompiled_folder, int(suffix[1]) if suffix else None)
+    key = view.logical.get(entry.encode())
     campaign = None
     if (
         key in view.methods

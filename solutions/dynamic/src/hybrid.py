@@ -36,6 +36,7 @@ class Decision:
     call: int | None = None
     replays: tuple[Replay, ...] = ()
     complete: bool = False
+    fallback: bool = False
 
 
 @dataclass
@@ -96,6 +97,7 @@ def _check_campaign(record, old, new, leaf, affected):
                 "Caller outcome outside pure integer replay",
                 trial.ordinal,
                 replays=tuple(replays),
+                fallback=True,
             )
         if any(
             call.parent is None and old.logical.get(call.method) in affected - {leaf}
@@ -106,6 +108,7 @@ def _check_campaign(record, old, new, leaf, affected):
                 "Affected indirect call requires a fresh trace",
                 trial.ordinal,
                 replays=tuple(replays),
+                fallback=True,
             )
 
         def replay(revision, key, args, ordinal=trial.ordinal):
@@ -127,6 +130,9 @@ def _check_campaign(record, old, new, leaf, affected):
                 trial.ordinal,
                 decision.call_index,
                 tuple(replays),
+                fallback=not decision.reason.startswith(
+                    ("Return changed", "Leaf cost changed")
+                ),
             )
     return Decision(
         "reuse",
@@ -145,13 +151,25 @@ def _decide(key, mode, record, old, new, config, changes, changed, affected):
     if not _compatible(record, old, key, config):
         return Decision("rerun", "Missing or incompatible campaign")
     if key in old.unsupported:
-        return Decision("rerun", "Previously unsupported dependencies")
+        return Decision("rerun", "Previously unsupported dependencies", fallback=True)
     if key not in affected:
+        if old.identity != new.identity and any(
+            t.execution.outcome == "unsupported" for t in record.trials
+        ):
+            return Decision(
+                "rerun", "Refresh unsupported execution diagnostics", fallback=True
+            )
         return Decision("reuse", "Outside old and new caller closure")
     if mode == "graph":
         return Decision("rerun", "In old or new caller closure")
+    if key in old.heap_methods or key in new.heap_methods:
+        return Decision(
+            "rerun",
+            "Affected array campaign requires a fresh heap trace",
+            fallback=True,
+        )
     if len(changed) != 1 or not changes["modified"]:
-        return Decision("rerun", "Replay requires one modified method")
+        return Decision("rerun", "Replay requires one modified method", fallback=True)
     (leaf,) = changes["modified"]
     sig = jvm.AbsMethodID.decode(new.physical[leaf]).extension
     if (
@@ -160,7 +178,7 @@ def _decide(key, mode, record, old, new, config, changes, changed, affected):
         or sig.return_type != jvm.Int()
         or any(p != jvm.Int() for p in sig.params)
     ):
-        return Decision("rerun", "Edit outside pure integer leaf replay")
+        return Decision("rerun", "Edit outside pure integer leaf replay", fallback=True)
     return _check_campaign(record, old, new, leaf, affected)
 
 
@@ -197,7 +215,7 @@ def update(
         reason = new.unsupported.get(key)
         if reason or not supports_signature(jvm.AbsMethodID.decode(new.physical[key])):
             decisions[key] = Decision(
-                "unsupported", reason or "unsupported entry signature"
+                "unsupported", reason or "unsupported entry signature", fallback=True
             )
             continue
         record = saved.get(key)

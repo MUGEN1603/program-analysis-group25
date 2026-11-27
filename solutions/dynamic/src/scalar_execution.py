@@ -3,6 +3,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
 
+from array_values import IntArray, arguments_after, supports_signature
 from recorded_calls import LeafReturn, RecordedCall, ScalarTrial
 
 import jpamb
@@ -19,10 +20,8 @@ class ScalarBytecode(jpamb.Bytecode):
     def getmethod(self, methodid: jvm.AbsMethodID) -> jvm.Method:
         if methodid not in self.methods:
             signature = methodid.extension
-            if signature.return_type not in (None, jvm.Int(), jvm.Boolean()) or any(
-                p not in (jvm.Int(), jvm.Boolean()) for p in signature.params
-            ):
-                raise NotImplementedError(f"Expected a scalar method: {methodid}")
+            if not supports_signature(methodid):
+                raise NotImplementedError(f"Unsupported method signature: {methodid}")
             try:
                 methods = self.suite.findclass(methodid.classname, eff=self.eff)[
                     "methods"
@@ -59,20 +58,20 @@ class Invocation:
     parent: int | None  # index of the enclosing invocation, None for the entry frame
     site: int  # instruction index in the invoking frame
     method: str  # physical method and descriptor, resolved inside this snapshot
-    arguments: tuple[int, ...]
+    arguments: tuple[int | bool | IntArray, ...]
     start: int  # completed instruction count immediately after invokestatic
     end: int | None = None  # includes the callee's return or throw
-    outcome: int | str | None = None
+    outcome: int | str | IntArray | None = None
 
 
 @dataclass(frozen=True)
 class ScalarExecution:
     revision: str
     entry: str
-    arguments: tuple[int, ...]
+    arguments: tuple[int | bool | IntArray, ...]
     limit: int
     steps: int
-    outcome: int | bool | str | None
+    outcome: int | bool | str | IntArray | None
     entry_path: tuple[int, ...]
     calls: tuple[Invocation, ...]
     diagnostic: str | None = None
@@ -122,23 +121,40 @@ class ScalarExecution:
         )
 
 
+@dataclass(frozen=True)
+class ArrayExecution(ScalarExecution):
+    arguments_after: tuple | None = None
+
+
+@dataclass(frozen=True)
+class ArrayInvocation(Invocation):
+    arguments_after: tuple | None = None
+
+
 class CallTrace:
     """A per-trial stack of indices into an append-only invocation sequence."""
 
     def __init__(self):
+        self.allocated_cells = 0
         self.steps = 0
         self.entry_path: list[int] = []
         self.calls: list[Invocation] = []
         self.active: list[int] = []
-        self.root_value: int | None = None
+        self.root_value: int | IntArray | None = None
 
     def enter(self, site, method, arguments):
         parent = self.active[-1] if self.active else None
         self.active.append(len(self.calls))
-        self.calls.append(
-            Invocation(parent, site, method.encode(), arguments, self.steps)
+        record = (
+            ArrayInvocation
+            if any(isinstance(a, IntArray) for a in arguments)
+            else Invocation
         )
+        self.calls.append(record(parent, site, method.encode(), arguments, self.steps))
 
-    def finish_call(self, value):
+    def finish_call(self, value, heap):
         index = self.active.pop()
-        self.calls[index] = replace(self.calls[index], outcome=value, end=self.steps)
+        call = self.calls[index]
+        if isinstance(call, ArrayInvocation):
+            call = replace(call, arguments_after=arguments_after(heap, call.arguments))
+        self.calls[index] = replace(call, outcome=value, end=self.steps)

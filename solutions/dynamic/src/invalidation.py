@@ -6,6 +6,7 @@ from collections import defaultdict, deque
 from dataclasses import dataclass
 from pathlib import Path
 
+from array_values import ARRAY_OPS
 from scalar_execution import ScalarBytecode
 
 import jpamb
@@ -130,6 +131,8 @@ def _method_scope(method, owner, has_assertion_flag):
             continue
         if kind == "new" and op["class"] == "java/lang/AssertionError":
             continue
+        if kind in ARRAY_OPS:
+            continue
         if kind not in {
             "push",
             "load",
@@ -155,6 +158,7 @@ class Snapshot:
     graph: dict[str, list[str]]
     unsupported: dict[str, str]
     bytecode: ScalarBytecode
+    heap_methods: set[str]
     revision_number: int | None
 
     @property
@@ -170,6 +174,15 @@ class Snapshot:
                 f"Incomplete Rev{revision} view; materialize carry-forward or use separate complete folders: {sorted(missing)}"
             )
         graph = static_call_graph(view.methods)
+        heap_methods = {
+            key
+            for key, method in view.methods.items()
+            if "[" in key.split(":", 1)[1]
+            or any(
+                op["opr"] in ARRAY_OPS
+                for op in (method["code"] or {}).get("bytecode", [])
+            )
+        }
         reasons = {}
         class_scope = {name: _class_scope(raw) for name, raw in view.classes.items()}
         assertion_owners = {
@@ -205,5 +218,6 @@ class Snapshot:
             graph,
             reasons,
             bc,
+            affected_methods(heap_methods, graph),
             revision,
         )
