@@ -6,81 +6,22 @@ import os
 import subprocess
 from contextlib import redirect_stderr
 from dataclasses import asdict
+from functools import cache
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
-from array_values import INT_ARRAY
 from campaign import Config, run_campaign
 from campaign_io import decode_records, encode_records
 from hybrid import update
-from invalidation import Snapshot
+from invalidation import Snapshot, affected_methods
 
 import jpamb
 import jvm
+from jpamb.revision import diff_methods
 
 ROOT = Path(__file__).resolve().parents[3]
 ERRORS = tuple(q for q in jpamb.QUERIES if q != "ok")
-
-
-def static_reference(view, entries):
-    """Read the current incremental interpreter at convergence, without injecting summaries."""
-    from abstractions import SignInterval
-    from static import AbstractInterpreter, Ref
-
-    summaries = {}
-    for key in sorted(entries & view.methods.keys()):
-        summaries[key] = None
-        if key in view.unsupported:
-            continue
-        method = jvm.AbsMethodID.decode(view.physical[key])
-        try:
-            with open(os.devnull, "w") as sink, redirect_stderr(sink):
-                ai = AbstractInterpreter.initial(
-                    view.bytecode, method, None, SignInterval
-                )
-                # The JPAMB CLI starts reference parameters non-null. Campaign
-                # inputs include null, so widen each entry array before stepping.
-                pc = ai.worklist[0]
-                state = ai.states[pc]
-                for i, parameter in enumerate(method.extension.params):
-                    if parameter == INT_ARRAY:
-                        state = state.store(i, Ref(True, state.locals[i].length))
-                ai.states[pc] = state
-                outcomes = set()
-                for _ in range(100_000):
-                    if not ai.worklist:
-                        break
-                    outcomes.update(ai.step()[1])
-                if ai.worklist:
-                    continue
-                if ai.stuck():
-                    outcomes.add("*")
-                value = ai.returns.get(method)
-                if isinstance(value, SignInterval):
-                    returns = {
-                        "signs": sorted(value.sign.signs),
-                        "interval": [value.interval.low(), value.interval.high()],
-                    }
-                elif isinstance(value, Ref):
-                    returns = {
-                        "nullable": value.null,
-                        "length": [
-                            value.length.interval.low(),
-                            value.length.interval.high(),
-                        ],
-                        "length_signs": sorted(value.length.sign.signs),
-                    }
-                elif method not in ai.returns:
-                    returns = "no normal return"
-                elif value is None:
-                    returns = "void"
-                else:
-                    continue
-            summaries[key] = {"returns": returns, "outcomes": sorted(outcomes)}
-        except NotImplementedError:
-            continue
-    return summaries
 
 
 def classify(summaries, records):
@@ -105,16 +46,74 @@ def classify(summaries, records):
     return outcomes, conflicts
 
 
+def static_reference(view, entries):
+    """Fresh summaries from the team's context-sensitive interpreter."""
+    return analyse_entries(view, entries, "potential")[0]
+
+
 def analyse_entries(view, selected, policy):
+    summaries, eligible, _, _ = _static_update(view, selected, policy)
+    return summaries, eligible
+
+
+def _static_update(view, selected, policy, *, previous=None, saved=None, mode="full"):
     entries = selected & view.methods.keys()
     if policy == "all":
-        return dict.fromkeys(sorted(entries)), entries
-    summaries = static_reference(view, entries)
-    return summaries, {
+        return dict.fromkeys(sorted(entries)), entries, {}, []
+
+    from static import summarize_entry
+
+    affected = set()
+    if mode == "graph":
+        changes = diff_methods(previous.methods, view.methods)
+        affected = affected_methods(
+            set().union(*changes.values()), previous.graph, view.graph
+        )
+
+    @cache
+    def unchanged(method):
+        physical = method.encode()
+        if (
+            physical not in view.logical
+            or previous.logical[physical] != view.logical[physical]
+        ):
+            return False
+        try:
+            # The interpreter reads instructions and frame sizes. Comparing
+            # decoded methods also covers frame changes omitted by the graph diff.
+            return previous.bytecode.getmethod(method) == view.bytecode.getmethod(
+                method
+            )
+        except NotImplementedError:
+            return False
+
+    summaries, records, reused = {}, {}, []
+    with open(os.devnull, "w") as sink, redirect_stderr(sink):
+        for key in sorted(entries):
+            record = None
+            if key not in view.unsupported:
+                old = saved.get(key) if saved is not None else None
+                if (
+                    old is not None
+                    and key not in affected
+                    and all(unchanged(m) for m in old.dependencies)
+                ):
+                    record = old
+                    reused.append(key)
+                else:
+                    record = summarize_entry(
+                        view.bytecode,
+                        jvm.AbsMethodID.decode(view.physical[key]),
+                        nullable_arrays=True,
+                    )
+            records[key] = record
+            summaries[key] = record.value if record is not None else None
+    eligible = {
         key
         for key, summary in summaries.items()
         if summary is None or set(summary["outcomes"]).intersection(ERRORS)
     }
+    return summaries, eligible, records, reused
 
 
 def _counts(result):
@@ -155,7 +154,7 @@ def compare(
     removed=(),
 ):
     old = Snapshot.load(before, before_rev)
-    old_static, eligible = analyse_entries(old, selected, policy)
+    old_static, eligible, old_summaries, _ = _static_update(old, selected, policy)
     initial = update(None, old, {}, eligible, config, "full").records
     cache = scratch / "before.json"
     cache.write_text(encode_records(initial))
@@ -171,7 +170,14 @@ def compare(
         if unknown:
             raise ValueError(f"Unknown selected method IDs: {sorted(unknown)}")
         saved = {} if mode == "full" else decode_records(cache.read_text())
-        new_static, eligible = analyse_entries(new, selected, policy)
+        new_static, eligible, _, static_reused = _static_update(
+            new,
+            selected,
+            policy,
+            previous=prior,
+            saved=None if mode == "full" else old_summaries,
+            mode=mode,
+        )
         result = update(prior, new, saved, eligible, config, mode, removed=removed)
         outcomes, conflicts = classify(new_static, result.records)
         (scratch / f"{mode}.json").write_text(encode_records(result.records))
@@ -194,7 +200,10 @@ def compare(
             "mismatches": wrong,
             "elapsed_ns": elapsed,
             "counts": _counts(result),
-            "static_entries_requested": len(new_static) if policy == "potential" else 0,
+            "static_entries_requested": len(new_static) - len(static_reused)
+            if policy == "potential"
+            else 0,
+            "static_reused": static_reused,
             "decisions": {k: asdict(v) for k, v in result.decisions.items()},
             "evicted": result.evicted,
         }

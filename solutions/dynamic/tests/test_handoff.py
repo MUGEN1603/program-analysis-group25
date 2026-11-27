@@ -261,3 +261,46 @@ def test_all_twenty_methods_use_matching_nullable_input_domains():
         assert "null pointer" in report["static"]["new"][key]["outcomes"]
         assert report["outcomes"][key]["null pointer"] == "confirmed"
     assert not any(mode["mismatches"] for mode in report["modes"].values())
+
+
+def test_static_cache_respects_the_callers_abstract_context(tmp_path, monkeypatch):
+    import campaign_experiment as experiment
+
+    monkeypatch.syspath_prepend(str(ROOT / "solutions/incremental/src"))
+    raw = json.loads(
+        (
+            ROOT / "solutions/dynamic/tests/fixtures/listing_one/ListingOne.json"
+        ).read_text()
+    )
+    # Keep a real call edge, but make the early return unconditional at runtime.
+    caller = next(m for m in raw["methods"] if m["name"] == "callerRev0")
+    caller["code"]["bytecode"][0] = {
+        "opr": "push",
+        "value": {"type": "integer", "value": 0},
+        "offset": 0,
+    }
+    before = tmp_path / "before"
+    after = tmp_path / "after"
+    for folder in (before, after):
+        folder.mkdir()
+    (before / "ListingOne.json").write_text(json.dumps(raw))
+    helper = next(m for m in raw["methods"] if m["name"] == "helperRev0")
+    helper["code"]["bytecode"][2]["value"]["value"] = 9
+    (after / "ListingOne.json").write_text(json.dumps(raw))
+    entries = {"ListingOne.caller:(I)I", "ListingOne.helper:(I)I"}
+    report = experiment.compare(
+        before,
+        after,
+        0,
+        0,
+        entries,
+        Config(),
+        "potential",
+        "unreached",
+        False,
+        tmp_path,
+    )
+    assert all(not mode["mismatches"] for mode in report["modes"].values())
+    assert report["modes"]["graph"]["static_entries_requested"] == 2
+    assert report["modes"]["behaviour"]["static_entries_requested"] == 1
+    assert report["modes"]["behaviour"]["static_reused"] == ["ListingOne.caller:(I)I"]
