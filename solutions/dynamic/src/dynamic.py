@@ -100,8 +100,8 @@ def step(
             return pc, state
         case jvm.InvokeStatic(method=method):
             if any(
-                t != jvm.Int() for t in method.extension.params
-            ) or method.extension.return_type not in (None, jvm.Int()):
+                t not in (jvm.Int(), jvm.Boolean()) for t in method.extension.params
+            ) or method.extension.return_type not in (None, jvm.Int(), jvm.Boolean()):
                 raise NotImplementedError(f"Unsupported static call signature {method}")
             callee = jvmc.Frame.from_method(bc.getmethod(method))
             count = len(method.extension.params)
@@ -111,17 +111,23 @@ def step(
             frame.pc += 1
             state.frames.push(callee)
             if trace is not None:
-                trace.enter(pc.offset, method, args)
+                typed = tuple(
+                    bool(a & 1) if t == jvm.Boolean() else a
+                    for a, t in zip(args, method.extension.params, strict=True)
+                )
+                trace.enter(pc.offset, method, typed)
             return pc, state
         case jvm.Return(type=t) if t in (None, jvm.Int()):
             value = integer(frame.stack.pop()) if t is not None else None
+            if value is not None and pc.method.extension.return_type == jvm.Boolean():
+                value = bool(value & 1)
             state.frames.pop()
             if not state.frames:
                 if trace is not None:
                     trace.root_value = value
                 return pc, "ok"
             if value is not None:
-                state.frames.peek().stack.push(jvmc.StackInt(value))
+                state.frames.peek().stack.push(jvmc.StackInt(int(value)))
             if trace is not None:
                 trace.finish_call(value)
             return pc, state
@@ -186,17 +192,28 @@ def execute_scalar(
     """Execute supplied inputs with assertions enabled and one global instruction limit."""
     if not isinstance(bc, ScalarBytecode):
         raise TypeError("Scalar execution requires a checked ScalarBytecode snapshot")
-    args = int_arguments(arguments)
+    args = tuple(arguments)
     if len(args) != len(entry.extension.params):
         raise ValueError(f"Wrong number of arguments for {entry}")
     if type(limit) is not int or limit < 0:
         raise ValueError("Instruction limit must be a nonnegative integer")
     trace = CallTrace()
-    outcome: int | str = "step limit reached"
+    outcome: int | str | None = "step limit reached"
     diagnostic = None
     location = entry.encode()
     try:
-        state = initial(bc, entry, jpamb.Input([jpamb.case.Int(a) for a in args]))
+        inputs = []
+        for arg, param in zip(args, entry.extension.params, strict=True):
+            if param == jvm.Boolean():
+                if type(arg) is not bool:
+                    raise ValueError("Expected a boolean argument")
+                inputs.append(jpamb.case.Boolean(arg))
+            elif param == jvm.Int():
+                int_arguments((arg,))
+                inputs.append(jpamb.case.Int(arg))
+            else:
+                raise NotImplementedError(f"Unsupported scalar parameter {param}")
+        state = initial(bc, entry, jpamb.Input(tuple(inputs)))
         for _ in range(limit):
             pc = state.frames.peek().pc
             location = pc.encode()
@@ -206,7 +223,6 @@ def execute_scalar(
             _, after = step(bc, state, trace=trace)
             if isinstance(after, str):
                 if after == "ok":
-                    assert trace.root_value is not None
                     outcome = trace.root_value
                 else:
                     outcome = after
@@ -274,43 +290,33 @@ def fuzz_input(rand: random.Random, methodid: jvm.AbsMethodID) -> jpamb.case.Inp
 
 
 def analyse():
-    """The dynamic analysis, e.g. in this case a (dumb) fuzzer."""
+    """Run the same deterministic campaign as the incremental driver."""
+    from campaign import Config, run_campaign, supports_signature
+    from invalidation import Snapshot
 
-    methodid = jpamb.getmethodid(
-        "dynamic",
-        "1.0",
-        "The Rice Theorem Cookers",
-        ["dynamic", "python"],
-        for_science=True,
+    entry = jpamb.getmethodid(
+        "dynamic", "1.0", "Group 25", ["dynamic", "python"], for_science=True
     )
-
-    suite, eff = jpamb.setup()
-    bc = jpamb.Bytecode(suite, eff, {})
-
-    MAX_STEPS = 200
-
-    import random
-
-    # Make the randomness deterministic
-    rand = random.Random(0)
-
-    behaviors = set()
-    # Try 10 random inputs
-    for i in range(10):
-        input = fuzz_input(rand, methodid)
-        state = initial(bc, methodid, input)
-
-        for x in range(MAX_STEPS):
-            _, state = step(bc, state)
-            if isinstance(state, str):
-                behaviors.add(state)
-                break
-
+    suite, _ = jpamb.setup()
+    view = Snapshot.load(suite.decompiled_folder)
+    key = entry.encode()
+    campaign = None
+    if (
+        key in view.methods
+        and key not in view.unsupported
+        and supports_signature(entry)
+    ):
+        campaign = run_campaign(view, key, Config())
+    observed = set()
+    if campaign is not None:
+        for trial in campaign.trials:
+            value = trial.execution.outcome
+            observed.add(value if isinstance(value, str) else "ok")
     for query in jpamb.QUERIES:
-        if query in behaviors:
-            if query == "*":
-                print(f"{query};timeout")
-            else:
-                print(f"{query};found")
+        if query in observed:
+            status = "found"
+        elif campaign is None or not campaign.complete:
+            status = "timeout"
         else:
-            print(f"{query};not-found")
+            status = "not-found"
+        print(f"{query};{status}")

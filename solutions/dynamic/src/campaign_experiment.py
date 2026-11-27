@@ -1,0 +1,289 @@
+"""Reproduce the independent three-mode dynamic comparison on complete snapshots."""
+
+import argparse
+import json
+import os
+import subprocess
+from contextlib import redirect_stderr
+from dataclasses import asdict
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from time import perf_counter_ns
+
+from campaign import Config
+from campaign_io import decode_records, encode_records
+from hybrid import update
+from invalidation import Snapshot
+
+import jpamb
+import jvm
+
+ROOT = Path(__file__).resolve().parents[3]
+ERRORS = tuple(q for q in jpamb.QUERIES if q != "ok")
+
+
+def static_reference(view, entries):
+    """Read the current incremental interpreter at convergence, without injecting summaries."""
+    from abstractions import SignInterval
+    from static import AbstractInterpreter
+
+    summaries = {}
+    for key in sorted(entries & view.methods.keys()):
+        summaries[key] = None
+        if key in view.unsupported:
+            continue
+        method = jvm.AbsMethodID.decode(view.physical[key])
+        try:
+            with open(os.devnull, "w") as sink, redirect_stderr(sink):
+                ai = AbstractInterpreter.initial(
+                    view.bytecode, method, None, SignInterval
+                )
+                outcomes = set()
+                for _ in range(100_000):
+                    if not ai.worklist:
+                        break
+                    outcomes.update(ai.step()[1])
+                if ai.worklist:
+                    continue
+                if ai.stuck():
+                    outcomes.add("*")
+                value = ai.returns.get(method)
+                if isinstance(value, SignInterval):
+                    returns = {
+                        "signs": sorted(value.sign.signs),
+                        "interval": [value.interval.low(), value.interval.high()],
+                    }
+                elif method not in ai.returns:
+                    returns = "no normal return"
+                elif value is None:
+                    returns = "void"
+                else:
+                    continue
+            summaries[key] = {"returns": returns, "outcomes": sorted(outcomes)}
+        except NotImplementedError:
+            continue
+    return summaries
+
+
+def classify(summaries, records):
+    outcomes, conflicts = {}, []
+    for key, summary in sorted(summaries.items()):
+        witnesses = records[key].witnesses if key in records else {}
+        row = {}
+        for error in ERRORS:
+            if error in witnesses:
+                row[error] = "confirmed"
+                if summary is not None and error not in summary["outcomes"]:
+                    conflicts.append(
+                        {"entry": key, "error": error, "trial": witnesses[error]}
+                    )
+            elif summary is None:
+                row[error] = "unknown"
+            elif error in summary["outcomes"]:
+                row[error] = "unconfirmed"
+            else:
+                row[error] = "impossible"
+        outcomes[key] = row
+    return outcomes, conflicts
+
+
+def analyse_entries(view, selected, policy):
+    entries = selected & view.methods.keys()
+    if policy == "all":
+        return dict.fromkeys(sorted(entries)), entries
+    summaries = static_reference(view, entries)
+    return summaries, {
+        key
+        for key, summary in summaries.items()
+        if summary is None or set(summary["outcomes"]).intersection(ERRORS)
+    }
+
+
+def _counts(result):
+    decisions = result.decisions.values()
+    return {
+        "campaigns_rerun": sum(d.action == "rerun" for d in decisions),
+        "campaigns_reused": sum(d.action == "reuse" for d in decisions),
+        "leaf_executions": sum(len(d.replays) for d in decisions),
+        "unsupported_entries": sum(d.action == "unsupported" for d in decisions),
+        "incomplete_campaigns": sum(
+            not record.complete for record in result.records.values()
+        ),
+        "unsupported_trials": sum(
+            t.execution.outcome == "unsupported"
+            for record in result.records.values()
+            for t in record.trials
+        ),
+        "cutoffs": sum(
+            t.execution.outcome == "step limit reached"
+            for record in result.records.values()
+            for t in record.trials
+        ),
+    }
+
+
+def compare(
+    before,
+    after,
+    before_rev,
+    after_rev,
+    selected,
+    config,
+    policy,
+    edit,
+    traces,
+    scratch,
+):
+    old = Snapshot.load(before, before_rev)
+    old_static, eligible = analyse_entries(old, selected, policy)
+    initial = update(None, old, {}, eligible, config, "full").records
+    cache = scratch / "before.json"
+    cache.write_text(encode_records(initial))
+    modes = {}
+    baseline = None
+    reference_static = {}
+    for mode in ("full", "graph", "behaviour"):
+        start = perf_counter_ns()
+        prior = None if mode == "full" else Snapshot.load(before, before_rev)
+        new = Snapshot.load(after, after_rev)
+        saved = {} if mode == "full" else decode_records(cache.read_text())
+        new_static, eligible = analyse_entries(new, selected, policy)
+        result = update(prior, new, saved, eligible, config, mode)
+        outcomes, conflicts = classify(new_static, result.records)
+        (scratch / f"{mode}.json").write_text(encode_records(result.records))
+        elapsed = perf_counter_ns() - start
+        if mode == "full":
+            baseline, reference_static = result, new_static
+        keys = set(selected) & new.methods.keys()
+        wrong = sorted(
+            key
+            for key in keys
+            if result.records.get(key) != baseline.records.get(key)
+            or new_static[key] != reference_static[key]
+        )
+        modes[mode] = {
+            "mismatches": wrong,
+            "elapsed_ns": elapsed,
+            "counts": _counts(result),
+            "static_entries_requested": len(new_static) if policy == "potential" else 0,
+            "decisions": {k: asdict(v) for k, v in result.decisions.items()},
+            "evicted": result.evicted,
+        }
+    git = subprocess.run(
+        ["git", "rev-parse", "HEAD"],
+        cwd=ROOT,
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    report = {
+        "edit": edit,
+        "implementation_sha": git.stdout.strip() or None,
+        "config": asdict(config),
+        "policy": policy,
+        "old_revision": old.identity,
+        "new_revision": new.identity,
+        "benchmark_methods": len(new.methods),
+        "selected": sorted(selected),
+        "changes": result.changes,
+        "affected": result.affected,
+        "old_graph": old.graph,
+        "new_graph": new.graph,
+        "static": {"old": old_static, "new": reference_static},
+        "outcomes": outcomes,
+        "discrepancies": conflicts,
+        "modes": modes,
+        "first_witnesses": {k: v.witnesses for k, v in result.records.items()},
+    }
+    if traces:
+        report["campaigns"] = {k: asdict(v) for k, v in result.records.items()}
+    return report
+
+
+def pagination_folders(scratch):
+    # Two complete decoded copies of the team's class, with identical physical names.
+    file = "Incremental.json"
+    raw = json.loads((ROOT / "target/decompiled/jpamb/cases" / file).read_text())
+    before, after = scratch / "old", scratch / "new"
+    before.mkdir()
+    after.mkdir()
+    (before / file).write_text(json.dumps(raw))
+    method = next(m for m in raw["methods"] if m["name"] == "pageSizeRev0")
+    literal = method["code"]["bytecode"][2]["value"]
+    if literal != {"type": "integer", "value": 10}:
+        raise ValueError("Pagination fixture requires the original default of 10")
+    literal["value"] = 11
+    (after / file).write_text(json.dumps(raw))
+    return before, after
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    demo = commands.add_parser(
+        "pagination", help="change the default page size from 10 to 11"
+    )
+    files = commands.add_parser("compare", help="compare complete JVM2JSON folders")
+    files.add_argument("before", type=Path)
+    files.add_argument("after", type=Path)
+    files.add_argument("--before-revision", type=int)
+    files.add_argument("--after-revision", type=int)
+    files.add_argument(
+        "--entry", action="append", required=True, help="full logical method ID"
+    )
+    files.add_argument("--edit", default="custom")
+    for cmd in (demo, files):
+        cmd.add_argument(
+            "--policy",
+            choices=["all", "potential"],
+            default="all",
+            help="all selected entries or only possible/unknown static errors",
+        )
+        cmd.add_argument("--seed", type=int, default=Config.seed)
+        cmd.add_argument("--attempts", type=int, default=Config.attempts)
+        cmd.add_argument("--limit", type=int, default=Config.limit)
+        cmd.add_argument(
+            "--traces", action="store_true", help="include all new trial records"
+        )
+    args = parser.parse_args()
+    with TemporaryDirectory() as tmp:
+        scratch = Path(tmp)
+        if args.command == "pagination":
+            before, after = pagination_folders(scratch)
+            old_rev = new_rev = 0
+            entries = {
+                "jpamb.cases.Incremental." + method
+                for method in (
+                    "pageSize:(I)I",
+                    "pageCount:(II)I",
+                    "itemsOnPage:(III)I",
+                    "lastPageItems:(II)I",
+                    "gcd:(II)I",
+                )
+            }
+            edit = "pagination-default-10-to-11"
+        else:
+            before, after = args.before, args.after
+            old_rev, new_rev = args.before_revision, args.after_revision
+            entries, edit = set(args.entry), args.edit
+        report = compare(
+            before,
+            after,
+            old_rev,
+            new_rev,
+            entries,
+            Config(args.seed, args.attempts, args.limit),
+            args.policy,
+            edit,
+            args.traces,
+            scratch,
+        )
+    print(json.dumps(report, indent=2, sort_keys=True))
+    return int(
+        any(row["mismatches"] for row in report["modes"].values())
+        or bool(report["discrepancies"])
+    )
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -2,6 +2,8 @@
 
 import json
 import re
+from copy import deepcopy
+from dataclasses import dataclass
 from pathlib import Path
 
 import jvm
@@ -14,6 +16,19 @@ def load_methods(folder: Path, revision: int | None = None) -> dict[str, dict]:
     contain access flags, bytecode and exception handlers; debug information
     and annotations do not affect the diff.
     """
+    return load_method_view(folder, revision).methods
+
+
+@dataclass
+class MethodView:
+    methods: dict[str, dict]
+    physical: dict[str, str]
+    classes: dict[str, dict]
+    versioned: set[str]
+
+
+def load_method_view(folder: Path, revision: int | None = None) -> MethodView:
+    """Index the same decoded bytes for execution and normalized graph comparison."""
     files = sorted(Path(folder).rglob("*.json"))
     if not files:
         raise ValueError(f"No decompiled JSON class files found in {folder}")
@@ -21,10 +36,16 @@ def load_methods(folder: Path, revision: int | None = None) -> dict[str, dict]:
     methods = {}
     names = {}
     excluded = set()
+    classes = {}
+    physical = {}
+    versioned = set()
     found_revision = False
     for file in files:
         classfile = json.loads(file.read_text(encoding="utf-8"))
         classname = jvm.ClassName.from_slashed(classfile["name"])
+        if classname.slashed() in classes:
+            raise ValueError(f"Duplicate class: {classname}")
+        classes[classname.slashed()] = classfile
         for method in classfile["methods"]:
             return_type = method["returns"]["type"]
             methodid = jvm.MethodID(
@@ -38,6 +59,12 @@ def load_methods(folder: Path, revision: int | None = None) -> dict[str, dict]:
             name = methodid.name
             match = re.fullmatch(r"(.+)Rev(\d+)", name)
             if revision is not None and match:
+                versioned.add(
+                    jvm.AbsMethodID(
+                        classname,
+                        jvm.MethodID(match[1], methodid.params, methodid.return_type),
+                    ).encode()
+                )
                 if int(match[2]) != revision:
                     excluded.add(original_id)
                     continue
@@ -51,13 +78,16 @@ def load_methods(folder: Path, revision: int | None = None) -> dict[str, dict]:
                 raise ValueError(
                     f"Duplicate method after revision selection: {logical_id}"
                 )
+            physical[logical_id] = original_id
             names[original_id] = name
             code = method["code"]
             methods[logical_id] = {
                 "access": sorted(method["access"]),
                 "code": (
                     {
-                        "bytecode": code["bytecode"],
+                        "bytecode": deepcopy(code["bytecode"])
+                        if revision is not None
+                        else code["bytecode"],
                         "exceptions": code["exceptions"],
                     }
                     if code is not None
@@ -80,7 +110,7 @@ def load_methods(folder: Path, revision: int | None = None) -> dict[str, dict]:
                     raise ValueError(f"Call to a different revision: {target}")
                 if target in names:
                     instruction["method"]["name"] = names[target]
-    return methods
+    return MethodView(methods, physical, classes, versioned)
 
 
 def diff_methods(

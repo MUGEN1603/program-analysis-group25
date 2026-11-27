@@ -1,0 +1,150 @@
+import json
+import os
+import subprocess
+import sys
+
+from campaign import Config
+from conftest import COUNT, PAGINATION, ROOT, SIZE
+from hybrid import update
+
+
+def test_pagination_report_includes_cold_reference_and_trace():
+    report = json.loads(
+        subprocess.check_output(
+            [
+                sys.executable,
+                "-m",
+                "campaign_experiment",
+                "pagination",
+                "--attempts",
+                "12",
+                "--traces",
+            ],
+            cwd=ROOT,
+            text=True,
+        )
+    )
+    assert report["edit"] == "pagination-default-10-to-11"
+    assert report["changes"] == {"added": [], "modified": [SIZE], "removed": []}
+    assert set(report["affected"]) == PAGINATION
+    for mode in ("graph", "behaviour"):
+        row = report["modes"][mode]
+        assert row["mismatches"] == [] and row["elapsed_ns"] > 0
+    behaviour = report["modes"]["behaviour"]
+    assert behaviour["decisions"][COUNT]["action"] == "rerun"
+    assert behaviour["counts"]["leaf_executions"] >= 2
+    trial = report["campaigns"][COUNT]["trials"][5]
+    assert trial["parent"] < 5
+
+
+def test_real_listing_static_and_dynamic_integration():
+    folder = ROOT / "solutions/dynamic/tests/fixtures/listing_one"
+    env = dict(
+        os.environ,
+        PYTHONPATH=os.environ["PYTHONPATH"]
+        + os.pathsep
+        + str(ROOT / "solutions/incremental/src"),
+    )
+
+    def compare(old, new):
+        return json.loads(
+            subprocess.check_output(
+                [
+                    sys.executable,
+                    "-m",
+                    "campaign_experiment",
+                    "compare",
+                    str(folder),
+                    str(folder),
+                    "--before-revision",
+                    str(old),
+                    "--after-revision",
+                    str(new),
+                    "--entry",
+                    "ListingOne.caller:(I)I",
+                    "--entry",
+                    "ListingOne.helper:(I)I",
+                    "--policy",
+                    "potential",
+                ],
+                cwd=ROOT,
+                env=env,
+                text=True,
+            )
+        )
+
+    first, second = compare(0, 1), compare(1, 2)
+    caller, helper = "ListingOne.caller:(I)I", "ListingOne.helper:(I)I"
+    assert first["static"]["old"][helper] == first["static"]["new"][helper]
+    assert first["static"]["new"][helper]["returns"]["interval"] == [1, 5]
+    assert second["static"]["new"][helper]["returns"]["interval"] == [2, 5]
+    assert (
+        first["modes"]["behaviour"]["decisions"][caller]["reason"]
+        == "Missing or incompatible campaign"
+    )
+    assert first["outcomes"][caller]["divide by zero"] == "confirmed"
+    assert second["outcomes"][caller]["divide by zero"] == "impossible"
+    assert second["modes"]["behaviour"]["counts"]["campaigns_rerun"] == 0
+    assert not first["discrepancies"] and not second["discrepancies"]
+
+
+def test_unknown_and_discrepancies(pagination):
+    from campaign_experiment import classify
+
+    before, _ = pagination
+    records = update(None, before, {}, {COUNT}, Config(), "full").records
+    status, conflicts = classify({COUNT: None}, records)
+    assert status[COUNT]["divide by zero"] == "unknown"
+    assert status[COUNT]["assertion error"] == "confirmed"
+    assert not conflicts
+    status, conflicts = classify({COUNT: {"outcomes": ["ok"]}}, records)
+    assert conflicts == [{"entry": COUNT, "error": "assertion error", "trial": 2}]
+
+
+def test_sign_product_excludes_zero_inside_straddling_interval():
+    # Exercise the team's incremental abstraction in isolation from static.py
+    # in the starter solution.
+    program = """
+from abstractions import SignInterval, Interval
+import jvm
+from jvm.state import StackInt
+one = SignInterval.abstract([StackInt(1)])
+zero = SignInterval.abstract([StackInt(0)])
+span = SignInterval.abstract([StackInt(-3), StackInt(0), StackInt(5)])
+divisor = span.narrow(zero,jvm.CmpOpr.Ne,True)
+assert divisor.interval.low() < 0 < divisor.interval.high()
+assert StackInt(0) in divisor.interval and StackInt(0) not in divisor
+assert 'divide by zero' not in one.arithmetic(divisor,jvm.BinaryOpr.Div)[1]
+"""
+    subprocess.run(
+        [sys.executable, "-c", program],
+        check=True,
+        env=dict(
+            os.environ,
+            PYTHONPATH=os.pathsep.join(
+                map(str, [ROOT / "src", ROOT / "solutions/incremental/src"])
+            ),
+        ),
+    )
+
+
+def test_storage_round_trip_preserves_evidence_across_updates(pagination):
+    from campaign_io import decode_records, encode_records
+
+    old, new = pagination
+    config = Config()
+    original = update(None, old, {}, PAGINATION, config, "full").records
+    decoded = decode_records(encode_records(original))
+    assert decoded == original
+    result = update(old, new, decoded, PAGINATION, config, "behaviour")
+    assert result == update(old, new, original, PAGINATION, config, "behaviour")
+    refreshed = decode_records(encode_records(result.records))
+    assert (
+        update(new, new, refreshed, PAGINATION, config, "graph").records
+        == result.records
+    )
+    payload = json.loads(encode_records(original))
+    payload[SIZE]["schema"] = -1
+    del payload[COUNT]["trials"]
+    recovered = decode_records(json.dumps(payload))
+    assert set(recovered) == PAGINATION - {SIZE, COUNT}

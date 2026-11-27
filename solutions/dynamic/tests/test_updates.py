@@ -1,0 +1,196 @@
+import json
+from dataclasses import replace
+
+import pytest
+from campaign import Config, Trial, run_campaign
+from conftest import (
+    CLASS_FILE,
+    COUNT,
+    ITEMS,
+    LAST,
+    PAGINATION,
+    PREFIX,
+    ROOT,
+    SIZE,
+    make_snapshot,
+)
+from dynamic import execute_scalar
+
+import jvm
+
+
+def scripted(inputs, invocations):
+    # Controlled test policy. Both old and cold runs execute every specified input.
+    def run(view, entry, config):
+        invocations.append((view.identity, entry))
+        original = run_campaign(view, entry, config)
+        seen = set()
+        trials = []
+        for ordinal, args in enumerate(inputs):
+            result = execute_scalar(
+                view.bytecode,
+                jvm.AbsMethodID.decode(view.physical[entry]),
+                args,
+                config.limit,
+            )
+            new = set(result.entry_path) - seen
+            seen.update(new)
+            trials.append(Trial(ordinal, None, tuple(sorted(new)), result))
+        return replace(original, trials=tuple(trials))
+
+    return run
+
+
+@pytest.mark.parametrize(
+    "inputs,action,values",
+    [
+        ([(95, 10), (95, 0)], "rerun", [10, 9]),
+        ([(95, 10), (95, 20)], "reuse", [10, 5]),
+    ],
+)
+def test_all_trials_decide_one_campaign(pagination, inputs, action, values):
+    from hybrid import update
+
+    old, new = pagination
+    config = Config(31, len(inputs), 200)
+    invoked = []
+    runner = scripted(inputs, invoked)
+    saved = {COUNT: runner(old, COUNT, config)}
+    result = update(old, new, saved, {COUNT}, config, "behaviour", runner=runner)
+    decision = result.decisions[COUNT]
+    assert decision.action == action
+    assert decision.complete and len(decision.replays) == 4
+    assert [r.arguments for r in decision.replays] == [
+        (args[1],) for args in inputs for _ in range(2)
+    ]
+    assert len(invoked) == (2 if action == "rerun" else 1)
+    assert [t.execution.outcome for t in result.records[COUNT].trials] == values
+    assert result.records[COUNT] == runner(new, COUNT, config)
+    if action == "rerun":
+        assert decision.trial == 1 and decision.call == 0
+        assert "10 to 11" in decision.reason
+
+
+def test_graph_schedules_once_cold_missing_and_eviction(pagination):
+    from hybrid import update
+
+    old, new = pagination
+    config = Config()
+    other = PREFIX + "gcd:(II)I"
+    eligible = PAGINATION | {other}
+    saved = {k: run_campaign(old, k, config) for k in eligible}
+    seen = []
+
+    def run(view, key, config):
+        seen.append(key)
+        return run_campaign(view, key, config)
+
+    result = update(old, new, saved, eligible, config, "graph", runner=run)
+    assert seen == sorted(PAGINATION)
+    assert result.records == update(None, new, {}, eligible, config, "full").records
+    seen.clear()
+    update(new, new, result.records, eligible, config, "graph", runner=run)
+    assert not seen
+    del saved[other]
+    saved["removed"] = saved[COUNT]
+    result = update(old, old, saved, eligible, config, "behaviour", runner=run)
+    assert seen == [other] and "removed" not in result.records
+    assert result.evicted == ["removed"]
+
+
+@pytest.mark.parametrize(
+    "bad", ["schema", "engine", "revision", "config", "entry", "truncated", "stale"]
+)
+def test_incompatible_or_stale_records_rerun(pagination, bad):
+    from hybrid import update
+
+    old, new = pagination
+    config = Config(17, 1, 200)
+    runner = scripted([(95, 10)], [])
+    saved = runner(old, COUNT, config)
+    if bad == "truncated":
+        saved = replace(saved, trials=())
+    elif bad == "stale":
+        (t,) = saved.trials
+        (c,) = t.execution.calls
+        saved = replace(
+            saved,
+            trials=(
+                replace(
+                    t, execution=replace(t.execution, calls=(replace(c, outcome=123),))
+                ),
+            ),
+        )
+    else:
+        saved = replace(
+            saved, **{bad: {"config": Config(), "schema": -1}.get(bad, "wrong")}
+        )
+    result = update(
+        old, new, {COUNT: saved}, {COUNT}, config, "behaviour", runner=runner
+    )
+    assert result.decisions[COUNT].action == "rerun"
+    assert result.records[COUNT] == runner(new, COUNT, config)
+
+
+def test_removed_method_and_edge_use_old_graph(tmp_path):
+    from hybrid import update
+
+    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    old = make_snapshot(tmp_path, "old", raw)
+    raw["methods"] = [m for m in raw["methods"] if m["name"] != "pageSizeRev0"]
+    count = next(m for m in raw["methods"] if m["name"] == "pageCountRev0")
+    count["code"]["bytecode"] = [
+        {"offset": 0, "opr": "push", "value": {"type": "integer", "value": 7}},
+        {"offset": 1, "opr": "return", "type": "int"},
+    ]
+    new = make_snapshot(tmp_path, "new", raw)
+    config = Config()
+    saved = update(None, old, {}, PAGINATION, config, "full").records
+    result = update(old, new, saved, PAGINATION - {SIZE}, config, "graph")
+    assert set(result.affected) == PAGINATION
+    assert (
+        set(result.evicted) == {SIZE, ITEMS, LAST}
+        and result.decisions[COUNT].action == "rerun"
+    )
+    assert (
+        result.decisions[ITEMS].action == result.decisions[LAST].action == "unsupported"
+    )
+
+
+def test_two_edits_refresh_dependencies(tmp_path):
+    from hybrid import update
+
+    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    old = make_snapshot(tmp_path, "zero", raw)
+    methods = {m["name"]: m for m in raw["methods"]}
+    call = next(
+        op for op in methods["lcmRev0"]["code"]["bytecode"] if op["opr"] == "invoke"
+    )
+    code = methods["pageSizeRev0"]["code"]
+    code["bytecode"] = [
+        {"offset": i, "opr": "load", "index": 0, "type": "int"} for i in (0, 1)
+    ] + [{**call, "offset": 2}, {"offset": 5, "opr": "return", "type": "int"}]
+    first = make_snapshot(tmp_path, "one", raw)
+    methods["gcdRev0"]["code"]["bytecode"] = [
+        {"offset": 0, "opr": "push", "value": {"type": "integer", "value": 5}},
+        {"offset": 1, "opr": "return", "type": "int"},
+    ]
+    second = make_snapshot(tmp_path, "two", raw)
+    config = Config(10, 1, 200)
+    runner = scripted([(95, 10)], [])
+    saved = runner(old, COUNT, config)
+    one = update(
+        old, first, {COUNT: saved}, {COUNT}, config, "behaviour", runner=runner
+    )
+    assert one.decisions[COUNT].action == "rerun"
+    trial = one.records[COUNT].trials[0]
+    assert trial.execution.outcome == 10 and trial.execution.calls[-1].arguments == (
+        10,
+        0,
+    )
+    two = update(
+        first, second, one.records, {COUNT}, config, "behaviour", runner=runner
+    )
+    assert two.decisions[COUNT].action == "rerun"
+    assert two.records[COUNT] == runner(second, COUNT, config)
+    assert two.records[COUNT].trials[0].execution.outcome == 19

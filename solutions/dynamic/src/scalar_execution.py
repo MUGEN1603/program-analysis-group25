@@ -19,10 +19,10 @@ class ScalarBytecode(jpamb.Bytecode):
     def getmethod(self, methodid: jvm.AbsMethodID) -> jvm.Method:
         if methodid not in self.methods:
             signature = methodid.extension
-            if signature.return_type != jvm.Int() or any(
-                p != jvm.Int() for p in signature.params
+            if signature.return_type not in (None, jvm.Int(), jvm.Boolean()) or any(
+                p not in (jvm.Int(), jvm.Boolean()) for p in signature.params
             ):
-                raise NotImplementedError(f"Expected an integer method: {methodid}")
+                raise NotImplementedError(f"Expected a scalar method: {methodid}")
             try:
                 methods = self.suite.findclass(methodid.classname, eff=self.eff)[
                     "methods"
@@ -37,11 +37,10 @@ class ScalarBytecode(jpamb.Bytecode):
                     != signature.params
                 ):
                     continue
+                returns = raw["returns"]["type"]
                 if (
-                    raw["returns"] is None
-                    or jvm.Type.from_json(raw["returns"]["type"])
-                    != signature.return_type
-                ):
+                    jvm.Type.from_json(returns) if returns is not None else None
+                ) != signature.return_type:
                     continue
                 code = raw["code"]
                 if "static" not in raw["access"] or not code or code["exceptions"]:
@@ -73,25 +72,32 @@ class ScalarExecution:
     arguments: tuple[int, ...]
     limit: int
     steps: int
-    outcome: int | str
+    outcome: int | bool | str | None
     entry_path: tuple[int, ...]
     calls: tuple[Invocation, ...]
     diagnostic: str | None = None
 
     def leaf_return(self) -> LeafReturn | None:
-        if type(self.outcome) is int and not self.calls:
+        if (
+            type(self.outcome) is int
+            and not self.calls
+            and all(type(a) is int for a in self.arguments)
+        ):
             return LeafReturn(self.outcome, self.steps)
         return None
 
     def replay_trial(self, logical_ids: Mapping[str, str]) -> ScalarTrial | None:
         """Export only evidence covered by the direct scalar leaf replay check."""
-        if self.entry not in logical_ids:
+        if self.entry not in logical_ids or any(
+            type(a) is not int for a in self.arguments
+        ):
             return None
         complete = type(self.outcome) is int or self.outcome == "divide by zero"
         records = []
         for call in self.calls:
             if (
                 call.parent is not None
+                or any(type(a) is not int for a in call.arguments)
                 or type(call.outcome) is not int
                 or call.end is None
                 or call.method not in logical_ids
