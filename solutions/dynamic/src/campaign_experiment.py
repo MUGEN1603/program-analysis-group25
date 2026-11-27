@@ -12,7 +12,7 @@ from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
 from campaign import Config, run_campaign
-from campaign_io import decode_records, encode_records
+from campaign_io import DirectoryCampaignStore, decode_records, encode_records
 from hybrid import update
 from invalidation import Snapshot, affected_methods
 
@@ -152,10 +152,17 @@ def compare(
     traces,
     scratch,
     removed=(),
+    *,
+    store=None,
 ):
     old = Snapshot.load(before, before_rev)
     old_static, eligible, old_summaries, _ = _static_update(old, selected, policy)
-    initial = update(None, old, {}, eligible, config, "full").records
+    old_eligible = eligible
+    stored = store.load(old.identity, old_eligible, config) if store is not None else {}
+    # The normal no-edit scheduler validates revision, engine, config and trials,
+    # and fills each missing or incompatible entry with a fresh campaign.
+    prepared = update(old, old, stored, old_eligible, config, "graph")
+    initial = prepared.records
     cache = scratch / "before.json"
     cache.write_text(encode_records(initial))
     modes = {}
@@ -221,6 +228,11 @@ def compare(
         "policy": policy,
         "array_input_domain": "nullable int[]",
         "old_revision": old.identity,
+        "old_campaigns_loaded": sorted(
+            k
+            for k, decision in prepared.decisions.items()
+            if decision.action == "reuse"
+        ),
         "new_revision": new.identity,
         "graph_to_behaviour_time_ratio": modes["graph"]["elapsed_ns"]
         / modes["behaviour"]["elapsed_ns"],
@@ -239,6 +251,13 @@ def compare(
     if traces:
         report["old_campaigns"] = json.loads(cache.read_text())
         report["campaigns"] = json.loads((scratch / "behaviour.json").read_text())
+    if (
+        store is not None
+        and not conflicts
+        and not any(row["mismatches"] for row in modes.values())
+    ):
+        store.save(old.identity, old_eligible, config, initial)
+        store.save(new.identity, eligible, config, result.records)
     return report
 
 
@@ -305,6 +324,11 @@ def main():
     )
     for cmd in (demo, files):
         cmd.add_argument(
+            "--campaign-store",
+            type=Path,
+            help="load the previous revision's campaigns and save validated checkpoints here",
+        )
+        cmd.add_argument(
             "--policy",
             choices=["all", "potential"],
             default="all",
@@ -370,6 +394,9 @@ def main():
             args.traces,
             scratch,
             getattr(args, "removed", ()),
+            store=DirectoryCampaignStore(args.campaign_store)
+            if args.campaign_store
+            else None,
         )
     print(json.dumps(report, indent=2, sort_keys=True))
     return int(

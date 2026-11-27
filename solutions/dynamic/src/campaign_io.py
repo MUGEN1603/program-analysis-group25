@@ -3,9 +3,11 @@
 import hashlib
 import json
 from dataclasses import asdict
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from array_values import IntArray
-from campaign import SCHEMA, Campaign, Config, Trial
+from campaign import SCHEMA, Campaign, Config, Trial, engine_identity
 from scalar_execution import (
     ArrayExecution,
     ArrayInvocation,
@@ -26,6 +28,33 @@ def encode_records(records):
         data = asdict(record)
         payload[key] = {**data, "checksum": _checksum(data)}
     return json.dumps(payload, sort_keys=True, separators=(",", ":"))
+
+
+class DirectoryCampaignStore:
+    """One atomic, versioned campaign map per revision, configuration and entry set."""
+
+    def __init__(self, folder: Path):
+        self.folder = folder
+
+    def path(self, revision, entries, config):
+        key = [SCHEMA, engine_identity(), revision, sorted(entries), asdict(config)]
+        return self.folder / f"{_checksum(key)}.json"
+
+    def load(self, revision, entries, config):
+        try:
+            data = self.path(revision, entries, config).read_text(encoding="utf-8")
+        except (FileNotFoundError, UnicodeDecodeError):
+            return {}
+        return decode_records(data)
+
+    def save(self, revision, entries, config, records):
+        payload = encode_records(records)
+        path = self.path(revision, entries, config)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=path.parent) as staging:
+            staged = Path(staging) / path.name
+            staged.write_text(payload, encoding="utf-8")
+            staged.replace(path)
 
 
 def _value(data):

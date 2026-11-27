@@ -304,3 +304,50 @@ def test_static_cache_respects_the_callers_abstract_context(tmp_path, monkeypatc
     assert report["modes"]["graph"]["static_entries_requested"] == 2
     assert report["modes"]["behaviour"]["static_entries_requested"] == 1
     assert report["modes"]["behaviour"]["static_reused"] == ["ListingOne.caller:(I)I"]
+
+
+def test_persistent_campaigns_survive_two_processes_and_a_damaged_record(tmp_path):
+    folder = ROOT / "solutions/dynamic/tests/fixtures/listing_one"
+    store = tmp_path / "campaigns"
+
+    def compare(old, new):
+        command = [
+            sys.executable,
+            "-m",
+            "campaign_experiment",
+            "compare",
+            str(folder),
+            str(folder),
+            "--before-revision",
+            str(old),
+            "--after-revision",
+            str(new),
+            "--entry",
+            "ListingOne.caller:(I)I",
+            "--entry",
+            "ListingOne.outer:(I)I",
+            "--campaign-store",
+            str(store),
+            "--traces",
+        ]
+        return json.loads(subprocess.check_output(command, cwd=ROOT))
+
+    first = compare(0, 1)
+    second = compare(1, 2)
+    assert first["old_campaigns_loaded"] == []
+    assert second["old_campaigns_loaded"] == second["selected"]
+    assert first["campaigns"] == second["old_campaigns"]
+    assert all(not mode["mismatches"] for mode in second["modes"].values())
+
+    # A damaged entry is a miss. Preserve valid siblings in the same checkpoint.
+    for file in store.glob("*.json"):
+        records = json.loads(file.read_text())
+        if records == first["campaigns"]:
+            records[second["selected"][0]]["checksum"] = "damaged"
+            file.write_text(json.dumps(records))
+            break
+    else:
+        raise AssertionError("Missing Rev1 campaign checkpoint")
+    recovered = compare(1, 2)
+    assert recovered["old_campaigns_loaded"] == second["selected"][1:]
+    assert recovered["campaigns"] == second["campaigns"]
