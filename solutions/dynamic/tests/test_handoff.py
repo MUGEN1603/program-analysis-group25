@@ -3,6 +3,7 @@ import os
 import subprocess
 import sys
 
+import pytest
 from campaign import Config
 from conftest import CLASS_FILE, COUNT, PAGINATION, ROOT, SIZE
 from hybrid import update
@@ -351,3 +352,42 @@ def test_persistent_campaigns_survive_two_processes_and_a_damaged_record(tmp_pat
     recovered = compare(1, 2)
     assert recovered["old_campaigns_loaded"] == second["selected"][1:]
     assert recovered["campaigns"] == second["campaigns"]
+
+
+@pytest.mark.parametrize("moved", ["old", "new"])
+def test_compare_rejects_a_snapshot_that_moves_between_modes(
+    tmp_path, monkeypatch, moved
+):
+    import campaign_experiment as experiment
+    from campaign_io import DirectoryCampaignStore
+
+    before, after = experiment.pagination_folders(tmp_path)
+    target, replacement = (before, after) if moved == "old" else (after, before)
+    load = experiment.Snapshot.load
+    calls = 0
+
+    def reload(path, revision):
+        nonlocal calls
+        if path == target:
+            calls += 1
+            if calls == 2:
+                return load(replacement, revision)
+        return load(path, revision)
+
+    monkeypatch.setattr(experiment.Snapshot, "load", reload)
+    store = DirectoryCampaignStore(tmp_path / "campaigns")
+    with pytest.raises(ValueError, match="snapshot changed"):
+        experiment.compare(
+            before,
+            after,
+            0,
+            0,
+            {COUNT},
+            Config(),
+            "all",
+            "moving",
+            False,
+            tmp_path,
+            store=store,
+        )
+    assert not list(store.folder.glob("*.json"))

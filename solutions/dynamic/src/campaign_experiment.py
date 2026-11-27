@@ -169,10 +169,17 @@ def compare(
     baseline = None
     reference_static = {}
     reference_outcomes = {}
+    new_identity = None
     for mode in ("full", "graph", "behaviour"):
         start = perf_counter_ns()
         prior = None if mode == "full" else Snapshot.load(before, before_rev)
         new = Snapshot.load(after, after_rev)
+        if prior is not None and prior.identity != old.identity:
+            raise ValueError("Old snapshot changed during comparison")
+        if new_identity is None:
+            new_identity = new.identity
+        elif new.identity != new_identity:
+            raise ValueError("New snapshot changed during comparison")
         unknown = selected - new.methods.keys() - old.methods.keys()
         if unknown:
             raise ValueError(f"Unknown selected method IDs: {sorted(unknown)}")
