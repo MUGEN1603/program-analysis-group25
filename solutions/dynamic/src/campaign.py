@@ -97,15 +97,19 @@ class Campaign:
 
 def _starting_input(params, index):
     n = BOUNDARIES[index]
-    array_seeds = (None, (), (0,), (-1, 1), (0, 1, 2))
+    # Exercise default-initialized array elements across multiple iterations.
+    array_seeds = (None, (), (0,) * 4, (-1, 1), (0, 1, 2))
     array = array_seeds[index]
     args = []
-    for param in params:
+    for position, param in enumerate(params):
         if param == INT_ARRAY:
             # Seed aliasing if there are multiple array parameters.
             args.append(IntArray(0 if array is None else 1, array or ()))
         elif param == jvm.Boolean():
             args.append(bool(n & 1))
+        elif INT_ARRAY in params:
+            # Stagger scalar bounds so long arrays also see small indices.
+            args.append(BOUNDARIES[(index + position) % len(BOUNDARIES)])
         else:
             args.append(n)
     return tuple(args)
@@ -154,13 +158,35 @@ def run_campaign(view: Snapshot, entry: str, config: Config) -> Campaign:
     seen = set()
     corpus = []
     trials = []
+    # Use only entry literals. A callee edit must not alter an unchanged
+    # caller's mutation schedule when its observed executions are equivalent.
+    constants = sorted(
+        {
+            op["value"]["value"]
+            for op in view.methods[entry]["code"]["bytecode"]
+            if op["opr"] == "push" and (op.get("value") or {}).get("type") == "integer"
+        }
+        - set(BOUNDARIES)
+    )
+    literal_mutations = [
+        (position, value)
+        for value in constants
+        for position, param in enumerate(physical.extension.params)
+        if param == jvm.Int()
+    ]
     for ordinal in range(config.attempts):
         parent = None
         if ordinal < len(BOUNDARIES) or not corpus:
             args = _starting_input(physical.extension.params, ordinal % len(BOUNDARIES))
         else:
             parent = rand.choice(corpus)
-            args = _mutate(trials[parent].execution.arguments, rand)
+            args = trials[parent].execution.arguments
+            mutation = ordinal - len(BOUNDARIES)
+            if mutation % 2 == 0 and mutation // 2 < len(literal_mutations):
+                i, value = literal_mutations[mutation // 2]
+                args = (*args[:i], value, *args[i + 1 :])
+            else:
+                args = _mutate(args, rand)
         execution = execute_scalar(view.bytecode, physical, args, config.limit)
         new = tuple(sorted(set(execution.entry_path) - seen))
         if new:

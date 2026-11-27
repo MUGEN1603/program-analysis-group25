@@ -138,3 +138,22 @@ def test_analysis_cli_uses_logical_seed_for_revision_entries(monkeypatch, capsys
     monkeypatch.setattr(sys, "argv", ["dynamic-analysis", physical])
     dynamic.analyse()
     assert calls == [(SIZE, physical)]
+
+
+@pytest.mark.parametrize(
+    "key, error",
+    [
+        ("jpamb.cases.Calls.divideViaHelper:(I)I", "divide by zero"),
+        ("jpamb.cases.Incremental.lcmOf:([I)I", "divide by zero"),
+        ("jpamb.cases.Incremental.mostCommon:([II)I", "out of bounds"),
+    ],
+)
+def test_default_campaign_discovers_error_within_original_budget(key, error):
+    from campaign import Config, run_campaign
+    from invalidation import Snapshot
+
+    view = Snapshot.load(ROOT / "target/decompiled", 0)
+    record = run_campaign(view, key, Config())
+    assert len(record.trials) == 24
+    assert error in record.witnesses
+    assert record.trials[record.witnesses[error]].execution.steps <= 200
