@@ -9,6 +9,7 @@ import json
 import os
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -61,13 +62,16 @@ def main():
     args = parser.parse_args()
     if args.repetitions < 1:
         parser.error("Expected at least one paired repetition")
-    out = args.output
+    out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
     tests = run(
         [
             "pytest",
             "-q",
             "-rs",
+            "-o",
+            "junit_family=legacy",
+            f"--junitxml={out / 'focused-tests.xml'}",
             "-p",
             "no:cacheprovider",
             "tests/test_revision.py",
@@ -75,6 +79,15 @@ def main():
         ]
     )
     (out / "focused-tests.txt").write_bytes(tests)
+    properties = ET.parse(out / "focused-tests.xml").findall(
+        './/property[@name="page_count_campaign"]'
+    )
+    decisions = [json.loads(p.attrib["value"]) for p in properties]
+    if len(decisions) != 2 or not all(d["matches_fresh"] for d in decisions):
+        raise RuntimeError("Missing two-input comparisons")
+    (out / "two-input-decisions.json").write_text(
+        json.dumps(decisions, indent=2) + "\n"
+    )
     prefix = "jpamb.cases.Incremental."
     entries = [prefix + "pageCount:(II)I", prefix + "pageSize:(I)I"]
     records = []

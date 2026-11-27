@@ -1,8 +1,8 @@
 import json
-from dataclasses import replace
+from dataclasses import asdict, replace
 
 import pytest
-from campaign import Config, Trial, run_campaign
+from campaign import SCHEMA, Campaign, Config, Trial, engine_identity, run_campaign
 from conftest import (
     CLASS_FILE,
     COUNT,
@@ -23,7 +23,6 @@ def scripted(inputs, invocations):
     # Controlled test policy. Both old and cold runs execute every specified input.
     def run(view, entry, config):
         invocations.append((view.identity, entry))
-        original = run_campaign(view, entry, config)
         seen = set()
         trials = []
         for ordinal, args in enumerate(inputs):
@@ -36,7 +35,9 @@ def scripted(inputs, invocations):
             new = set(result.entry_path) - seen
             seen.update(new)
             trials.append(Trial(ordinal, None, tuple(sorted(new)), result))
-        return replace(original, trials=tuple(trials))
+        return Campaign(
+            entry, view.identity, SCHEMA, engine_identity(), config, tuple(trials)
+        )
 
     return run
 
@@ -48,7 +49,9 @@ def scripted(inputs, invocations):
         ([(95, 10), (95, 20)], "reuse", [10, 5]),
     ],
 )
-def test_all_trials_decide_one_campaign(pagination, inputs, action, values):
+def test_all_trials_decide_one_campaign(
+    pagination, inputs, action, values, record_property
+):
     from hybrid import update
 
     old, new = pagination
@@ -65,7 +68,22 @@ def test_all_trials_decide_one_campaign(pagination, inputs, action, values):
     ]
     assert len(invoked) == (2 if action == "rerun" else 1)
     assert [t.execution.outcome for t in result.records[COUNT].trials] == values
-    assert result.records[COUNT] == runner(new, COUNT, config)
+    fresh = runner(new, COUNT, config)
+    assert result.records[COUNT] == fresh
+    record_property(
+        "page_count_campaign",
+        json.dumps(
+            {
+                "policy": "scripted two-input validation",
+                "entry": COUNT,
+                "inputs": inputs,
+                "old_outcomes": [t.execution.outcome for t in saved[COUNT].trials],
+                "cold_outcomes": [t.execution.outcome for t in fresh.trials],
+                "matches_fresh": result.records[COUNT] == fresh,
+                "decision": asdict(decision),
+            }
+        ),
+    )
     if action == "rerun":
         assert decision.trial == 1 and decision.call == 0
         assert "10 to 11" in decision.reason
