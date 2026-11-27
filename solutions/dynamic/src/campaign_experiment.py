@@ -236,7 +236,10 @@ def compare(
 def pagination_folders(scratch, edit="default"):
     # Two complete decoded copies of the team's class, with identical physical names.
     file = "Incremental.json"
-    raw = json.loads((ROOT / "target/decompiled/jpamb/cases" / file).read_text())
+    suite, eff = jpamb.setup()
+    if not suite.decompiled_folder.is_dir():
+        suite = jpamb.Suite(ROOT)
+    raw = suite.findclass(jvm.ClassName("jpamb.cases.Incremental"), eff=eff)
     before, after = scratch / "old", scratch / "new"
     before.mkdir()
     after.mkdir()

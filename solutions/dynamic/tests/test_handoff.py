@@ -4,8 +4,22 @@ import subprocess
 import sys
 
 from campaign import Config
-from conftest import COUNT, PAGINATION, ROOT, SIZE
+from conftest import CLASS_FILE, COUNT, PAGINATION, ROOT, SIZE
 from hybrid import update
+
+
+def test_pagination_uses_active_checkout(tmp_path, monkeypatch):
+    from campaign_experiment import pagination_folders
+
+    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    raw["methods"] = [m for m in raw["methods"] if m["name"] == "pageSizeRev0"]
+    source = tmp_path / CLASS_FILE
+    source.parent.mkdir(parents=True)
+    source.write_text(json.dumps(raw))
+    monkeypatch.chdir(tmp_path)
+
+    before, _ = pagination_folders(tmp_path)
+    assert json.loads((before / source.name).read_text()) == raw
 
 
 def test_pagination_report_includes_cold_reference_and_trace():
