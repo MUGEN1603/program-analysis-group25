@@ -1,6 +1,6 @@
 # Gaurav Pandey · Dynamic analysis progress
 
-The 27 November integration results and reproduction command are available in the [independent coding handoff](INDEPENDENT_HANDOFF.md).
+These notes describe the 18 November snapshot. See the [current coding handoff](INDEPENDENT_HANDOFF.md) for implementation details and reproduction commands.
 
 18 November 2026. Team checkout at `957d2e6`. All changes are local and uncommitted. The work folder is `program-analysis-group25/solutions/dynamic/`.
 
