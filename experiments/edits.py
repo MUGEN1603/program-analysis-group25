@@ -107,12 +107,22 @@ def candidates(name: str, ops: list) -> list[Edit]:
         if c is not None and nxt.get("opr") == "if" and nxt["condition"] in SHIFT:
             cond, delta = SHIFT[nxt["condition"]]
             refactor.append(
-                Edit("", name, i, "refactor",
-                     f"shift x {nxt['condition']} {c} to x {cond} {c + delta}")
+                Edit(
+                    "",
+                    name,
+                    i,
+                    "refactor",
+                    f"shift x {nxt['condition']} {c} to x {cond} {c + delta}",
+                )
             )
         after = ops[i + 2] if i + 2 < len(ops) else {}
-        if (c and nxt.get("opr") == "binary" and nxt["operant"] == "rem"
-                and after.get("opr") == "ifz" and after["condition"] in ("eq", "ne")):
+        if (
+            c
+            and nxt.get("opr") == "binary"
+            and nxt["operant"] == "rem"
+            and after.get("opr") == "ifz"
+            and after["condition"] in ("eq", "ne")
+        ):
             # x % c is zero exactly when x % -c is.
             refactor.append(Edit("", name, i, "refactor", f"sign x % {c} to x % {-c}"))
         here = []
@@ -126,7 +136,9 @@ def candidates(name: str, ops: list) -> list[Edit]:
             here.append(Edit("", name, i, "values", f"loosen {cond} to {LOOSEN[cond]}"))
         if op["opr"] == "binary" and op["operant"] in OPERATOR:
             for o in OPERATOR[op["operant"]]:
-                here.append(Edit("", name, i, "values", f"operator {op['operant']} to {o}"))
+                here.append(
+                    Edit("", name, i, "values", f"operator {op['operant']} to {o}")
+                )
         if here:
             rounds.append(here)
     spread = []
@@ -159,7 +171,11 @@ def all_edits(raw: dict) -> list[Edit]:
     edits = []
     for n, es in chosen.items():
         for k, e in enumerate(es, 1):
-            edits.append(Edit(f"{n.removesuffix('Rev0')}-{k}", e.method, e.index, e.kind, e.change))
+            edits.append(
+                Edit(
+                    f"{n.removesuffix('Rev0')}-{k}", e.method, e.index, e.kind, e.change
+                )
+            )
     return edits
 
 
@@ -170,4 +186,6 @@ def load() -> dict:
 if __name__ == "__main__":
     edits = all_edits(load())
     print(json.dumps([asdict(e) for e in edits], indent=2))
-    print(len(edits), "edits,", sum(e.kind == "refactor" for e in edits), "refactorings")
+    print(
+        len(edits), "edits,", sum(e.kind == "refactor" for e in edits), "refactorings"
+    )

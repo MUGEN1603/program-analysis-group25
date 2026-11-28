@@ -35,19 +35,28 @@ def load(path):
     edits, failed = [], []
     for edit, rs in runs.items():
         if any("error" in r for r in rs):
-            failed.append((edit, rs[0]["change"], next(r["error"] for r in rs if "error" in r)))
+            failed.append(
+                (edit, rs[0]["change"], next(r["error"] for r in rs if "error" in r))
+            )
             continue
         first = rs[0]
-        edits.append({
-            "edit": edit,
-            "rule": rule(first),
-            "correct": all(
-                not r["discrepancies"] and not any(r["modes"][m]["mismatches"] for m in MODES)
-                for r in rs
-            ),
-            **{f"{m}_ms": median(r["modes"][m]["ms"] for r in rs) for m in MODES},
-            **{f"{m}_{k}": first["modes"][m][k] for m in MODES for k in ("static", "rerun", "replays")},
-        })
+        edits.append(
+            {
+                "edit": edit,
+                "rule": rule(first),
+                "correct": all(
+                    not r["discrepancies"]
+                    and not any(r["modes"][m]["mismatches"] for m in MODES)
+                    for r in rs
+                ),
+                **{f"{m}_ms": median(r["modes"][m]["ms"] for r in rs) for m in MODES},
+                **{
+                    f"{m}_{k}": first["modes"][m][k]
+                    for m in MODES
+                    for k in ("static", "rerun", "replays")
+                },
+            }
+        )
     return edits, failed
 
 
@@ -77,21 +86,25 @@ def per_rule(edits):
         g = groups.get(name, [])
         if not g:
             continue
-        rows.append({
-            "rule": name,
-            "edits": len(g),
-            **{f"{m}_static": sum(e[f"{m}_static"] for e in g) for m in MODES},
-            **{f"{m}_rerun": sum(e[f"{m}_rerun"] for e in g) for m in MODES},
-            **{f"{m}_ms": median(e[f"{m}_ms"] for e in g) for m in MODES},
-        })
+        rows.append(
+            {
+                "rule": name,
+                "edits": len(g),
+                **{f"{m}_static": sum(e[f"{m}_static"] for e in g) for m in MODES},
+                **{f"{m}_rerun": sum(e[f"{m}_rerun"] for e in g) for m in MODES},
+                **{f"{m}_ms": median(e[f"{m}_ms"] for e in g) for m in MODES},
+            }
+        )
     return rows
 
 
 def latex(tests, rules):
     lines = [
-        r"\begin{tabular}{lrrrrrr}", r"\toprule",
+        r"\begin{tabular}{lrrrrrr}",
+        r"\toprule",
         r"Rule & Edits & \multicolumn{3}{c}{Campaigns run} & \multicolumn{2}{c}{Median ms} \\",
-        r" & & Full & Call graph & Behaviour & Call graph & Behaviour \\", r"\midrule",
+        r" & & Full & Call graph & Behaviour & Call graph & Behaviour \\",
+        r"\midrule",
     ]
     for r in rules:
         lines.append(
@@ -110,7 +123,9 @@ def latex(tests, rules):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("input", type=Path, nargs="?", default=ROOT / "results/edits.jsonl")
+    parser.add_argument(
+        "input", type=Path, nargs="?", default=ROOT / "results/edits.jsonl"
+    )
     args = parser.parse_args()
     edits, failed = load(args.input)
     tests = [test(edits, "graph", "behaviour"), test(edits, "full", "behaviour")]
@@ -120,7 +135,10 @@ def main():
         "failed": [{"edit": e, "change": c, "error": x} for e, c, x in failed],
         "rq1_same_as_full": sum(e["correct"] for e in edits),
         "rq2_totals": {
-            m: {k: sum(e[f"{m}_{k}"] for e in edits) for k in ("static", "rerun", "replays")}
+            m: {
+                k: sum(e[f"{m}_{k}"] for e in edits)
+                for k in ("static", "rerun", "replays")
+            }
             for m in MODES
         },
         "rq2_tests": tests,

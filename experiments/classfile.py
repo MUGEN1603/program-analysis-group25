@@ -55,7 +55,9 @@ def code_offsets(data: bytes) -> dict[str, int]:
             for _ in range(attrs):
                 attr, length = struct.unpack_from(">HI", data, pos)
                 if found is not None and utf8[attr] == "Code":
-                    found[utf8[name]] = pos + 6 + 8  # max_stack, max_locals, code_length
+                    found[utf8[name]] = (
+                        pos + 6 + 8
+                    )  # max_stack, max_locals, code_length
                 pos += 6 + length
         return pos
 
@@ -88,8 +90,12 @@ def _condition(code: bytearray, at: int, opr: str, condition: str):
 def patch(data: bytes, edit, raw: dict) -> bytes:
     """``data`` with ``edit`` applied; ``raw`` is the unedited JVM2JSON class."""
     edited = edit.apply(raw)
-    old = next(m for m in raw["methods"] if m["name"] == edit.method)["code"]["bytecode"]
-    new = next(m for m in edited["methods"] if m["name"] == edit.method)["code"]["bytecode"]
+    old = next(m for m in raw["methods"] if m["name"] == edit.method)["code"][
+        "bytecode"
+    ]
+    new = next(m for m in edited["methods"] if m["name"] == edit.method)["code"][
+        "bytecode"
+    ]
     out = bytearray(data)
     start = code_offsets(data)[edit.method]
     for a, b in zip(old, new):

@@ -16,12 +16,11 @@ import traceback
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+import edits
+import larger
 from campaign import Config
 from campaign_experiment import compare
 from campaign_snapshot import Snapshot
-
-import edits
-import larger
 
 ROOT = edits.ROOT
 FILE = "Incremental.json"
@@ -45,7 +44,10 @@ def team_entries(before: Path) -> dict[str, str]:
 
 def confirmed(outcomes):
     """The errors a fuzzer run triggered, by method."""
-    return {k: sorted(e for e, s in row.items() if s == "confirmed") for k, row in outcomes.items()}
+    return {
+        k: sorted(e for e, s in row.items() if s == "confirmed")
+        for k, row in outcomes.items()
+    }
 
 
 def row(edit, repetition, report, key):
@@ -79,14 +81,24 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repetitions", type=int, default=5)
     parser.add_argument("--only", help="run only edits whose ID starts with this")
-    parser.add_argument("--first", action="store_true", help="only the first edit of each method")
-    parser.add_argument("--copies", type=int, default=0,
-                        help="run on the larger program with this many copies of each method")
+    parser.add_argument(
+        "--first", action="store_true", help="only the first edit of each method"
+    )
+    parser.add_argument(
+        "--copies",
+        type=int,
+        default=0,
+        help="run on the larger program with this many copies of each method",
+    )
     parser.add_argument("--output", type=Path, default=ROOT / "results/edits.jsonl")
     args = parser.parse_args()
 
     original = edits.load()
-    todo = [e for e in edits.all_edits(original) if not args.only or e.id.startswith(args.only)]
+    todo = [
+        e
+        for e in edits.all_edits(original)
+        if not args.only or e.id.startswith(args.only)
+    ]
     if args.first:
         todo = [e for e in todo if e.id.endswith("-1")]
     raw = larger.build(original, args.copies) if args.copies else original
@@ -100,8 +112,9 @@ def main():
         # Unedited class compared with itself: the errors that exist before any edit.
         base = Path(tmp) / "base"
         base.mkdir()
-        report = compare(before, before, 0, 0, selected, config, "potential",
-                         "none", False, base)
+        report = compare(
+            before, before, 0, 0, selected, config, "potential", "none", False, base
+        )
         out.write(json.dumps({"baseline": confirmed(report["outcomes"])}) + "\n")
         for n, edit in enumerate(todo, 1):
             after = write_class(Path(tmp) / edit.id, edit.apply(raw))
@@ -110,15 +123,28 @@ def main():
                 scratch.mkdir()
                 try:
                     report = compare(
-                        before, after, 0, 0, selected, config, "potential",
-                        edit.id, False, scratch,
+                        before,
+                        after,
+                        0,
+                        0,
+                        selected,
+                        config,
+                        "potential",
+                        edit.id,
+                        False,
+                        scratch,
                     )
                     line = row(edit, repetition, report, entries[edit.method])
-                except Exception as e:  # an edit the analyses cannot handle
+                except Exception as e:  # noqa: BLE001 - record edits the analyses cannot handle
                     failed += 1
-                    line = {"edit": edit.id, "method": edit.method, "kind": edit.kind,
-                            "change": edit.change, "repetition": repetition,
-                            "error": f"{type(e).__name__}: {e}"}
+                    line = {
+                        "edit": edit.id,
+                        "method": edit.method,
+                        "kind": edit.kind,
+                        "change": edit.change,
+                        "repetition": repetition,
+                        "error": f"{type(e).__name__}: {e}",
+                    }
                     traceback.print_exc(file=sys.stderr)
                 out.write(json.dumps(line) + "\n")
                 out.flush()

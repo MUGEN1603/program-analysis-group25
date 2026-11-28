@@ -30,9 +30,19 @@ def spotbugs(jar: Path, classes: Path) -> set[tuple[str, str]]:
     with tempfile.NamedTemporaryFile(suffix=".xml", delete=False) as f:
         report = Path(f.name)
     subprocess.run(
-        ["java", "-jar", str(jar), "-textui", "-quiet", "-effort:max", "-low",
-         f"-xml:withMessages={report}", str(classes / CLASS)],
-        check=True, capture_output=True,
+        [
+            "java",
+            "-jar",
+            str(jar),
+            "-textui",
+            "-quiet",
+            "-effort:max",
+            "-low",
+            f"-xml:withMessages={report}",
+            str(classes / CLASS),
+        ],
+        check=True,
+        capture_output=True,
     )
     found = set()
     for bug in ET.parse(report).getroot().iter("BugInstance"):
