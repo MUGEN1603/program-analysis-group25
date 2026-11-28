@@ -127,8 +127,10 @@ def main():
         "rq3_rules": rules,
     }
     out = args.input.parent
-    (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-    (out / "table.tex").write_text(latex(tests, rules))
+    # edits.jsonl -> summary.json, larger.jsonl -> larger-summary.json, and so on
+    prefix = "" if args.input.stem == "edits" else args.input.stem + "-"
+    (out / f"{prefix}summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (out / f"{prefix}table.tex").write_text(latex(tests, rules))
     print(json.dumps(summary, indent=2))
 
 
