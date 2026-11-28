@@ -1,6 +1,32 @@
 # Group 25 independent coding handoff
 
-27 November 2026 · DTU 02242 · Gaurav's integration branch
+## Team storage update, 28 November 2026
+
+The integration includes team revision `9780560`. From the checkout root, run
+the comparison with Python 3.13 and the project dependencies installed.
+
+```sh
+export PYTHONPATH="$PWD/src:$PWD/solutions/dynamic/src:$PWD/solutions/incremental/src"
+store_dir="$(mktemp -d)"
+python -m campaign_experiment pagination --all-team-entries --policy potential --team-store "$store_dir"
+```
+
+`--team-store` writes the selected methods' summaries and classifications through
+the team's per-method `Store`. The report's `team_checkpoint` identifies the
+directory for the new revision. Each fuzzed entry retains its full ordered
+campaign under `fuzz.campaign`. The smaller `fuzz.calls` index contains
+comparable direct integer-leaf returns. The next comparison can load the full
+campaign when its old snapshot, selection, policy and campaign configuration match.
+The comparison checks all three modes against fresh results before saving.
+
+The current fuzzer uses entry bytecode literals for integer mutations and
+staggers integer bounds for mixed array/scalar inputs. Incremental static
+reuse checks the methods the interpreter visited from each entry. A change to
+a visited callee triggers fresh analysis even when its standalone summary agrees.
+
+## Independent baseline, 27 November 2026
+
+The measurements and implementation details below describe the earlier independent checkout.
 
 ## First edit and decision
 
