@@ -313,7 +313,7 @@ def interpret():
     methodid, input, max_steps = jpamb.getcase(
         "dynamic",
         "1.0",
-        "The Rice Theorem Cookers",
+        "Group 25",
         ["dynamic", "python"],
         for_science=True,
     )
