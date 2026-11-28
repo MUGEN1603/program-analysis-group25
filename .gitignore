@@ -32,3 +32,4 @@ report.sexp
 tags
 .DS_Store
 .idea/
+results/*.jsonl
