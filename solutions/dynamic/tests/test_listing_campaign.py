@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 from campaign import Config
+from campaign_snapshot import Snapshot
 from conftest import make_snapshot
 from dynamic import execute_scalar
 from hybrid import update
-from invalidation import Snapshot
 
 import jvm
 

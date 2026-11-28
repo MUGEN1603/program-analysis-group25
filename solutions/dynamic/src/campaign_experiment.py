@@ -13,8 +13,8 @@ from time import perf_counter_ns
 
 from campaign import Config, run_campaign
 from campaign_io import DirectoryCampaignStore, decode_records, encode_records
+from campaign_snapshot import Snapshot, affected_methods
 from hybrid import update
-from invalidation import Snapshot, affected_methods
 
 import jpamb
 import jvm

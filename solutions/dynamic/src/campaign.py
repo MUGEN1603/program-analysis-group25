@@ -9,8 +9,8 @@ from functools import cache
 from pathlib import Path
 
 from array_values import INT_ARRAY, IntArray, supports_signature
+from campaign_snapshot import Snapshot
 from dynamic import execute_scalar, int32
-from invalidation import Snapshot
 from scalar_execution import ScalarExecution
 
 import jvm
@@ -34,7 +34,7 @@ def engine_identity() -> str:
             "dynamic.py",
             "scalar_execution.py",
             "recorded_calls.py",
-            "invalidation.py",
+            "campaign_snapshot.py",
         )
     ]
     import jpamb

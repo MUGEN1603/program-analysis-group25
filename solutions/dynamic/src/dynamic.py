@@ -348,7 +348,7 @@ def fuzz_input(rand: random.Random, methodid: jvm.AbsMethodID) -> jpamb.case.Inp
 def analyse():
     """Run the same deterministic campaign as the incremental driver."""
     from campaign import Config, run_campaign
-    from invalidation import Snapshot
+    from campaign_snapshot import Snapshot
 
     entry = jpamb.getmethodid(
         "dynamic", "1.0", "Group 25", ["dynamic", "python"], for_science=True

@@ -8,7 +8,7 @@ from jpamb.revision import diff_methods
 
 
 def test_real_graph_selects_exactly_four(pagination):
-    from invalidation import affected_methods
+    from campaign_snapshot import affected_methods
 
     before, after = pagination
     changes = diff_methods(before.methods, after.methods)
@@ -22,7 +22,7 @@ def test_real_graph_selects_exactly_four(pagination):
 
 
 def test_diamond_cycle_and_lost_edges():
-    from invalidation import affected_methods
+    from campaign_snapshot import affected_methods
 
     old = {"a": ["b", "c"], "b": ["d"], "c": ["d"], "d": ["b"], "e": []}
     new = {"a": ["c"], "c": [], "d": [], "e": []}
@@ -84,7 +84,7 @@ def test_separate_sparse_revision_folders_need_explicit_removals(tmp_path):
 
 
 def test_real_recursive_graph_delta(tmp_path):
-    from invalidation import affected_methods
+    from campaign_snapshot import affected_methods
 
     from jpamb.revision import diff_methods
 

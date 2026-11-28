@@ -10,8 +10,8 @@ from campaign import (
     run_campaign,
     supports_signature,
 )
+from campaign_snapshot import Snapshot, affected_methods
 from dynamic import execute_scalar
-from invalidation import Snapshot, affected_methods
 from recorded_calls import check_leaf_edit
 
 import jvm

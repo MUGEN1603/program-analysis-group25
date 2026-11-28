@@ -72,7 +72,7 @@ def test_invalid_configuration(bad):
 def test_cli_uses_campaign_and_reports_cutoff_as_inconclusive(monkeypatch, capsys):
     import dynamic
     from campaign import Config, run_campaign
-    from invalidation import Snapshot
+    from campaign_snapshot import Snapshot
 
     view = Snapshot.load(ROOT / "target/decompiled")
     entry = SIZE.replace("pageSize:", "pageSizeRev0:")
@@ -150,7 +150,7 @@ def test_analysis_cli_uses_logical_seed_for_revision_entries(monkeypatch, capsys
 )
 def test_default_campaign_discovers_error_within_original_budget(key, error):
     from campaign import Config, run_campaign
-    from invalidation import Snapshot
+    from campaign_snapshot import Snapshot
 
     view = Snapshot.load(ROOT / "target/decompiled", 0)
     record = run_campaign(view, key, Config())

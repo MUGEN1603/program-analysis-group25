@@ -14,7 +14,7 @@ PAGINATION = {SIZE, COUNT, ITEMS, LAST}
 
 
 def make_snapshot(tmp_path, name, raw, revision=0):
-    from invalidation import Snapshot
+    from campaign_snapshot import Snapshot
 
     path = tmp_path / name / CLASS_FILE
     path.parent.mkdir(parents=True)
