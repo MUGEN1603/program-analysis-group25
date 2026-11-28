@@ -65,6 +65,12 @@ def integer(value: jvmc.StackValue) -> int:
     return value.value
 
 
+def reference(value: jvmc.StackValue) -> int:
+    if not isinstance(value, jvmc.StackReference):
+        raise NotImplementedError(f"Expected a reference operand, received {value!r}")
+    return value.value
+
+
 _ASSERTION = jvm.ClassName("java.lang.AssertionError")
 _ASSERTION_INIT = jvm.AbsMethodID.decode("java.lang.AssertionError.<init>:()V")
 
@@ -102,9 +108,15 @@ def step(
                 return pc, value
             frame.stack.push(jvmc.StackInt(value))
         case jvm.If(condition=op, target=target) | jvm.Ifz(condition=op, target=target):
-            right = integer(frame.stack.pop()) if isinstance(opr, jvm.If) else 0
-            left = integer(frame.stack.pop())
-            if compare(op, left, right):
+            if op in (jvm.CmpOpr.Is, jvm.CmpOpr.IsNot):
+                right = reference(frame.stack.pop()) if isinstance(opr, jvm.If) else 0
+                left = reference(frame.stack.pop())
+                matched = (left == right) if op == jvm.CmpOpr.Is else (left != right)
+            else:
+                right = integer(frame.stack.pop()) if isinstance(opr, jvm.If) else 0
+                left = integer(frame.stack.pop())
+                matched = compare(op, left, right)
+            if matched:
                 frame.pc = pc % target
                 return pc, state
         case jvm.Goto(target=target):

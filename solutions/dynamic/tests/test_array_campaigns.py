@@ -178,3 +178,102 @@ def test_all_terminating_team_cases_against_compiled_classes(pagination):
     )
     assert len(observed) == 64
     assert observed == java.splitlines()
+
+
+def test_reference_null_and_equality_checks_execute_and_reject_bad_conditions(
+    tmp_path,
+):
+    from array_values import IntArray
+
+    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    one_arg = next(m for m in raw["methods"] if m["name"] == "prefixSumsRev0")["params"]
+    two_args = [one_arg[0], one_arg[0]]
+
+    def add_method(name, params, ops):
+        raw["methods"].append(
+            {
+                "name": name,
+                "access": ["public", "static"],
+                "params": params,
+                "returns": {"type": "int"},
+                "annotations": [],
+                "exceptions": [],
+                "code": {
+                    "max_locals": len(params),
+                    "max_stack": 4,
+                    "exceptions": [],
+                    "bytecode": [dict(op, offset=i) for i, op in enumerate(ops)],
+                },
+            }
+        )
+
+    add_method(
+        "nullCheckRev0",
+        one_arg,
+        [
+            {"opr": "load", "type": "ref", "index": 0},
+            {"opr": "ifz", "condition": "isnot", "target": 4},
+            {"opr": "push", "value": {"type": "integer", "value": -1}},
+            {"opr": "return", "type": "int"},
+            {"opr": "load", "type": "ref", "index": 0},
+            {"opr": "arraylength"},
+            {"opr": "return", "type": "int"},
+        ],
+    )
+    add_method(
+        "nonNullCheckRev0",
+        one_arg,
+        [
+            {"opr": "load", "type": "ref", "index": 0},
+            {"opr": "ifz", "condition": "is", "target": 5},
+            {"opr": "load", "type": "ref", "index": 0},
+            {"opr": "arraylength"},
+            {"opr": "return", "type": "int"},
+            {"opr": "push", "value": {"type": "integer", "value": -1}},
+            {"opr": "return", "type": "int"},
+        ],
+    )
+    add_method(
+        "aliasCheckRev0",
+        two_args,
+        [
+            {"opr": "load", "type": "ref", "index": 0},
+            {"opr": "load", "type": "ref", "index": 1},
+            {"opr": "if", "condition": "isnot", "target": 5},
+            {"opr": "push", "value": {"type": "integer", "value": 1}},
+            {"opr": "return", "type": "int"},
+            {"opr": "push", "value": {"type": "integer", "value": 0}},
+            {"opr": "return", "type": "int"},
+        ],
+    )
+    add_method(
+        "badCondRev0",
+        one_arg,
+        [
+            {"opr": "load", "type": "ref", "index": 0},
+            {"opr": "ifz", "condition": "bogus", "target": 3},
+            {"opr": "push", "value": {"type": "integer", "value": 0}},
+            {"opr": "return", "type": "int"},
+        ],
+    )
+
+    view = make_snapshot(tmp_path, "refs", raw)
+    assert PREFIX + "nullCheck:([I)I" not in view.unsupported
+    assert PREFIX + "nonNullCheck:([I)I" not in view.unsupported
+    assert PREFIX + "aliasCheck:([I[I)I" not in view.unsupported
+    assert "unsupported condition bogus" in view.unsupported[PREFIX + "badCond:([I)I"]
+
+    null_check = jvm.AbsMethodID.decode(view.physical[PREFIX + "nullCheck:([I)I"])
+    nonnull_check = jvm.AbsMethodID.decode(view.physical[PREFIX + "nonNullCheck:([I)I"])
+    alias_check = jvm.AbsMethodID.decode(view.physical[PREFIX + "aliasCheck:([I[I)I"])
+
+    assert execute_scalar(view.bytecode, null_check, (IntArray(0, ()),), 50).outcome == -1
+    assert execute_scalar(view.bytecode, null_check, (IntArray(1, (10, 20)),), 50).outcome == 2
+    assert execute_scalar(view.bytecode, nonnull_check, (IntArray(0, ()),), 50).outcome == -1
+    assert execute_scalar(view.bytecode, nonnull_check, (IntArray(1, (7,)),), 50).outcome == 1
+    assert execute_scalar(
+        view.bytecode, alias_check, (IntArray(1, (5,)), IntArray(1, (5,))), 50
+    ).outcome == 1
+    assert execute_scalar(
+        view.bytecode, alias_check, (IntArray(1, (5,)), IntArray(2, (5,))), 50
+    ).outcome == 0

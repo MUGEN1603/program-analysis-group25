@@ -33,6 +33,19 @@ def test_long_opcodes():
         assert jvm.Opcode.from_json(data).real() == expected
 
 
+def test_reference_comparison_opcodes():
+    cases = [
+        ({"opr": "ifz", "offset": 0, "condition": "is", "target": 4}, "ifnull 4"),
+        ({"opr": "ifz", "offset": 1, "condition": "isnot", "target": 7}, "ifnonnull 7"),
+        ({"opr": "if", "offset": 2, "condition": "is", "target": 5}, "if_acmpeq 5"),
+        ({"opr": "if", "offset": 3, "condition": "isnot", "target": 9}, "if_acmpne 9"),
+    ]
+    for data, expected in cases:
+        op = jvm.Opcode.from_json(data)
+        assert op.real() == expected
+        assert data["condition"] in str(op)
+
+
 suite, eff = jpamb.setup()
 benchmark = suite.benchmark(eff=eff)
 

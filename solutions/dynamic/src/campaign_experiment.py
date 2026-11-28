@@ -21,15 +21,18 @@ import jvm
 from jpamb.revision import diff_methods
 
 ROOT = Path(__file__).resolve().parents[3]
-ERRORS = tuple(q for q in jpamb.QUERIES if q != "ok")
+ERRORS = (*tuple(q for q in jpamb.QUERIES if q != "ok"), "negative array size")
 
 
 def classify(summaries, records):
     outcomes, conflicts = {}, []
     for key, summary in sorted(summaries.items()):
         witnesses = records[key].witnesses if key in records else {}
+        static_errors = (
+            set(summary["outcomes"]) - {"ok"} if summary is not None else set()
+        )
         row = {}
-        for error in sorted(set(ERRORS) | witnesses.keys()):
+        for error in sorted(set(ERRORS) | witnesses.keys() | static_errors):
             if error in witnesses:
                 row[error] = "confirmed"
                 if summary is not None and error not in summary["outcomes"]:
@@ -111,7 +114,7 @@ def _static_update(view, selected, policy, *, previous=None, saved=None, mode="f
     eligible = {
         key
         for key, summary in summaries.items()
-        if summary is None or set(summary["outcomes"]).intersection(ERRORS)
+        if summary is None or bool(set(summary["outcomes"]) - {"ok"})
     }
     return summaries, eligible, records, reused
 

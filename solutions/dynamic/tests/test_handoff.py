@@ -449,3 +449,90 @@ def test_team_store_preserves_campaigns_across_listing_edits(tmp_path, monkeypat
     assert value_from_json(record["summary"]["return"]) is not None
     assert record["fuzz"]["campaign"] == first["campaigns"][caller]
     assert record["fuzz"]["campaign"]["trials"][0]["execution"]["calls"] == []
+
+
+def test_potential_policy_covers_negative_array_allocation_and_isnot_null_check(
+    tmp_path, monkeypatch
+):
+    import campaign_experiment as experiment
+
+    monkeypatch.syspath_prepend(str(ROOT / "solutions/incremental/src"))
+    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    template = next(m for m in raw["methods"] if m["name"] == "makeBucketsRev0")
+    alloc = {
+        **template,
+        "name": "allocRev0",
+        "annotations": [],
+        "code": {
+            "max_locals": 1,
+            "max_stack": 1,
+            "exceptions": [],
+            "bytecode": [
+                {"offset": 0, "opr": "load", "type": "int", "index": 0},
+                {"offset": 1, "opr": "newarray", "type": "int", "dim": 1},
+                {"offset": 2, "opr": "return", "type": "ref"},
+            ],
+        },
+    }
+    raw["methods"].append(alloc)
+    arr_param = next(m for m in raw["methods"] if m["name"] == "prefixSumsRev0")[
+        "params"
+    ]
+    safe_len = {
+        "name": "safeLenRev0",
+        "access": ["public", "static"],
+        "params": arr_param,
+        "returns": {"type": "int"},
+        "annotations": [],
+        "exceptions": [],
+        "code": {
+            "max_locals": 1,
+            "max_stack": 1,
+            "exceptions": [],
+            "bytecode": [
+                {"offset": 0, "opr": "load", "type": "ref", "index": 0},
+                {"offset": 1, "opr": "ifz", "condition": "isnot", "target": 4},
+                {"offset": 2, "opr": "push", "value": {"type": "integer", "value": 0}},
+                {"offset": 3, "opr": "return", "type": "int"},
+                {"offset": 4, "opr": "load", "type": "ref", "index": 0},
+                {"offset": 5, "opr": "arraylength"},
+                {"offset": 6, "opr": "return", "type": "int"},
+            ],
+        },
+    }
+    raw["methods"].append(safe_len)
+    folder = tmp_path / "snap"
+    scratch_all = tmp_path / "all"
+    scratch_pot = tmp_path / "pot"
+    for d in (folder, scratch_all, scratch_pot):
+        d.mkdir()
+    (folder / "Incremental.json").write_text(json.dumps(raw))
+
+    alloc_id = "jpamb.cases.Incremental.alloc:(I)[I"
+    safe_id = "jpamb.cases.Incremental.safeLen:([I)I"
+    entries = {alloc_id, safe_id}
+
+    all_report = experiment.compare(
+        folder, folder, 0, 0, entries, Config(), "all", "self", False, scratch_all
+    )
+    pot_report = experiment.compare(
+        folder,
+        folder,
+        0,
+        0,
+        entries,
+        Config(),
+        "potential",
+        "self",
+        False,
+        scratch_pot,
+    )
+
+    assert "negative array size" in pot_report["static"]["new"][alloc_id]["outcomes"]
+    assert pot_report["static"]["new"][safe_id]["outcomes"] == ["ok"]
+    assert pot_report["modes"]["full"]["counts"]["campaigns_rerun"] == 1
+    assert pot_report["outcomes"][alloc_id]["negative array size"] == "confirmed"
+    assert all_report["outcomes"][alloc_id]["negative array size"] == "confirmed"
+    assert pot_report["outcomes"][safe_id]["null pointer"] == "impossible"
+    assert not pot_report["discrepancies"] and not all_report["discrepancies"]
+    assert all(not row["mismatches"] for row in pot_report["modes"].values())

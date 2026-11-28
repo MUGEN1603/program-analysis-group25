@@ -326,11 +326,12 @@ def manystep(
             [val], after = state.pop(1)
 
             if isinstance(val, Ref):
+                jump_if_null = op in (jvm.CmpOpr.Eq, jvm.CmpOpr.Is)
                 cases = []
                 if val.null:
-                    cases.append((op == jvm.CmpOpr.Eq, Ref(True, domain.bot())))
+                    cases.append((jump_if_null, Ref(True, domain.bot())))
                 if not empty(val.length):
-                    cases.append((op == jvm.CmpOpr.Ne, Ref(False, val.length)))
+                    cases.append((not jump_if_null, Ref(False, val.length)))
             else:
                 zero = const(domain, 0)
                 cases = [
@@ -411,6 +412,8 @@ def manystep(
 
         case jvm.NewArray(dim=1):
             [count], after = state.pop(1)
+            if True in count.compare(const(domain, 0), jvm.CmpOpr.Lt):
+                yield "negative array size"
             length = count.narrow(const(domain, 0), jvm.CmpOpr.Ge, True)
             if not empty(length):
                 yield (pc + 1, after.push(Ref(False, length)))

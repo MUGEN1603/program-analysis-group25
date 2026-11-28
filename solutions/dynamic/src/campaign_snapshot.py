@@ -133,14 +133,25 @@ def _method_scope(method, owner, has_assertion_flag):
             continue
         if kind in ARRAY_OPS:
             continue
+        if kind in {"if", "ifz"}:
+            if op.get("condition") not in {
+                "eq",
+                "ne",
+                "lt",
+                "le",
+                "gt",
+                "ge",
+                "is",
+                "isnot",
+            }:
+                return f"unsupported condition {op.get('condition')}"
+            continue
         if kind not in {
             "push",
             "load",
             "store",
             "incr",
             "binary",
-            "if",
-            "ifz",
             "goto",
             "return",
             "throw",

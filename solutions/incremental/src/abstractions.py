@@ -152,7 +152,7 @@ def compare(opr: jvm.CmpOpr, a: int, b: int) -> bool:
     match opr:
         case jvm.CmpOpr.Eq | jvm.CmpOpr.Is:
             return a == b
-        case jvm.CmpOpr.Ne:
+        case jvm.CmpOpr.Ne | jvm.CmpOpr.IsNot:
             return a != b
         case jvm.CmpOpr.Lt:
             return a < b
@@ -166,10 +166,14 @@ def compare(opr: jvm.CmpOpr, a: int, b: int) -> bool:
 
 def negate(opr: jvm.CmpOpr) -> jvm.CmpOpr:
     match opr:
-        case jvm.CmpOpr.Eq | jvm.CmpOpr.Is:
+        case jvm.CmpOpr.Eq:
             return jvm.CmpOpr.Ne
         case jvm.CmpOpr.Ne:
             return jvm.CmpOpr.Eq
+        case jvm.CmpOpr.Is:
+            return jvm.CmpOpr.IsNot
+        case jvm.CmpOpr.IsNot:
+            return jvm.CmpOpr.Is
         case jvm.CmpOpr.Lt:
             return jvm.CmpOpr.Ge
         case jvm.CmpOpr.Le:
@@ -432,7 +436,7 @@ class Interval(Abstraction, Lattice):
                 return self & Interval.make(other.low(), math.inf)
             case jvm.CmpOpr.Eq | jvm.CmpOpr.Is:
                 return self & other
-            case jvm.CmpOpr.Ne:
+            case jvm.CmpOpr.Ne | jvm.CmpOpr.IsNot:
                 if other.low() == other.high():
                     c = other.low()
                     if self.low() == c:
@@ -489,7 +493,7 @@ class Interval(Abstraction, Lattice):
         match opr:
             case jvm.CmpOpr.Eq | jvm.CmpOpr.Is:
                 cases = {True: overlap, False: not same}
-            case jvm.CmpOpr.Ne:
+            case jvm.CmpOpr.Ne | jvm.CmpOpr.IsNot:
                 cases = {True: not same, False: overlap}
             case jvm.CmpOpr.Lt:
                 cases = {True: a < d, False: b >= c}
