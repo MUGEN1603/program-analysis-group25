@@ -50,7 +50,7 @@ class Backend(Protocol):
 def method_seed(seed: int, logical: str) -> int:
     """The fuzzing seed of one method, so a method's runs don't depend on which
     other methods were fuzzed before it."""
-    h = hashlib.sha256(f"{seed}:{logical}".encode("utf-8")).digest()
+    h = hashlib.sha256(f"{seed}:{logical}".encode()).digest()
     return int.from_bytes(h[:4], "big")
 
 

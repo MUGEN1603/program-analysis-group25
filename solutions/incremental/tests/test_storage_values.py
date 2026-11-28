@@ -3,10 +3,9 @@
 import json
 
 import pytest
+from abstractions import MAX, MIN, Interval, SignInterval, SignSet
 from hypothesis import given
 from hypothesis import strategies as st
-
-from abstractions import MAX, MIN, Interval, SignInterval, SignSet
 from static import BOT, Ref
 from store import make_record, normalise_fuzz
 from values import value_from_json, value_to_json
@@ -85,7 +84,12 @@ def call(callee, args, value=None, outcome="ok"):
 
 
 def test_calls_saved_once_in_fixed_order():
-    calls = [call(Q, [5, 2], 3), call(P, [10], 10), call(Q, [5, 2], 3), call(P, [0], 10)]
+    calls = [
+        call(Q, [5, 2], 3),
+        call(P, [10], 10),
+        call(Q, [5, 2], 3),
+        call(P, [0], 10),
+    ]
     fuzz = {"seed": 1, "budget": 10, "runs": [], "calls": calls}
     out = normalise_fuzz(fuzz)
     assert len(out["calls"]) == 3
@@ -101,7 +105,10 @@ def test_same_call_with_two_results_is_rejected():
 
 
 def test_failing_call_kept_apart_from_ok_call():
-    fuzz = {"runs": [], "calls": [call(Q, [1, 0], outcome="divide by zero"), call(Q, [1, 1], 1)]}
+    fuzz = {
+        "runs": [],
+        "calls": [call(Q, [1, 0], outcome="divide by zero"), call(Q, [1, 1], 1)],
+    }
     assert len(normalise_fuzz(fuzz)["calls"]) == 2
 
 
@@ -124,12 +131,17 @@ def test_record_does_not_depend_on_call_order(pairs, rnd):
             revision="r", code_hash="h", summary=summary, fuzz={"runs": [], "calls": cs}
         )
 
-    assert json.dumps(rec(calls), sort_keys=True) == json.dumps(rec(shuffled), sort_keys=True)
+    assert json.dumps(rec(calls), sort_keys=True) == json.dumps(
+        rec(shuffled), sort_keys=True
+    )
     assert len(rec(calls)["fuzz"]["calls"]) == len({(c, tuple(a)) for c, a in pairs})
 
 
 def test_record_without_fuzzing():
     rec = make_record(
-        revision="r", code_hash="h", summary={"return": {"kind": "void"}, "outcomes": ["ok"]}, fuzz=None
+        revision="r",
+        code_hash="h",
+        summary={"return": {"kind": "void"}, "outcomes": ["ok"]},
+        fuzz=None,
     )
     assert rec["fuzz"] is None

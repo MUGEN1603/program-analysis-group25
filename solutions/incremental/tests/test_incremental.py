@@ -4,11 +4,10 @@ import json
 import random
 from pathlib import Path
 
+import program as pg
 import pytest
 from hypothesis import given
 from hypothesis import strategies as st
-
-import program as pg
 from invalidation import (
     call_graph_invalidation,
     method_seed,
@@ -94,19 +93,26 @@ def test_hash_preserves_decoded_exception_indices():
 def test_hash_sees_a_retargeted_jump_after_offset_changes():
     # Both decoded methods are valid: the changed branch returns 9 instead of 8.
     def body(target, offsets):
-        ops = [{"opr": "push", "value": {"type": "integer", "value": 0}},
-               {"opr": "ifz", "condition": "eq", "target": target}]
+        ops = [
+            {"opr": "push", "value": {"type": "integer", "value": 0}},
+            {"opr": "ifz", "condition": "eq", "target": target},
+        ]
         for n in (7, 8, 9):
-            ops += [{"opr": "push", "value": {"type": "integer", "value": n}},
-                    {"opr": "return", "type": "int"}]
-        return {"bytecode": [dict(op, offset=o) for op, o in zip(ops, offsets, strict=True)]}
+            ops += [
+                {"opr": "push", "value": {"type": "integer", "value": n}},
+                {"opr": "return", "type": "int"},
+            ]
+        return {
+            "bytecode": [dict(op, offset=o) for op, o in zip(ops, offsets, strict=True)]
+        }
 
     assert pg.code_hash(body(4, [0, 1, 4, 6, 7, 9, 10, 12])) != pg.code_hash(
-        body(6, [0, 3, 6, 8, 9, 11, 12, 14]))
+        body(6, [0, 3, 6, 8, 9, 11, 12, 14])
+    )
 
 
 def test_hash_sees_constant_edit():
-    push = lambda v: {"opr": "push", "value": {"type": "integer", "value": v}}  # noqa: E731
+    push = lambda v: {"opr": "push", "value": {"type": "integer", "value": v}}
     ret = {"opr": "return", "type": "int"}
     assert pg.code_hash(code(push(1), ret)) != pg.code_hash(code(push(2), ret))
 
@@ -225,7 +231,9 @@ def test_call_graph_diamond():
 
 def test_call_graph_cycle():
     edges = {"main": ["a"], "a": ["b"], "b": ["a", "leaf"], "leaf": []}
-    _, redo = call_graph_invalidation(prog(edges).to_json(), prog(edges, {"leaf": "h1"}))
+    _, redo = call_graph_invalidation(
+        prog(edges).to_json(), prog(edges, {"leaf": "h1"})
+    )
     assert redo == {L("leaf"), L("b"), L("a"), L("main")}
 
 
@@ -254,7 +262,9 @@ def test_call_graph_redo_is_edited_plus_reachers(g):
     _, redo = call_graph_invalidation(old.to_json(), new)
 
     def reaches(m, seen=()):
-        return any(c in edited or (c not in seen and reaches(c, seen + (m,))) for c in edges[m])
+        return any(
+            c in edited or (c not in seen and reaches(c, seen + (m,))) for c in edges[m]
+        )
 
     expected = {L(m) for m in edges if m in edited or reaches(m)}
     assert redo == expected
@@ -271,18 +281,34 @@ def test_method_filename_is_safe_and_case_distinct():
 
 
 def test_record_status():
-    summary = {"return": {"kind": "int"}, "outcomes": ["ok", "divide by zero", "assertion error"]}
+    summary = {
+        "return": {"kind": "int"},
+        "outcomes": ["ok", "divide by zero", "assertion error"],
+    }
     fuzz = {"runs": [{"args": [0], "outcome": "divide by zero"}], "calls": []}
     rec = make_record(revision="x", code_hash="h", summary=summary, fuzz=fuzz)
-    assert rec["status"] == {"assertion error": UNCONFIRMED, "divide by zero": CONFIRMED}
+    assert rec["status"] == {
+        "assertion error": UNCONFIRMED,
+        "divide by zero": CONFIRMED,
+    }
     assert rec["summary"]["outcomes"] == ["assertion error", "divide by zero", "ok"]
-    same = make_record(revision="y", code_hash="h2", summary=dict(summary, outcomes=list(reversed(summary["outcomes"]))), fuzz=None)
+    same = make_record(
+        revision="y",
+        code_hash="h2",
+        summary=dict(summary, outcomes=list(reversed(summary["outcomes"]))),
+        fuzz=None,
+    )
     assert same["summary_digest"] == rec["summary_digest"]
 
 
 def test_store_roundtrip_and_copy(tmp_path):
     s = Store(tmp_path / "s")
-    rec = make_record(revision="r", code_hash="h", summary={"return": None, "outcomes": ["ok"]}, fuzz=None)
+    rec = make_record(
+        revision="r",
+        code_hash="h",
+        summary={"return": None, "outcomes": ["ok"]},
+        fuzz=None,
+    )
     s.put(L("a"), rec)
     assert (tmp_path / "s" / ".gitignore").exists()
     fresh = Store(tmp_path / "s")
@@ -317,7 +343,10 @@ class FakeBackend:
             for c in program.callees[m] - set(component):
                 outcomes |= set(summary_of(c)["outcomes"])
         self.summarised += component
-        return {m: {"return": {"kind": "int"}, "outcomes": sorted(outcomes)} for m in component}
+        return {
+            m: {"return": {"kind": "int"}, "outcomes": sorted(outcomes)}
+            for m in component
+        }
 
     def fuzz(self, program, logical, *, seed, budget):
         self.fuzzed.append(logical)
@@ -351,7 +380,9 @@ def test_call_graph_matches_full(tmp_path):
     assert stats.analysed == 4 and stats.kept == 1
     # "other" was not edited and keeps its saved fuzzer runs
     assert stats.fuzzed == 4 and L("other") not in backend.fuzzed
-    assert json.loads(inc.path_of(L("other")).read_text())["fuzz"]["seed"] == method_seed(0, L("other"))
+    assert json.loads(inc.path_of(L("other")).read_text())["fuzz"][
+        "seed"
+    ] == method_seed(0, L("other"))
 
 
 def test_unchanged_program_redoes_nothing(tmp_path):

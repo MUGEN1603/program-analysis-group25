@@ -187,7 +187,11 @@ class Program:
         """
         chosen: dict[str, MethodInfo] = {}
         for m in all_methods.values():
-            if revision is not None and m.revision is not None and m.revision > revision:
+            if (
+                revision is not None
+                and m.revision is not None
+                and m.revision > revision
+            ):
                 continue
             old = chosen.get(m.logical)
             if old is None or (m.revision or 0) > (old.revision or 0):
