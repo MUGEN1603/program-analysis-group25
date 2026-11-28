@@ -95,7 +95,7 @@ def test_signset_arithmetic(
 
 def compare(opr, x, y):
     match opr:
-        case jvm.CmpOpr.Eq:
+        case jvm.CmpOpr.Eq | jvm.CmpOpr.Is:
             return x.value == y.value
         case jvm.CmpOpr.Ne:
             return x.value != y.value
