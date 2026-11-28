@@ -52,7 +52,11 @@ def test_listing_two_revisions_and_outer_operands(tmp_path, attempts):
             if rev == 1:
                 assert [r.outcome for r in decision.replays] == [5, 1]
                 assert next_run.records[CALLER].witnesses["divide by zero"] == 1
-        assert next_run.decisions[OUTER].action == "rerun"
+        outer = next_run.decisions[OUTER]
+        assert outer.action == "rerun" and outer.trial == 0
+        assert [(r.method, r.arguments) for r in outer.replays] == [(CALLER, (1,))] * 2
+        outcomes = [2, "divide by zero", 10]
+        assert [r.outcome for r in outer.replays] == outcomes[rev - 1 : rev + 1]
         saved = next_run.records
 
 

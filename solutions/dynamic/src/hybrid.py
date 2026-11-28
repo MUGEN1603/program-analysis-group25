@@ -10,22 +10,11 @@ from campaign import (
     run_campaign,
     supports_signature,
 )
+from campaign_replay import Replay, ReplayMismatch, refresh_trial
 from campaign_snapshot import Snapshot, affected_methods
-from dynamic import execute_scalar
-from recorded_calls import check_leaf_edit
 
 import jvm
 from jpamb.revision import diff_methods
-
-
-@dataclass(frozen=True)
-class Replay:
-    trial: int
-    revision: str
-    method: str
-    arguments: tuple[int, ...]
-    outcome: int | str | None
-    steps: int
 
 
 @dataclass(frozen=True)
@@ -87,63 +76,42 @@ def _carry(record, old, new):
     return replace(record, revision=new.identity, trials=tuple(trials))
 
 
-def _check_campaign(record, old, new, leaf, affected):
+def _check_campaign(record, old, new, affected):
     replays = []
+    trials = []
     for trial in record.trials:
-        execution = trial.execution
-        if type(execution.outcome) is not int:
+        try:
+            execution = refresh_trial(
+                trial.execution,
+                record.entry,
+                old,
+                new,
+                affected,
+                trial.ordinal,
+                replays,
+            )
+        except ReplayMismatch as exc:
             return Decision(
                 "rerun",
-                "Caller outcome outside pure integer replay",
+                str(exc),
                 trial.ordinal,
-                replays=tuple(replays),
-                fallback=True,
-            )
-        if any(
-            call.parent is None and old.logical.get(call.method) in affected - {leaf}
-            for call in execution.calls
-        ):
-            return Decision(
-                "rerun",
-                "Affected indirect call requires a fresh trace",
-                trial.ordinal,
-                replays=tuple(replays),
-                fallback=True,
-            )
-
-        def replay(revision, key, args, ordinal=trial.ordinal):
-            view = old if revision == old.identity else new
-            physical = jvm.AbsMethodID.decode(view.physical[key])
-            result = execute_scalar(view.bytecode, physical, args, record.config.limit)
-            replays.append(
-                Replay(ordinal, revision, key, args, result.outcome, result.steps)
-            )
-            return result.leaf_return()
-
-        decision = check_leaf_edit(
-            execution.replay_trial(old.logical), new.identity, leaf, replay
-        )
-        if decision.action == "rerun":
-            return Decision(
-                "rerun",
-                decision.reason,
-                trial.ordinal,
-                decision.call_index,
+                exc.index,
                 tuple(replays),
-                fallback=not decision.reason.startswith(
-                    ("Return changed", "Leaf cost changed")
-                ),
-            )
-    return Decision(
-        "reuse",
+                fallback=exc.fallback,
+            ), None
+        trials.append(replace(trial, execution=execution))
+    reason = (
         "All affected trial observations agree"
         if replays
-        else "All trials completed without calling the changed method",
-        replays=tuple(replays),
+        else "All trials completed without calling an affected method"
+    )
+    return (
+        Decision("reuse", reason, replays=tuple(replays)),
+        replace(record, revision=new.identity, trials=tuple(trials)),
     )
 
 
-def _decide(key, mode, record, old, new, config, changes, changed, affected):
+def _decide(key, mode, record, old, new, config, changed, affected):
     if mode == "full":
         return Decision("rerun", "Fresh reference")
     if key in changed:
@@ -162,24 +130,8 @@ def _decide(key, mode, record, old, new, config, changes, changed, affected):
         return Decision("reuse", "Outside old and new caller closure")
     if mode == "graph":
         return Decision("rerun", "In old or new caller closure")
-    if key in old.heap_methods or key in new.heap_methods:
-        return Decision(
-            "rerun",
-            "Affected array campaign requires a fresh heap trace",
-            fallback=True,
-        )
-    if len(changed) != 1 or not changes["modified"]:
-        return Decision("rerun", "Replay requires one modified method", fallback=True)
-    (leaf,) = changes["modified"]
-    sig = jvm.AbsMethodID.decode(new.physical[leaf]).extension
-    if (
-        new.graph[leaf]
-        or old.graph[leaf]
-        or sig.return_type != jvm.Int()
-        or any(p != jvm.Int() for p in sig.params)
-    ):
-        return Decision("rerun", "Edit outside pure integer leaf replay", fallback=True)
-    return _check_campaign(record, old, new, leaf, affected)
+    # An affected unchanged caller needs trial-level replay before scheduling.
+    return None
 
 
 def update(
@@ -219,13 +171,13 @@ def update(
             )
             continue
         record = saved.get(key)
-        decision = _decide(
-            key, mode, record, old, new, config, changes, changed, affected
-        )
+        decision = _decide(key, mode, record, old, new, config, changed, affected)
+        if decision is None:
+            decision, record = _check_campaign(record, old, new, affected)
+        elif decision.action == "reuse":
+            record = _carry(record, old, new)
         if decision.action == "rerun":
             record = runner(new, key, config)
-        else:
-            record = _carry(record, old, new)
         records[key] = record
         decisions[key] = replace(decision, complete=record.complete)
     return Update(

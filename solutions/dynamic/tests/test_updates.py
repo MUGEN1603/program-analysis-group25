@@ -2,7 +2,7 @@ import json
 from dataclasses import asdict, replace
 
 import pytest
-from campaign import SCHEMA, Campaign, Config, Trial, engine_identity, run_campaign
+from campaign import Config, run_campaign
 from conftest import (
     CLASS_FILE,
     COUNT,
@@ -13,33 +13,8 @@ from conftest import (
     ROOT,
     SIZE,
     make_snapshot,
+    scripted,
 )
-from dynamic import execute_scalar
-
-import jvm
-
-
-def scripted(inputs, invocations):
-    # Controlled test policy. Both old and cold runs execute every specified input.
-    def run(view, entry, config):
-        invocations.append((view.identity, entry))
-        seen = set()
-        trials = []
-        for ordinal, args in enumerate(inputs):
-            result = execute_scalar(
-                view.bytecode,
-                jvm.AbsMethodID.decode(view.physical[entry]),
-                args,
-                config.limit,
-            )
-            new = set(result.entry_path) - seen
-            seen.update(new)
-            trials.append(Trial(ordinal, None, tuple(sorted(new)), result))
-        return Campaign(
-            entry, view.identity, SCHEMA, engine_identity(), config, tuple(trials)
-        )
-
-    return run
 
 
 @pytest.mark.parametrize(
@@ -215,7 +190,7 @@ def test_two_edits_refresh_dependencies(tmp_path):
 
 
 @pytest.mark.parametrize("mode", ["cost", "exception", "cutoff"])
-def test_scalar_reruns_on_changed_cost_or_inconclusive_observation(tmp_path, mode):
+def test_scalar_cost_cutoff_and_completed_exception(tmp_path, mode):
     raw = json.loads((ROOT / CLASS_FILE).read_text())
     old = make_snapshot(tmp_path, "old-cost", raw)
     leaf = next(m for m in raw["methods"] if m["name"] == "pageSizeRev0")
@@ -235,8 +210,13 @@ def test_scalar_reruns_on_changed_cost_or_inconclusive_observation(tmp_path, mod
     from hybrid import update
 
     result = update(old, new, saved, {COUNT}, cfg, "behaviour", runner=run)
-    assert result.decisions[COUNT].action == "rerun"
-    assert result.decisions[COUNT].complete == (mode != "cutoff")
+    decision = result.decisions[COUNT]
+    if mode == "exception":
+        assert saved[COUNT].trials[0].execution.outcome == "assertion error"
+        assert decision.action == "reuse" and not decision.replays
+    else:
+        assert decision.action == "rerun"
+    assert decision.complete == (mode != "cutoff")
     assert result.records[COUNT] == run(new, COUNT, cfg)
     if mode == "cost":
         assert "cost changed" in result.decisions[COUNT].reason

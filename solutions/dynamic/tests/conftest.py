@@ -31,3 +31,31 @@ def pagination(tmp_path):
     assert literal["value"] == 10
     literal["value"] = 11
     return before, make_snapshot(tmp_path, "after", raw)
+
+
+def scripted(inputs, invocations):
+    """Run the same explicit inputs in the incremental and fresh campaigns."""
+    from campaign import SCHEMA, Campaign, Trial, engine_identity
+    from dynamic import execute_scalar
+
+    import jvm
+
+    def run(view, entry, config):
+        invocations.append((view.identity, entry))
+        seen = set()
+        trials = []
+        for ordinal, args in enumerate(inputs):
+            result = execute_scalar(
+                view.bytecode,
+                jvm.AbsMethodID.decode(view.physical[entry]),
+                args,
+                config.limit,
+            )
+            new = set(result.entry_path) - seen
+            seen.update(new)
+            trials.append(Trial(ordinal, None, tuple(sorted(new)), result))
+        return Campaign(
+            entry, view.identity, SCHEMA, engine_identity(), config, tuple(trials)
+        )
+
+    return run

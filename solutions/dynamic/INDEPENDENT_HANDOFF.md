@@ -1,5 +1,20 @@
 # Group 25 independent coding handoff
 
+## Affected call replay
+
+The comparison driver uses the union of callers in both revision graphs. For an
+unchanged eligible entry it replays each affected direct call on the operands
+recorded by that trial. Replay starts with the remaining instruction budget,
+original array references and allocation usage. A return or exception, elapsed
+instructions, writes to argument arrays, and allocation counts must agree.
+When they do, the new nested call records replace the old ones. A changed or
+incomplete observation reruns the whole campaign. Schema 3 invalidates older
+records that lack allocation evidence.
+
+Run `python -m pytest -q solutions/dynamic/tests/test_call_replay.py solutions/dynamic/tests/test_listing_campaign.py`
+with the import path below. The two-edit tests also load the serialized first
+update before checking the next edit against a fresh campaign.
+
 ## Team storage update, 28 November 2026
 
 The integration includes team revision `9780560`. From the checkout root, run

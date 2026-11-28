@@ -15,7 +15,7 @@ from scalar_execution import ScalarExecution
 
 import jvm
 
-SCHEMA = 2
+SCHEMA = 3
 BOUNDARIES = (0, 1, -1, -(2**31), 2**31 - 1)
 INCONCLUSIVE = {"step limit reached", "unsupported"}
 
@@ -30,6 +30,7 @@ def engine_identity() -> str:
             "campaign.py",
             "array_values.py",
             "hybrid.py",
+            "campaign_replay.py",
             "campaign_io.py",
             "dynamic.py",
             "scalar_execution.py",

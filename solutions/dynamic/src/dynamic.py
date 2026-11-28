@@ -4,7 +4,9 @@ import re
 import sys
 
 from array_values import (
+    EMPTY_HEAP,
     MAX_ARRAY_CELLS,
+    HeapPosition,
     IntArray,
     arguments_after,
     initialize_arguments,
@@ -123,7 +125,7 @@ def step(
                     observe(state.heap, v, t)
                     for v, t in zip(operands, params, strict=True)
                 )
-                trace.enter(pc.offset, method, args)
+                trace.enter(pc.offset, method, args, state.heap)
             return pc, state
         case jvm.NewArray(type=jvm.Int(), dim=1):
             size = integer(frame.stack.pop())
@@ -240,6 +242,8 @@ def execute_scalar(
     entry: jvm.AbsMethodID,
     arguments: tuple[int | bool | IntArray, ...],
     limit: int,
+    *,
+    heap_before: HeapPosition | None = None,
 ) -> ScalarExecution:
     """Execute supplied inputs with assertions enabled and one global instruction limit."""
     if not isinstance(bc, ScalarBytecode):
@@ -259,7 +263,7 @@ def execute_scalar(
         frame = jvmc.Frame.from_method(bc.getmethod(entry))
         state = jvmc.State(jvmc.Heap(), jvmc.CallStack.from_frames([frame]))
         trace.allocated_cells = initialize_arguments(
-            frame, state.heap, args, entry.extension.params
+            frame, state.heap, args, entry.extension.params, heap_before
         )
         initialized = True
         for _ in range(limit):
@@ -298,6 +302,7 @@ def execute_scalar(
         tuple(trace.entry_path),
         tuple(trace.calls),
         diagnostic,
+        heap_after=trace.heap_position(state.heap) if initialized else EMPTY_HEAP,
         **extra,
     )
 

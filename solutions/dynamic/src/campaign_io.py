@@ -6,7 +6,7 @@ from dataclasses import asdict
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from array_values import IntArray
+from array_values import HeapPosition, IntArray
 from campaign import SCHEMA, Campaign, Config, Trial, engine_identity
 from scalar_execution import (
     ArrayExecution,
@@ -66,6 +66,10 @@ def _value(data):
 def _observation(data, scalar, array):
     data["arguments"] = tuple(_value(a) for a in data["arguments"])
     data["outcome"] = _value(data["outcome"])
+    if scalar is Invocation:
+        data["heap_before"] = HeapPosition(**data["heap_before"])
+    if data["heap_after"] is not None:
+        data["heap_after"] = HeapPosition(**data["heap_after"])
     if "arguments_after" in data:
         if data["arguments_after"] is not None:
             data["arguments_after"] = tuple(_value(a) for a in data["arguments_after"])

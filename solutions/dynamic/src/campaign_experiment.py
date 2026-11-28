@@ -122,7 +122,10 @@ def _counts(result):
         "campaigns_rerun": sum(d.action == "rerun" for d in decisions),
         "campaigns_reused": sum(d.action == "reuse" for d in decisions),
         "fallbacks": sum(d.fallback for d in decisions),
-        "leaf_executions": sum(len(d.replays) for d in decisions),
+        "call_replays": sum(len(d.replays) for d in decisions),
+        "leaf_executions": sum(
+            r.nested_calls == 0 for d in decisions for r in d.replays
+        ),
         "unsupported_entries": sum(d.action == "unsupported" for d in decisions),
         "incomplete_campaigns": sum(
             not record.complete for record in result.records.values()

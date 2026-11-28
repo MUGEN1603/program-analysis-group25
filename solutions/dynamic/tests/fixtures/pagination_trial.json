@@ -32,7 +32,15 @@
       ],
       "start": 3,
       "end": 28,
-      "outcome": 10
+      "outcome": 10,
+      "heap_before": {
+        "objects": 0,
+        "cells": 0
+      },
+      "heap_after": {
+        "objects": 0,
+        "cells": 0
+      }
     },
     {
       "parent": 0,
@@ -43,7 +51,15 @@
       ],
       "start": 9,
       "end": 16,
-      "outcome": 10
+      "outcome": 10,
+      "heap_before": {
+        "objects": 0,
+        "cells": 0
+      },
+      "heap_after": {
+        "objects": 0,
+        "cells": 0
+      }
     },
     {
       "parent": null,
@@ -56,7 +72,15 @@
       ],
       "start": 35,
       "end": 94,
-      "outcome": 5
+      "outcome": 5,
+      "heap_before": {
+        "objects": 0,
+        "cells": 0
+      },
+      "heap_after": {
+        "objects": 0,
+        "cells": 0
+      }
     },
     {
       "parent": 2,
@@ -68,7 +92,15 @@
       ],
       "start": 38,
       "end": 63,
-      "outcome": 10
+      "outcome": 10,
+      "heap_before": {
+        "objects": 0,
+        "cells": 0
+      },
+      "heap_after": {
+        "objects": 0,
+        "cells": 0
+      }
     },
     {
       "parent": 3,
@@ -79,7 +111,15 @@
       ],
       "start": 44,
       "end": 51,
-      "outcome": 10
+      "outcome": 10,
+      "heap_before": {
+        "objects": 0,
+        "cells": 0
+      },
+      "heap_after": {
+        "objects": 0,
+        "cells": 0
+      }
     },
     {
       "parent": 2,
@@ -90,8 +130,20 @@
       ],
       "start": 73,
       "end": 80,
-      "outcome": 10
+      "outcome": 10,
+      "heap_before": {
+        "objects": 0,
+        "cells": 0
+      },
+      "heap_after": {
+        "objects": 0,
+        "cells": 0
+      }
     }
   ],
-  "diagnostic": null
+  "diagnostic": null,
+  "heap_after": {
+    "objects": 0,
+    "cells": 0
+  }
 }

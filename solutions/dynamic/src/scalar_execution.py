@@ -3,7 +3,13 @@
 from collections.abc import Mapping
 from dataclasses import dataclass, replace
 
-from array_values import IntArray, arguments_after, supports_signature
+from array_values import (
+    EMPTY_HEAP,
+    HeapPosition,
+    IntArray,
+    arguments_after,
+    supports_signature,
+)
 from recorded_calls import LeafReturn, RecordedCall, ScalarTrial
 
 import jpamb
@@ -61,7 +67,9 @@ class Invocation:
     arguments: tuple[int | bool | IntArray, ...]
     start: int  # completed instruction count immediately after invokestatic
     end: int | None = None  # includes the callee's return or throw
-    outcome: int | str | IntArray | None = None
+    outcome: int | bool | str | IntArray | None = None
+    heap_before: HeapPosition = EMPTY_HEAP
+    heap_after: HeapPosition | None = None
 
 
 @dataclass(frozen=True)
@@ -75,6 +83,7 @@ class ScalarExecution:
     entry_path: tuple[int, ...]
     calls: tuple[Invocation, ...]
     diagnostic: str | None = None
+    heap_after: HeapPosition = EMPTY_HEAP
 
     def leaf_return(self) -> LeafReturn | None:
         if (
@@ -142,7 +151,10 @@ class CallTrace:
         self.active: list[int] = []
         self.root_value: int | IntArray | None = None
 
-    def enter(self, site, method, arguments):
+    def heap_position(self, heap):
+        return HeapPosition(len(heap.memory), self.allocated_cells)
+
+    def enter(self, site, method, arguments, heap):
         parent = self.active[-1] if self.active else None
         self.active.append(len(self.calls))
         record = (
@@ -150,11 +162,22 @@ class CallTrace:
             if any(isinstance(a, IntArray) for a in arguments)
             else Invocation
         )
-        self.calls.append(record(parent, site, method.encode(), arguments, self.steps))
+        self.calls.append(
+            record(
+                parent,
+                site,
+                method.encode(),
+                arguments,
+                self.steps,
+                heap_before=self.heap_position(heap),
+            )
+        )
 
     def finish_call(self, value, heap):
         index = self.active.pop()
         call = self.calls[index]
         if isinstance(call, ArrayInvocation):
             call = replace(call, arguments_after=arguments_after(heap, call.arguments))
-        self.calls[index] = replace(call, outcome=value, end=self.steps)
+        self.calls[index] = replace(
+            call, outcome=value, end=self.steps, heap_after=self.heap_position(heap)
+        )
