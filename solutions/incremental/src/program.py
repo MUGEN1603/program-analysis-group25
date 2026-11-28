@@ -80,43 +80,23 @@ def _invoked_id(op: dict) -> str | None:
 def normalise_code(code: dict) -> dict:
     """The parts of a method's code that decide its behaviour, independent of revisions.
 
-    - ``offset`` is dropped and branch targets / exception ranges become op indices,
-      so an edit only changes the ops it touches.
+    - Drop raw byte offsets. JVM2JSON branch targets and exception ranges
+      already index the instruction list.
     - Invoked method names are replaced by their logical names.
     """
-    ops = code["bytecode"]
-    index_of = {op["offset"]: i for i, op in enumerate(ops)}
-
-    def idx(offset):
-        if offset in index_of:
-            return index_of[offset]
-        if not ops or offset > ops[-1]["offset"]:
-            return len(ops)  # an exclusive end past the last op
-        return ["offset", offset]  # not on an op boundary; keep it as is
-
     norm_ops = []
-    for op in ops:
+    for op in code["bytecode"]:
         op = {k: v for k, v in op.items() if k != "offset"}
-        if "target" in op:
-            op["target"] = idx(op["target"])
         if op["opr"] == "invoke":
             op["method"] = dict(op["method"], name=_strip_rev(op["method"]["name"]))
         norm_ops.append(op)
 
-    exceptions = [
-        {
-            **e,
-            "start": idx(e["start"]),
-            "end": idx(e["end"]),
-            "handler": idx(e["handler"]),
-        }
-        for e in code.get("exceptions") or []
-    ]
-    return {"bytecode": norm_ops, "exceptions": exceptions}
+    return {"bytecode": norm_ops, "exceptions": code.get("exceptions") or []}
 
 
 def code_hash(code: dict) -> str:
-    return sha256(normalise_code(code))
+    # Records hashed with the former offset conversion must be recomputed once.
+    return sha256({"version": 2, "code": normalise_code(code)})
 
 
 @dataclass(frozen=True)

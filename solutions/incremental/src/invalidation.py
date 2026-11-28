@@ -134,10 +134,12 @@ def run(
         }
 
     redo = set(program.methods) if redo is None else set(redo)
-    # The call graph is written after the records, so every method in it has one;
-    # checking it avoids opening every record file.
+    # The graph may outlive a missing record. Check existence without loading JSON.
     stored = store.callgraph()
     redo |= program.methods.keys() - stored.keys()
+    redo.update(
+        m for m in program.methods if m not in redo and not store.path_of(m).is_file()
+    )
 
     meta = store.meta()
     if meta and (meta.get("seed"), meta.get("budget")) != (seed, budget):

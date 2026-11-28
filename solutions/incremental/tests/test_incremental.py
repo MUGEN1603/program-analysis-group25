@@ -78,11 +78,31 @@ def test_hash_ignores_offsets_but_not_targets():
 
     def with_goto(target_index, shift):
         c = code(load, {"opr": "goto", "target": None}, ret, shift=shift)
-        c["bytecode"][1]["target"] = c["bytecode"][target_index]["offset"]
+        c["bytecode"][1]["target"] = target_index
         return c
 
     assert pg.code_hash(with_goto(2, 0)) == pg.code_hash(with_goto(2, 100))
     assert pg.code_hash(with_goto(2, 0)) != pg.code_hash(with_goto(0, 0))
+
+
+def test_hash_preserves_decoded_exception_indices():
+    a = code(*[{"opr": "return", "type": "int"}] * 5)
+    a["exceptions"] = [{"start": 0, "end": 2, "handler": 3, "catchType": None}]
+    assert pg.normalise_code(a)["exceptions"] == a["exceptions"]
+
+
+def test_hash_sees_a_retargeted_jump_after_offset_changes():
+    # Both decoded methods are valid: the changed branch returns 9 instead of 8.
+    def body(target, offsets):
+        ops = [{"opr": "push", "value": {"type": "integer", "value": 0}},
+               {"opr": "ifz", "condition": "eq", "target": target}]
+        for n in (7, 8, 9):
+            ops += [{"opr": "push", "value": {"type": "integer", "value": n}},
+                    {"opr": "return", "type": "int"}]
+        return {"bytecode": [dict(op, offset=o) for op, o in zip(ops, offsets, strict=True)]}
+
+    assert pg.code_hash(body(4, [0, 1, 4, 6, 7, 9, 10, 12])) != pg.code_hash(
+        body(6, [0, 3, 6, 8, 9, 11, 12, 14]))
 
 
 def test_hash_sees_constant_edit():
@@ -348,3 +368,24 @@ def test_seed_mismatch_is_an_error(tmp_path):
     run_full(s, prog(DIAMOND), FakeBackend({}), budget=3)
     with pytest.raises(ValueError):
         run_call_graph(Store(s.root), prog(DIAMOND), FakeBackend({}), budget=4)
+
+
+def test_missing_method_record_is_rebuilt(tmp_path):
+    program = prog(DIAMOND)
+    store = Store(tmp_path / "results")
+    run_full(store, program, FakeBackend({}), budget=3)
+    store.path_of(L("other")).unlink()
+
+    reopened = Store(store.root)
+    stats = run_call_graph(reopened, program, FakeBackend({}), budget=3)
+    assert stats.analysed == 1
+    assert reopened.get(L("other")) is not None
+
+
+@pytest.mark.parametrize("destination", [".", "..", "child"])
+def test_store_copy_rejects_overlapping_paths(tmp_path, destination):
+    store = Store(tmp_path / "results")
+    store.set_meta(seed=3)
+    with pytest.raises(ValueError, match="overlap"):
+        store.copy_to(store.root / destination)
+    assert store.meta()["seed"] == 3

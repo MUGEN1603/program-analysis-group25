@@ -238,6 +238,9 @@ class Store:
     def copy_to(self, dest: Path | str) -> "Store":
         """A copy of this store at ``dest`` (replacing what is there)."""
         dest = Path(dest)
+        source, target = self.root.resolve(), dest.resolve()
+        if target.is_relative_to(source) or source.is_relative_to(target):
+            raise ValueError(f"Store and destination overlap: {source}, {target}")
         if dest.exists():
             shutil.rmtree(dest)
         if self.root.exists():
