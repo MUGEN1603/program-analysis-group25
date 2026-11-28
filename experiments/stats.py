@@ -29,6 +29,8 @@ def load(path):
     runs = defaultdict(list)
     for line in path.read_text().splitlines():
         r = json.loads(line)
+        if "baseline" in r:
+            continue
         runs[r["edit"]].append(r)
     edits, failed = [], []
     for edit, rs in runs.items():

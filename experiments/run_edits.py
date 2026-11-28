@@ -42,6 +42,11 @@ def team_entries(before: Path) -> dict[str, str]:
     }
 
 
+def confirmed(outcomes):
+    """The errors a fuzzer run triggered, by method."""
+    return {k: sorted(e for e, s in row.items() if s == "confirmed") for k, row in outcomes.items()}
+
+
 def row(edit, repetition, report, key):
     old, new = report["static"]["old"].get(key), report["static"]["new"].get(key)
     return {
@@ -54,6 +59,7 @@ def row(edit, repetition, report, key):
         "summary_changed": old != new,
         "affected": len(report["affected"]),
         "discrepancies": len(report["discrepancies"]),
+        "confirmed": confirmed(report["outcomes"]),
         "modes": {
             mode: {
                 "ms": v["elapsed_ns"] / 1e6,
@@ -84,6 +90,12 @@ def main():
         before = write_class(Path(tmp) / "before", raw)
         entries = team_entries(before)
         selected = set(entries.values())
+        # Unedited class compared with itself: the errors that exist before any edit.
+        base = Path(tmp) / "base"
+        base.mkdir()
+        report = compare(before, before, 0, 0, selected, config, "potential",
+                         "none", False, base)
+        out.write(json.dumps({"baseline": confirmed(report["outcomes"])}) + "\n")
         for n, edit in enumerate(todo, 1):
             after = write_class(Path(tmp) / edit.id, edit.apply(raw))
             for repetition in range(1, args.repetitions + 1):
