@@ -2,6 +2,7 @@ import json
 import os
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 from campaign import Config
@@ -391,3 +392,60 @@ def test_compare_rejects_a_snapshot_that_moves_between_modes(
             store=store,
         )
     assert not list(store.folder.glob("*.json"))
+
+
+def test_team_store_preserves_campaigns_across_listing_edits(tmp_path, monkeypatch):
+    inc = str(ROOT / "solutions/incremental/src")
+    monkeypatch.syspath_prepend(inc)
+    monkeypatch.setenv(
+        "PYTHONPATH", inc + os.pathsep + os.environ.get("PYTHONPATH", "")
+    )
+    from store import Store
+    from values import value_from_json
+
+    folder = ROOT / "solutions/dynamic/tests/fixtures/listing_one"
+    caller = "ListingOne.caller:(I)I"
+    outer = "ListingOne.outer:(I)I"
+    helper = "ListingOne.helper:(I)I"
+
+    def run(old, new):
+        return json.loads(
+            subprocess.check_output(
+                [
+                    sys.executable,
+                    "-m",
+                    "campaign_experiment",
+                    "compare",
+                    str(folder),
+                    str(folder),
+                    "--before-revision",
+                    str(old),
+                    "--after-revision",
+                    str(new),
+                    "--policy",
+                    "potential",
+                    "--entry",
+                    caller,
+                    "--entry",
+                    outer,
+                    "--entry",
+                    helper,
+                    "--team-store",
+                    str(tmp_path),
+                    "--traces",
+                ],
+                cwd=ROOT,
+            )
+        )
+
+    first = run(0, 1)
+    second = run(1, 2)
+    assert second["old_campaigns_loaded"] == sorted(first["campaigns"])
+    assert first["campaigns"] == second["old_campaigns"]
+    assert all(not row["mismatches"] for row in second["modes"].values())
+    store = Store(Path(first["team_checkpoint"]))
+    record = store.get(caller)
+    assert record["status"]["divide by zero"] == "confirmed"
+    assert value_from_json(record["summary"]["return"]) is not None
+    assert record["fuzz"]["campaign"] == first["campaigns"][caller]
+    assert record["fuzz"]["campaign"]["trials"][0]["execution"]["calls"] == []

@@ -154,11 +154,22 @@ def compare(
     removed=(),
     *,
     store=None,
+    team_store=None,
 ):
     old = Snapshot.load(before, before_rev)
     old_static, eligible, old_summaries, _ = _static_update(old, selected, policy)
     old_eligible = eligible
-    stored = store.load(old.identity, old_eligible, config) if store is not None else {}
+    if team_store is not None:
+        from team_checkpoint import TeamCheckpoint
+
+        if store is not None:
+            raise ValueError("Choose one campaign store")
+        team_old = TeamCheckpoint(team_store, old, selected, config, policy)
+        stored = team_old.load(old_eligible)
+    else:
+        stored = (
+            store.load(old.identity, old_eligible, config) if store is not None else {}
+        )
     # The normal no-edit scheduler validates revision, engine, config and trials,
     # and fills each missing or incompatible entry with a fresh campaign.
     prepared = update(old, old, stored, old_eligible, config, "graph")
@@ -258,11 +269,13 @@ def compare(
     if traces:
         report["old_campaigns"] = json.loads(cache.read_text())
         report["campaigns"] = json.loads((scratch / "behaviour.json").read_text())
-    if (
-        store is not None
-        and not conflicts
-        and not any(row["mismatches"] for row in modes.values())
-    ):
+    agreed = not conflicts and not any(row["mismatches"] for row in modes.values())
+    if team_store is not None and agreed:
+        team_new = TeamCheckpoint(team_store, new, selected, config, policy)
+        team_old.save(old_static, initial, classify(old_static, initial)[0])
+        team_new.save(reference_static, result.records, outcomes)
+        report["team_checkpoint"] = str(team_new.store.root)
+    if store is not None and agreed:
         store.save(old.identity, old_eligible, config, initial)
         store.save(new.identity, eligible, config, result.records)
     return report
@@ -330,7 +343,13 @@ def main():
         help="intentional logical removal across suffixes; repeat for each ID",
     )
     for cmd in (demo, files):
-        cmd.add_argument(
+        storage = cmd.add_mutually_exclusive_group()
+        storage.add_argument(
+            "--team-store",
+            type=Path,
+            help="persist summaries and lossless campaign traces in the team per-method Store",
+        )
+        storage.add_argument(
             "--campaign-store",
             type=Path,
             help="load the previous revision's campaigns and save validated checkpoints here",
@@ -401,6 +420,7 @@ def main():
             args.traces,
             scratch,
             getattr(args, "removed", ()),
+            team_store=args.team_store,
             store=DirectoryCampaignStore(args.campaign_store)
             if args.campaign_store
             else None,
