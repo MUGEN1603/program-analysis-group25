@@ -1,0 +1,85 @@
+{
+  "edits": 20,
+  "failed": [],
+  "rq1_same_as_full": 20,
+  "rq2_totals": {
+    "full": {
+      "static": 4000,
+      "rerun": 3200,
+      "replays": 0
+    },
+    "graph": {
+      "static": 46,
+      "rerun": 42,
+      "replays": 0
+    },
+    "behaviour": {
+      "static": 46,
+      "rerun": 33,
+      "replays": 488
+    }
+  },
+  "rq2_tests": [
+    {
+      "pair": "Call graph vs Behaviour-based",
+      "n": 20,
+      "median_a_ms": 862.5976,
+      "median_b_ms": 809.4913,
+      "median_speedup": 1.0209041341488045,
+      "b_faster_on": 14,
+      "W": 60.0,
+      "p": 0.09730720520019531
+    },
+    {
+      "pair": "Full vs Behaviour-based",
+      "n": 20,
+      "median_a_ms": 3679.5922499999997,
+      "median_b_ms": 809.4913,
+      "median_speedup": 4.540912529000927,
+      "b_faster_on": 20,
+      "W": 0.0,
+      "p": 1.9073486328125e-06
+    }
+  ],
+  "rq3_rules": [
+    {
+      "rule": "restructure",
+      "edits": 4,
+      "full_static": 800,
+      "graph_static": 16,
+      "behaviour_static": 16,
+      "full_rerun": 640,
+      "graph_rerun": 14,
+      "behaviour_rerun": 5,
+      "full_ms": 2985.79745,
+      "graph_ms": 750.1252999999999,
+      "behaviour_ms": 654.9158
+    },
+    {
+      "rule": "same summary",
+      "edits": 10,
+      "full_static": 2000,
+      "graph_static": 16,
+      "behaviour_static": 16,
+      "full_rerun": 1600,
+      "graph_rerun": 16,
+      "behaviour_rerun": 16,
+      "full_ms": 4101.1242,
+      "graph_ms": 939.07475,
+      "behaviour_ms": 869.6785500000001
+    },
+    {
+      "rule": "change summary",
+      "edits": 6,
+      "full_static": 1200,
+      "graph_static": 14,
+      "behaviour_static": 14,
+      "full_rerun": 960,
+      "graph_rerun": 12,
+      "behaviour_rerun": 12,
+      "full_ms": 3741.4879,
+      "graph_ms": 822.80285,
+      "behaviour_ms": 809.4913
+    }
+  ]
+}
