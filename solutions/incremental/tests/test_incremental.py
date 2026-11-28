@@ -389,3 +389,21 @@ def test_store_copy_rejects_overlapping_paths(tmp_path, destination):
     with pytest.raises(ValueError, match="overlap"):
         store.copy_to(store.root / destination)
     assert store.meta()["seed"] == 3
+
+
+def test_concurrent_record_writes_publish_complete_json(tmp_path, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    barrier = Barrier(2)
+    dump = json.dump
+
+    def simultaneous_dump(*args, **kwargs):
+        dump(*args, **kwargs)
+        barrier.wait(timeout=5)
+
+    monkeypatch.setattr(json, "dump", simultaneous_dump)
+    store = Store(tmp_path)
+    with ThreadPoolExecutor(max_workers=2) as writers:
+        list(writers.map(lambda n: Store(tmp_path).put("method", {"n": n}), [1, 2]))
+    assert store.get("method")["n"] in {1, 2}
