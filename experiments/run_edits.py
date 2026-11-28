@@ -21,6 +21,7 @@ from campaign_experiment import compare
 from campaign_snapshot import Snapshot
 
 import edits
+import larger
 
 ROOT = edits.ROOT
 FILE = "Incremental.json"
@@ -78,11 +79,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repetitions", type=int, default=5)
     parser.add_argument("--only", help="run only edits whose ID starts with this")
+    parser.add_argument("--first", action="store_true", help="only the first edit of each method")
+    parser.add_argument("--copies", type=int, default=0,
+                        help="run on the larger program with this many copies of each method")
     parser.add_argument("--output", type=Path, default=ROOT / "results/edits.jsonl")
     args = parser.parse_args()
 
-    raw = edits.load()
-    todo = [e for e in edits.all_edits(raw) if not args.only or e.id.startswith(args.only)]
+    original = edits.load()
+    todo = [e for e in edits.all_edits(original) if not args.only or e.id.startswith(args.only)]
+    if args.first:
+        todo = [e for e in todo if e.id.endswith("-1")]
+    raw = larger.build(original, args.copies) if args.copies else original
     args.output.parent.mkdir(parents=True, exist_ok=True)
     config = Config()
     failed = 0
