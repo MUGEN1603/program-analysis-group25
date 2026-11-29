@@ -1,0 +1,13 @@
+\begin{tabular}{lrrrrrr}
+\toprule
+Rule & Edits & \multicolumn{3}{c}{Campaigns run} & \multicolumn{2}{c}{Median ms} \\
+ & & Full & Call graph & Behaviour & Call graph & Behaviour \\
+\midrule
+restructure & 4 & 640 & 14 & 5 & 750.1 & 654.9 \\
+same summary & 10 & 1600 & 16 & 16 & 939.1 & 869.7 \\
+change summary & 6 & 960 & 12 & 12 & 822.8 & 809.5 \\
+\bottomrule
+\end{tabular}
+
+% Call graph vs Behaviour-based: n=20, medians 862.6 vs 809.5 ms, speed-up 1.02x, W=60, p=0.097
+% Full vs Behaviour-based: n=20, medians 3679.6 vs 809.5 ms, speed-up 4.54x, W=0, p=1.9e-06
