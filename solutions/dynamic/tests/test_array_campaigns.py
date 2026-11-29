@@ -267,13 +267,30 @@ def test_reference_null_and_equality_checks_execute_and_reject_bad_conditions(
     nonnull_check = jvm.AbsMethodID.decode(view.physical[PREFIX + "nonNullCheck:([I)I"])
     alias_check = jvm.AbsMethodID.decode(view.physical[PREFIX + "aliasCheck:([I[I)I"])
 
-    assert execute_scalar(view.bytecode, null_check, (IntArray(0, ()),), 50).outcome == -1
-    assert execute_scalar(view.bytecode, null_check, (IntArray(1, (10, 20)),), 50).outcome == 2
-    assert execute_scalar(view.bytecode, nonnull_check, (IntArray(0, ()),), 50).outcome == -1
-    assert execute_scalar(view.bytecode, nonnull_check, (IntArray(1, (7,)),), 50).outcome == 1
-    assert execute_scalar(
-        view.bytecode, alias_check, (IntArray(1, (5,)), IntArray(1, (5,))), 50
-    ).outcome == 1
-    assert execute_scalar(
-        view.bytecode, alias_check, (IntArray(1, (5,)), IntArray(2, (5,))), 50
-    ).outcome == 0
+    assert (
+        execute_scalar(view.bytecode, null_check, (IntArray(0, ()),), 50).outcome == -1
+    )
+    assert (
+        execute_scalar(view.bytecode, null_check, (IntArray(1, (10, 20)),), 50).outcome
+        == 2
+    )
+    assert (
+        execute_scalar(view.bytecode, nonnull_check, (IntArray(0, ()),), 50).outcome
+        == -1
+    )
+    assert (
+        execute_scalar(view.bytecode, nonnull_check, (IntArray(1, (7,)),), 50).outcome
+        == 1
+    )
+    assert (
+        execute_scalar(
+            view.bytecode, alias_check, (IntArray(1, (5,)), IntArray(1, (5,))), 50
+        ).outcome
+        == 1
+    )
+    assert (
+        execute_scalar(
+            view.bytecode, alias_check, (IntArray(1, (5,)), IntArray(2, (5,))), 50
+        ).outcome
+        == 0
+    )
