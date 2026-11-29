@@ -1592,7 +1592,7 @@
   :"jpamb.cases.Extended.unsafeNestedLoopDivisor!(0, 4, 0, 0, 10)I" (control
     :coverage (
       :"jpamb.cases.Extended.unsafeNestedLoopDivisor:(IIIII)I" (coverage
-        :reachable (0 1 2 3 4 5 6 30 31 32)
+        :reachable (0 1 2 3 4 5 6 32 30 31)
       )
     )
     :results ("divide by zero")
@@ -1870,7 +1870,7 @@
   :"jpamb.cases.Incremental.daysInMonthRev0!(2023, 4)I" (control
     :coverage (
       :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
-        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 34 35)
+        :reachable (0 1 2 3 4 5 6 7 34 35 12 13 14 22 23 24)
       )
     )
     :results (ok)
@@ -4736,6 +4736,12809 @@
       )
       :"jpamb.cases.advanced.CWE502.whitelist_deserialization:(Ljava/lang/String;)V" (coverage
         :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 32 33 34 35 36)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.checkDateRev1:(III)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.checkDateRev1!(2023, 1, 0)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev1:(III)V" (coverage
+        :reachable (0 1 2 3 9 10 11 12)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDateRev1!(2023, 13, 1)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDateRev1!(2023, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDateRev1!(2024, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 13)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 18 19 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.checkDateRev2:(III)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.checkDateRev2!(2023, 1, 0)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.checkDateRev2!(2023, 13, 1)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDateRev2!(2023, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDateRev2!(2024, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDateRev3:(III)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.checkDateRev3!(2023, 1, 0)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDateRev3!(2023, 13, 1)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDateRev3!(2023, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDateRev3!(2024, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 18 19 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.checkDateRev4:(III)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.checkDateRev4!(2023, 1, 0)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDateRev4!(2023, 13, 1)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDateRev4!(2023, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.checkDateRev4!(2024, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 18 19 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDateRev5:(III)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.checkDateRev5!(2023, 1, 0)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDateRev5!(2023, 13, 1)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDateRev5!(2023, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDateRev5!(2024, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 18 19 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev1:(III)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev1!(2023, 1, 0)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev1!(2023, 13, 1)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev1!(2023, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 11 12 13 14 15 16 19 20)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev1!(2024, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 11 12 13 14 15 16 17 18 20)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev2:(III)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev2!(2023, 1, 0)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev2!(2023, 13, 1)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev2!(2023, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev2!(2024, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 18 19 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev3:(III)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev3!(2023, 1, 0)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev3!(2023, 13, 1)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev3!(2023, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev3!(2024, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev4:(III)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev4!(2023, 1, 0)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev4!(2023, 13, 1)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev4!(2023, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev4!(2024, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 18 19 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev5:(III)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev5!(2023, 1, 0)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev5!(2023, 13, 1)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev5!(2023, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_daysInMonthRev5!(2024, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev1:(III)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev1:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev1!(2023, 1, 0)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev1!(2023, 13, 1)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev1!(2023, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev1:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev1!(2024, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 18 19 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev1:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev2:(III)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev2:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev2!(2023, 1, 0)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev2!(2023, 13, 1)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev2!(2023, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev2:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev2!(2024, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 18 19 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev2:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev3:(III)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev3:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev3!(2023, 1, 0)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev3!(2023, 13, 1)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev3!(2023, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev3:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev3!(2024, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 18 19 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev3:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev4:(III)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev4:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev4!(2023, 1, 0)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev4!(2023, 13, 1)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev4!(2023, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev4:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev4!(2024, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev4:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev5:(III)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev5:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev5!(2023, 1, 0)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev5!(2023, 13, 1)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev5!(2023, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev5:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.checkDate_isLeapRev5!(2024, 2, 29)V" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev5:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.countsRev1:([II)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev1:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+    )
+    :results ("null pointer" ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.countsRev1!([I:0], -1)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev1:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("null pointer")
+  )
+  :"jpamb.cases.Incremental.countsRev1!([I:1, 2, 2], 2)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev1:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.countsRev1!([I:3], 2)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev1:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.countsRev1!([I:], -1)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev1:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.countsRev2:([II)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev2:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.countsRev2!([I:0], -1)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev2:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.countsRev2!([I:1, 2, 2], 2)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev2:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.countsRev2!([I:3], 2)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev2:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.countsRev2!([I:], -1)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev2:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.countsRev3:([II)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev3:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.countsRev3!([I:0], -1)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev3:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.countsRev3!([I:1, 2, 2], 2)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev3:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.countsRev3!([I:3], 2)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev3:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.countsRev3!([I:], -1)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev3:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.countsRev4:([II)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev4:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+    )
+    :results (ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.countsRev4!([I:0], -1)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev4:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.countsRev4!([I:1, 2, 2], 2)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev4:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.countsRev4!([I:3], 2)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev4:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.countsRev4!([I:], -1)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev4:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.countsRev5:([II)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev5:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+    )
+    :results ("null pointer" ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.countsRev5!([I:0], -1)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev5:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("null pointer")
+  )
+  :"jpamb.cases.Incremental.countsRev5!([I:1, 2, 2], 2)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev5:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.countsRev5!([I:3], 2)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev5:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.countsRev5!([I:], -1)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev5:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev1:([II)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev1:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev1:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("null pointer" ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev1!([I:0], -1)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev1:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev1:(I)[I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+    )
+    :results ("null pointer")
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev1!([I:1, 2, 2], 2)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev1:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev1:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev1!([I:3], 2)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev1:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev1:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev1!([I:], -1)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev1:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev1:(I)[I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev2:([II)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev2:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev2:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+    )
+    :results ("null pointer" ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev2!([I:0], -1)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev2:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev2:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev2!([I:1, 2, 2], 2)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev2:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev2:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("null pointer")
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev2!([I:3], 2)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev2:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev2:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("null pointer")
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev2!([I:], -1)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev2:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev2:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev3:([II)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev3:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev3:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("null pointer" ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev3!([I:0], -1)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev3:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev3:(I)[I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+    )
+    :results ("null pointer")
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev3!([I:1, 2, 2], 2)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev3:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev3:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev3!([I:3], 2)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev3:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev3:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev3!([I:], -1)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev3:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev3:(I)[I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev4:([II)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev4:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev4:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results (ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev4!([I:0], -1)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev4:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev4:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev4!([I:1, 2, 2], 2)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev4:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev4:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev4!([I:3], 2)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev4:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev4:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev4!([I:], -1)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev4:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev4:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev5:([II)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev5:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev5:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+    )
+    :results (ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev5!([I:0], -1)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev5:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev5:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev5!([I:1, 2, 2], 2)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev5:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev5:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev5!([I:3], 2)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev5:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev5:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev5!([I:], -1)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev5:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev5:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev6:([II)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev6:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev6:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("null pointer" ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev6!([I:0], -1)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev6:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev6:(I)[I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+    )
+    :results ("null pointer")
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev6!([I:1, 2, 2], 2)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev6:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev6:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev6!([I:3], 2)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev6:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev6:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.counts_makeBucketsRev6!([I:], -1)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev6:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev6:(I)[I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYearRev1:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYearRev1!(2023, 1, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYearRev1!(2023, 2, 29)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev1:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYearRev1!(2024, 3, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 18 19 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYearRev2:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYearRev2!(2023, 1, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYearRev2!(2023, 2, 29)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev2:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYearRev2!(2024, 3, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYearRev3:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYearRev3!(2023, 1, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYearRev3!(2023, 2, 29)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev3:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYearRev3!(2024, 3, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYearRev4:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYearRev4!(2023, 1, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYearRev4!(2023, 2, 29)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev4:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYearRev4!(2024, 3, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYearRev5:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYearRev5!(2023, 1, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYearRev5!(2023, 2, 29)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev5:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYearRev5!(2024, 3, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_checkDateRev1:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_checkDateRev1!(2023, 1, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_checkDateRev1!(2023, 2, 29)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev1:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_checkDateRev1!(2024, 3, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_checkDateRev2:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev2:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_checkDateRev2!(2023, 1, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev2:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_checkDateRev2!(2023, 2, 29)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev2:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_checkDateRev2!(2024, 3, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev2:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_checkDateRev3:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev3:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable -
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_checkDateRev3!(2023, 1, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev3:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_checkDateRev3!(2023, 2, 29)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev3:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_checkDateRev3!(2024, 3, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev3:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_checkDateRev4:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_checkDateRev4!(2023, 1, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev4:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_checkDateRev4!(2023, 2, 29)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_checkDateRev4!(2024, 3, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev4:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_checkDateRev5:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev5:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable -
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_checkDateRev5!(2023, 1, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev5:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_checkDateRev5!(2023, 2, 29)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev5:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_checkDateRev5!(2024, 3, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev5:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev1:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 11 12 13 14 15 16 19 20 21 22 23 24 25 26 27 28 29 30 31 32 35 36)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev1!(2023, 1, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 11 12 13 21 22 23 24 25 26 27 28 29 30 31 32 35 36)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev1!(2023, 2, 29)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev1:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 11 12 13 14 15 16 19 20)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev1!(2024, 3, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 11 12 13 14 15 21 22 23 24 25 26 27 28 29 30 31 32 35 36)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev2:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev2!(2023, 1, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev2!(2023, 2, 29)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev2:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev2!(2024, 3, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev3:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev3:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev3!(2023, 1, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev3:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev3!(2023, 2, 29)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev3:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev3!(2024, 3, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev3:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev4:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev4!(2023, 1, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev4:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev4!(2023, 2, 29)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev4:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev4!(2024, 3, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev5:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev5:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev5!(2023, 1, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev5:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev5!(2023, 2, 29)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev5:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev5!(2024, 3, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev5:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_isLeapRev1:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev1:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_isLeapRev1!(2023, 1, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_isLeapRev1!(2023, 2, 29)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev1:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev1:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_isLeapRev1!(2024, 3, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_isLeapRev2:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev2:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_isLeapRev2!(2023, 1, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_isLeapRev2!(2023, 2, 29)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev2:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev2:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_isLeapRev2!(2024, 3, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_isLeapRev3:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev3:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_isLeapRev3!(2023, 1, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_isLeapRev3!(2023, 2, 29)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev3:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev3:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_isLeapRev3!(2024, 3, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_isLeapRev4:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev4:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_isLeapRev4!(2023, 1, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_isLeapRev4!(2023, 2, 29)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev4:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev4:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_isLeapRev4!(2024, 3, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_isLeapRev5:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev5:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_isLeapRev5!(2023, 1, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 19 20)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.dayOfYear_isLeapRev5!(2023, 2, 29)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev5:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev5:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.dayOfYear_isLeapRev5!(2024, 3, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysBetweenRev1:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetweenRev1:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysBetweenRev1!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetweenRev1:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetweenRev1!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysBetweenRev1:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysBetweenRev2:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetweenRev2:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysBetweenRev2!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetweenRev2:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysBetweenRev2!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysBetweenRev2:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysBetweenRev3:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetweenRev3:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysBetweenRev3!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetweenRev3:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysBetweenRev3!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysBetweenRev3:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetweenRev4:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetweenRev4:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysBetweenRev4!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetweenRev4:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetweenRev4!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysBetweenRev4:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysBetweenRev5:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetweenRev5:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysBetweenRev5!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetweenRev5:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysBetweenRev5!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysBetweenRev5:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysBetween_checkDateRev1:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetween_checkDateRev1:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysBetween_checkDateRev1!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetween_checkDateRev1:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_checkDateRev1!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysBetween_checkDateRev1:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysBetween_checkDateRev2:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev2:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysBetween_checkDateRev2:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_checkDateRev2!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev2:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysBetween_checkDateRev2:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_checkDateRev2!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev2:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysBetween_checkDateRev2:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_checkDateRev3:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysBetween_checkDateRev3:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_checkDateRev3!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev3:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysBetween_checkDateRev3:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_checkDateRev3!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysBetween_checkDateRev3:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_checkDateRev4:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev4:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysBetween_checkDateRev4:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_checkDateRev4!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev4:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysBetween_checkDateRev4:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_checkDateRev4!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev4:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysBetween_checkDateRev4:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_checkDateRev5:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysBetween_checkDateRev5:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_checkDateRev5!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev5:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysBetween_checkDateRev5:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_checkDateRev5!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_checkDateRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysBetween_checkDateRev5:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_dayOfYearRev1:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetween_dayOfYearRev1:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysBetween_dayOfYearRev1!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetween_dayOfYearRev1:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_dayOfYearRev1!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysBetween_dayOfYearRev1:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 18 19 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysBetween_dayOfYearRev2:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetween_dayOfYearRev2:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysBetween_dayOfYearRev2!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetween_dayOfYearRev2:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysBetween_dayOfYearRev2!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetween_dayOfYearRev2:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_dayOfYearRev3:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysBetween_dayOfYearRev3:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_dayOfYearRev3!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysBetween_dayOfYearRev3:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_dayOfYearRev3!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysBetween_dayOfYearRev3:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_dayOfYearRev4:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysBetween_dayOfYearRev4:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysBetween_dayOfYearRev4!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysBetween_dayOfYearRev4:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_dayOfYearRev4!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysBetween_dayOfYearRev4:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysBetween_dayOfYearRev5:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysBetween_dayOfYearRev5:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_dayOfYearRev5!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysBetween_dayOfYearRev5:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_dayOfYearRev5!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDateRev0:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYearRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysBetween_dayOfYearRev5:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_daysInMonthRev1:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetween_daysInMonthRev1:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 11 12 13 14 15 16 19 20 21 22 23 24 25 26 27 28 29 30 31 32 35 36)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysBetween_daysInMonthRev1!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetween_daysInMonthRev1:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 11 12 13 14 15 16 19 20 21 22 23 24 25 26 27 28 29 30 31 32 35 36)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_daysInMonthRev1!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysBetween_daysInMonthRev1:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 11 12 13 14 21 22 23 24 25 26 27 28 29 30 31 32 35 36)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysBetween_daysInMonthRev2:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetween_daysInMonthRev2:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysBetween_daysInMonthRev2!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetween_daysInMonthRev2:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_daysInMonthRev2!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysBetween_daysInMonthRev2:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysBetween_daysInMonthRev3:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev3:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysBetween_daysInMonthRev3:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_daysInMonthRev3!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev3:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysBetween_daysInMonthRev3:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_daysInMonthRev3!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev3:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysBetween_daysInMonthRev3:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_daysInMonthRev4:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysBetween_daysInMonthRev4:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_daysInMonthRev4!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysBetween_daysInMonthRev4:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_daysInMonthRev4!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.daysBetween_daysInMonthRev4:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_daysInMonthRev5:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev5:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysBetween_daysInMonthRev5:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_daysInMonthRev5!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev5:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysBetween_daysInMonthRev5:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_daysInMonthRev5!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_daysInMonthRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_daysInMonthRev5:(III)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysBetween_daysInMonthRev5:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_isLeapRev1:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetween_isLeapRev1:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev1:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysBetween_isLeapRev1!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetween_isLeapRev1:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev1:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_isLeapRev1!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev1:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysBetween_isLeapRev1:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysBetween_isLeapRev2:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetween_isLeapRev2:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev2:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysBetween_isLeapRev2!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetween_isLeapRev2:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev2:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_isLeapRev2!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev2:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysBetween_isLeapRev2:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysBetween_isLeapRev3:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetween_isLeapRev3:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev3:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysBetween_isLeapRev3!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetween_isLeapRev3:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev3:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_isLeapRev3!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev3:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysBetween_isLeapRev3:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysBetween_isLeapRev4:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetween_isLeapRev4:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev4:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysBetween_isLeapRev4!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetween_isLeapRev4:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev4:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_isLeapRev4!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev4:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysBetween_isLeapRev4:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysBetween_isLeapRev5:(IIIII)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetween_isLeapRev5:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev5:(I)Z" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysBetween_isLeapRev5!(2023, 3, 1, 2, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20)
+      )
+      :"jpamb.cases.Incremental.daysBetween_isLeapRev5:(IIIII)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev5:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysBetween_isLeapRev5!(2024, 1, 1, 12, 31)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.checkDate_isLeapRev5:(III)V" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14)
+      )
+      :"jpamb.cases.Incremental.dayOfYear_isLeapRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18)
+      )
+      :"jpamb.cases.Incremental.daysBetween_isLeapRev5:(IIIII)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev1:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev1!(2023, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 11 12 13 21 22 23 24 25 26 27 28 29 30 31 32 35 36)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev1!(2023, 13)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev1!(2023, 4)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 33 34 11 12 13 21 22 23)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev1!(2024, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 11 12 13 14 15 16 17 18 20)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev2:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev2!(2023, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev2!(2023, 13)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev2!(2023, 4)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 34 35 12 13 14 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev2!(2024, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 18 19 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev3:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev3!(2023, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev3!(2023, 13)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev3!(2023, 4)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev3!(2024, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev4:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 21 22 23 24 34 35)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev4!(2023, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev4!(2023, 13)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev4!(2023, 4)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 34 35 12 13 14 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev4!(2024, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 18 19 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev0:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev5:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev5!(2023, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev5!(2023, 13)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev5!(2023, 4)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysInMonthRev5!(2024, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev1:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev1:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev1!(2023, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev1!(2023, 13)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev1!(2023, 4)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 34 35 12 13 14 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev1!(2024, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 18 19 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev1:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev2:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev2:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev2!(2023, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev2!(2023, 13)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev2!(2023, 4)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 34 35 12 13 14 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev2!(2024, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 18 19 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev2:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev3:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev3:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev3!(2023, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev3!(2023, 13)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev3!(2023, 4)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 34 35 12 13 14 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev3!(2024, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 18 19 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev3:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev4:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev4:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev4!(2023, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev4!(2023, 13)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev4!(2023, 4)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 34 35 12 13 14 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev4!(2024, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev4:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev5:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37)
+      )
+      :"jpamb.cases.Incremental.isLeapRev5:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev5!(2023, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 22 23 24 25 26 27 28 29 30 31 32 33 36 37)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev5!(2023, 13)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev5!(2023, 4)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 34 35 12 13 14 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.daysInMonth_isLeapRev5!(2024, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.daysInMonth_isLeapRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 14 15 16 17 20 21)
+      )
+      :"jpamb.cases.Incremental.isLeapRev5:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.digitCountRev1:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results (* "divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.digitCountRev1!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.digitCountRev1!(1234, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.digitCountRev1!(5, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.digitCountRev1!(5, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.digitCountRev2:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results (* ok)
+  )
+  :"jpamb.cases.Incremental.digitCountRev2!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.digitCountRev2!(1234, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.digitCountRev2!(5, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.digitCountRev2!(5, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.digitCountRev3:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12)
+      )
+    )
+    :results (* "divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.digitCountRev3!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.digitCountRev3!(1234, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.digitCountRev3!(5, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.digitCountRev3!(5, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.digitCountRev4:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results (* ok)
+  )
+  :"jpamb.cases.Incremental.digitCountRev4!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.digitCountRev4!(1234, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.digitCountRev4!(5, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.digitCountRev4!(5, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.digitCountRev5:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results (* "divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.digitCountRev5!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.digitCountRev5!(1234, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.digitCountRev5!(5, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.digitCountRev5!(5, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.gcdRev1:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.gcdRev1!(0, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev1:(II)I" (coverage
+        :reachable (0 1 4 5 6 7)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.gcdRev1!(12, 18)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev1:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.gcdRev1!(7, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev1:(II)I" (coverage
+        :reachable (0 1 4 5 6 7)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.gcdRev2:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev2:(II)I" (coverage
+        :reachable (0 1 2 5 6 7 8 9)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.gcdRev2!(0, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev2:(II)I" (coverage
+        :reachable (0 1 2 5 6 7 8)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.gcdRev2!(12, 18)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev2:(II)I" (coverage
+        :reachable (0 1 2 5 6 7 8 9)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.gcdRev2!(7, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev2:(II)I" (coverage
+        :reachable (0 1 2 5 6 7 8)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.gcdRev3:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.gcdRev3!(0, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev3:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.gcdRev3!(12, 18)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.gcdRev3!(7, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev3:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.gcdRev4:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.gcdRev4!(0, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev4:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.gcdRev4!(12, 18)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.gcdRev4!(7, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev4:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.gcdRev5:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev5:(II)I" (coverage
+        :reachable (0 1 2 5 6 7 8 9)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.gcdRev5!(0, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev5:(II)I" (coverage
+        :reachable (0 1 2 5 6 7 8)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.gcdRev5!(12, 18)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev5:(II)I" (coverage
+        :reachable (0 1 2 5 6 7 8 9)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.gcdRev5!(7, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev5:(II)I" (coverage
+        :reachable (0 1 2 5 6 7 8)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.hexWidthRev1:(I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidthRev1:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidthRev1!(-1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidthRev1:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 10 11 12 13)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidthRev1!(0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidthRev1:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidthRev1!(255)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidthRev1:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidthRev2:(I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidthRev2:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidthRev2!(-1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidthRev2:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 10 11 12 13)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidthRev2!(0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidthRev2:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidthRev2!(255)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidthRev2:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidthRev3:(I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidthRev3:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.hexWidthRev3!(-1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+      :"jpamb.cases.Incremental.hexWidthRev3:(I)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.widthRev0:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.hexWidthRev3!(0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidthRev3:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidthRev3!(255)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+      :"jpamb.cases.Incremental.hexWidthRev3:(I)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.widthRev0:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.hexWidthRev4:(I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidthRev4:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidthRev4!(-1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidthRev4:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 10 11 12 13)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidthRev4!(0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidthRev4:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidthRev4!(255)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidthRev4:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_digitCountRev1:(I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_digitCountRev1:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 10 11 12 13 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_digitCountRev1!(-1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_digitCountRev1:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 10 11 12 13)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_digitCountRev1!(0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_digitCountRev1:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_digitCountRev1!(255)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_digitCountRev1:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_digitCountRev2:(I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_digitCountRev2:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (* ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_digitCountRev2!(-1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_digitCountRev2:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_digitCountRev2!(0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.hexWidth_digitCountRev2:(I)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.hexWidth_digitCountRev2!(255)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_digitCountRev2:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_digitCountRev3:(I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.hexWidth_digitCountRev3:(I)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.hexWidth_digitCountRev3!(-1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.hexWidth_digitCountRev3:(I)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.hexWidth_digitCountRev3!(0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.hexWidth_digitCountRev3:(I)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.hexWidth_digitCountRev3!(255)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.hexWidth_digitCountRev3:(I)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.hexWidth_digitCountRev4:(I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_digitCountRev4:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_digitCountRev4!(-1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_digitCountRev4:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 10 11 12 13)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_digitCountRev4!(0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_digitCountRev4:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_digitCountRev4!(255)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_digitCountRev4:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_digitCountRev5:(I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_digitCountRev5:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_digitCountRev5!(-1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_digitCountRev5:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_digitCountRev5!(0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_digitCountRev5:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_digitCountRev5!(255)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_digitCountRev5:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_widthRev1:(I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_widthRev1:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_widthRev1!(-1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_widthRev1:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 10 11 12 13 14)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_widthRev1!(0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_widthRev1:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_widthRev1!(255)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_widthRev1:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 10 15 16)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_widthRev2:(I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_widthRev2:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_widthRev2!(-1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_widthRev2:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_widthRev2!(0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_widthRev2:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_widthRev2!(255)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_widthRev2:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_widthRev3:(I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_widthRev3:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_widthRev3!(-1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_widthRev3:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_widthRev3!(0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_widthRev3:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 9 10 15 16)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_widthRev3!(255)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_widthRev3:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 9 10 15 16)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_widthRev4:(I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_widthRev4:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_widthRev4!(-1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_widthRev4:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 10 11 12 13)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_widthRev4!(0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_widthRev4:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_widthRev4!(255)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_widthRev4:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_widthRev5:(I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_widthRev5:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_widthRev5!(-1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_widthRev5:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_widthRev5!(0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_widthRev5:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.hexWidth_widthRev5!(255)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.hexWidth_widthRev5:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.widthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 10 11 12 13)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.isLeapRev1:(I)Z" (control
+    :coverage (
+      :"jpamb.cases.Incremental.isLeapRev1:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.isLeapRev1!(1900)Z" (control
+    :coverage (
+      :"jpamb.cases.Incremental.isLeapRev1:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.isLeapRev1!(2000)Z" (control
+    :coverage (
+      :"jpamb.cases.Incremental.isLeapRev1:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.isLeapRev1!(2024)Z" (control
+    :coverage (
+      :"jpamb.cases.Incremental.isLeapRev1:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.isLeapRev2:(I)Z" (control
+    :coverage (
+      :"jpamb.cases.Incremental.isLeapRev2:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.isLeapRev2!(1900)Z" (control
+    :coverage (
+      :"jpamb.cases.Incremental.isLeapRev2:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.isLeapRev2!(2000)Z" (control
+    :coverage (
+      :"jpamb.cases.Incremental.isLeapRev2:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.isLeapRev2!(2024)Z" (control
+    :coverage (
+      :"jpamb.cases.Incremental.isLeapRev2:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.isLeapRev3:(I)Z" (control
+    :coverage (
+      :"jpamb.cases.Incremental.isLeapRev3:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.isLeapRev3!(1900)Z" (control
+    :coverage (
+      :"jpamb.cases.Incremental.isLeapRev3:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.isLeapRev3!(2000)Z" (control
+    :coverage (
+      :"jpamb.cases.Incremental.isLeapRev3:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.isLeapRev3!(2024)Z" (control
+    :coverage (
+      :"jpamb.cases.Incremental.isLeapRev3:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.isLeapRev4:(I)Z" (control
+    :coverage (
+      :"jpamb.cases.Incremental.isLeapRev4:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.isLeapRev4!(1900)Z" (control
+    :coverage (
+      :"jpamb.cases.Incremental.isLeapRev4:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.isLeapRev4!(2000)Z" (control
+    :coverage (
+      :"jpamb.cases.Incremental.isLeapRev4:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.isLeapRev4!(2024)Z" (control
+    :coverage (
+      :"jpamb.cases.Incremental.isLeapRev4:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.isLeapRev5:(I)Z" (control
+    :coverage (
+      :"jpamb.cases.Incremental.isLeapRev5:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.isLeapRev5!(1900)Z" (control
+    :coverage (
+      :"jpamb.cases.Incremental.isLeapRev5:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.isLeapRev5!(2000)Z" (control
+    :coverage (
+      :"jpamb.cases.Incremental.isLeapRev5:(I)Z" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.isLeapRev5!(2024)Z" (control
+    :coverage (
+      :"jpamb.cases.Incremental.isLeapRev5:(I)Z" (coverage
+        :reachable (0 1 2 3 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev1:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev1!(0, -1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev1:(III)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev1!(0, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 16 17 18 19 20 21 22 23 32 33)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev1!(10, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev1!(9, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev2:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev2!(0, -1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev2:(III)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev2!(0, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev2!(10, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev2!(9, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev3:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev3!(0, -1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev3:(III)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev3!(0, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 12 13 14 15)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev3!(10, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev3!(9, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev4:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev4!(0, -1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev4:(III)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev4!(0, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev4!(10, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev4!(9, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev5:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev5!(0, -1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev5:(III)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev5!(0, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev5!(10, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev5!(9, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev6:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev6!(0, -1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev6:(III)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev6!(0, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev6!(10, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPageRev6!(9, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev1:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev1!(0, -1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev1:(III)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev1!(0, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 9 10 11 12 13 14 15 16 17 18 19 20 21 22)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev1!(10, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.pageCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 9 10 11 12 13 14 15 16 17 18 19 20 21 22)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev1!(9, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+      :"jpamb.cases.Incremental.pageCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 9 10 11 12 13 14 15 16 17 18 19 20 21 22)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev2:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+      :"jpamb.cases.Incremental.pageCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev2!(0, -1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+      :"jpamb.cases.Incremental.pageCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev2!(0, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev2:(III)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev2!(10, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev2:(III)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev2!(9, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev2:(III)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev3:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev3!(0, -1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev3:(III)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev3!(0, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 9 10 11 12 13 14 15 16 17 18 19 20 21 22)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev3!(10, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.pageCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 9 10 11 12 13 14 15 16 17 18 19 20 21 22)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev3!(9, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+      :"jpamb.cases.Incremental.pageCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 9 10 11 12 13 14 15 16 17 18 19 20 21 22)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev4:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev4!(0, -1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev4:(III)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev4!(0, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev4!(10, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev4!(9, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev5:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev5!(0, -1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev5:(III)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev5!(0, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev5!(10, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.pageCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev5!(9, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+      :"jpamb.cases.Incremental.pageCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev6:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCountRev6:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev6!(0, -1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev6:(III)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCountRev6:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev6!(0, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCountRev6:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev6!(10, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.pageCountRev6:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageCountRev6!(9, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.pageCountRev6:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev1:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev1:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev1!(0, -1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev1:(III)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev1!(0, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev1:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev1:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev1!(10, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev1:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev1:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev1!(9, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev1:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev1:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev2:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev2:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev2!(0, -1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev2:(III)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev2!(0, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev2:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev2:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev2!(10, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev2:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev2:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev2!(9, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev2:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev2:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev3:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev3:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev3!(0, -1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev3:(III)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev3!(0, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev3:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev3:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev3!(10, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev3:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev3:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev3!(9, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev3:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev3:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev4:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev4:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev4!(0, -1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev4:(III)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev4!(0, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev4:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev4:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev4!(10, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev4:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev4:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev4!(9, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev4:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev4:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev5:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev5:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev5!(0, -1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev5:(III)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev5!(0, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev5:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev5:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev5!(10, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev5:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev5:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev5!(9, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev5:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev5:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev6:(III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev6:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev6:(I)I" (coverage
+        :reachable (0 1 4 5 6 7 8)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev6!(0, -1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev6:(III)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev6:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev6!(0, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev6:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev6:(I)I" (coverage
+        :reachable (0 1 4 5 6 7 8)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev6!(10, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev6:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev6:(I)I" (coverage
+        :reachable (0 1 4 5 6 7 8)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev6!(9, 95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev6:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev6:(I)I" (coverage
+        :reachable (0 1 4 5 6 7 8)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItemsRev1:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItemsRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItemsRev1!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItemsRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItemsRev1!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItemsRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItemsRev1!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItemsRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItemsRev2:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItemsRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItemsRev2!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItemsRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItemsRev2!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItemsRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItemsRev2!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItemsRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItemsRev3:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItemsRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItemsRev3!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItemsRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItemsRev3!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItemsRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItemsRev3!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItemsRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItemsRev4:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItemsRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItemsRev4!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItemsRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItemsRev4!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItemsRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItemsRev4!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItemsRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItemsRev5:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItemsRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItemsRev5!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItemsRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItemsRev5!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItemsRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItemsRev5!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev0:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItemsRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev1:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev1!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 12 13 14 15)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev1!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 16 17 18 19 20 21 22 23 24 25 26 27 32 33)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev1!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev2:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev2!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev2!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev2!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev3:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev3!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 12 13 14 15)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev3!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 16 17 18 19 20 21 22 23 24 25 26 27 32 33)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev3!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev4:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev4!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev4!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev4!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev5:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev5!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev5!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev5!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev6:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev6:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev6!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev6:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev6!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev6:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev6!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPageRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_itemsOnPageRev6:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev1:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 9 10 11 12 13 14 15 16 17 18 19 20 21 22)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev1!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 9 10 11 12 13 14 15 16 17 18 19 21 22)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev1!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 9 10 11 12 13 14 15 16 17 18 19 21 22)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev1!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 9 10 11 12 13 14 15 16 17 18 19 20 21 22)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev2:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev2:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev2!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev2:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev2!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev2:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev2!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev2:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev3:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22)
+      )
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev3!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev3:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+      :"jpamb.cases.Incremental.pageCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev3!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 9 10 11 12 13 14 15 16 17 18 19 21 22)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev3!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 9 10 11 12 13 14 15 16 17 18 19 20 21 22)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev4:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev4!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev4!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev4!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev5:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev5!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev5!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev5!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev6:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev6:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev6:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev6!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev6:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev6:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev6!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev6:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev6:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageCountRev6!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageCountRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageCountRev6:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCountRev6:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev1:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev1:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev1:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev1!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev1:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev1:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev1!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev1:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev1:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev1!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev1:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev1:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev1:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev2:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev2:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev2:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev2!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev2:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev2:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev2!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev2:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev2:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev2!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev2:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev2:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev2:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev3:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev3:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev3:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev3!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev3:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev3:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev3!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev3:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev3:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev3!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev3:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev3:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev3:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev4:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev4:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev4:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev4!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev4:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev4:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev4!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev4:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev4:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev4!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev4:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev4:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev4:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev5:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev5:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev5:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev5!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev5:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev5:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev5!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev5:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev5:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev5!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev5:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev5:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev5:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev6:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev6:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev6:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev6:(I)I" (coverage
+        :reachable (0 1 4 5 6 7 8)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev6!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 11 12 13 14)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev6:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev6:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev6:(I)I" (coverage
+        :reachable (0 1 4 5 6 7 8)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev6!(100, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 31 32)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev6:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev6:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev6:(I)I" (coverage
+        :reachable (0 1 4 5 6 7 8)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lastPageItems_pageSizeRev6!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.itemsOnPage_pageSizeRev6:(III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30)
+      )
+      :"jpamb.cases.Incremental.lastPageItems_pageSizeRev6:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev6:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev6:(I)I" (coverage
+        :reachable (0 1 4 5 6 7 8)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOfRev1:([I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable -
+      )
+      :"jpamb.cases.Incremental.lcmOfRev1:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+      )
+      :"jpamb.cases.Incremental.lcmRev0:(II)I" (coverage
+        :reachable -
+      )
+    )
+    :results ("divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.lcmOfRev1!([I:0, 0])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.lcmOfRev1:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+      :"jpamb.cases.Incremental.lcmRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcmOfRev1!([I:2, 3, 4])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcmOfRev1:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+      :"jpamb.cases.Incremental.lcmRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOfRev1!([I:])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lcmOfRev1:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 16 17)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOfRev2:([I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable -
+      )
+      :"jpamb.cases.Incremental.lcmOfRev2:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+      )
+      :"jpamb.cases.Incremental.lcmRev0:(II)I" (coverage
+        :reachable -
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOfRev2!([I:0, 0])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.lcmOfRev2:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+      )
+      :"jpamb.cases.Incremental.lcmRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOfRev2!([I:2, 3, 4])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcmOfRev2:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+      )
+      :"jpamb.cases.Incremental.lcmRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOfRev2!([I:])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lcmOfRev2:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 16 17)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOfRev3:([I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lcmOfRev3:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 16 17)
+      )
+    )
+    :results (ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.lcmOfRev3!([I:0, 0])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lcmOfRev3:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 16 17)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOfRev3!([I:2, 3, 4])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lcmOfRev3:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 16 17)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOfRev3!([I:])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lcmOfRev3:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.lcmOfRev4:([I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable -
+      )
+      :"jpamb.cases.Incremental.lcmOfRev4:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+      )
+      :"jpamb.cases.Incremental.lcmRev0:(II)I" (coverage
+        :reachable -
+      )
+    )
+    :results ("divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.lcmOfRev4!([I:0, 0])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.lcmOfRev4:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12)
+      )
+      :"jpamb.cases.Incremental.lcmRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcmOfRev4!([I:2, 3, 4])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcmOfRev4:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+      :"jpamb.cases.Incremental.lcmRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOfRev4!([I:])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lcmOfRev4:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 16 17)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOfRev5:([I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lcmOfRev5:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.lcmOfRev5!([I:0, 0])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lcmOfRev5:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.lcmOfRev5!([I:2, 3, 4])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lcmOfRev5:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.lcmOfRev5!([I:])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lcmOfRev5:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.lcmOf_gcdRev1:([I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev1:(II)I" (coverage
+        :reachable -
+      )
+      :"jpamb.cases.Incremental.lcmOf_gcdRev1:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev1:(II)I" (coverage
+        :reachable -
+      )
+    )
+    :results ("divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_gcdRev1!([I:0, 0])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev1:(II)I" (coverage
+        :reachable (0 1 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.lcmOf_gcdRev1:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev1:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcmOf_gcdRev1!([I:2, 3, 4])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev1:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.lcmOf_gcdRev1:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_gcdRev1!([I:])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lcmOf_gcdRev1:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 16 17)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_gcdRev2:([I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev2:(II)I" (coverage
+        :reachable -
+      )
+      :"jpamb.cases.Incremental.lcmOf_gcdRev2:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev2:(II)I" (coverage
+        :reachable -
+      )
+    )
+    :results ("divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_gcdRev2!([I:0, 0])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev2:(II)I" (coverage
+        :reachable (0 1 2 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.lcmOf_gcdRev2:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev2:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcmOf_gcdRev2!([I:2, 3, 4])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.lcmOf_gcdRev2:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcmOf_gcdRev2!([I:])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lcmOf_gcdRev2:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 16 17)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_gcdRev3:([I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev3:(II)I" (coverage
+        :reachable -
+      )
+      :"jpamb.cases.Incremental.lcmOf_gcdRev3:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev3:(II)I" (coverage
+        :reachable -
+      )
+    )
+    :results ("divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_gcdRev3!([I:0, 0])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev3:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.lcmOf_gcdRev3:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcmOf_gcdRev3!([I:2, 3, 4])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcmOf_gcdRev3:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_gcdRev3!([I:])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lcmOf_gcdRev3:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 16 17)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_gcdRev4:([I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev4:(II)I" (coverage
+        :reachable -
+      )
+      :"jpamb.cases.Incremental.lcmOf_gcdRev4:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev4:(II)I" (coverage
+        :reachable -
+      )
+    )
+    :results ("divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_gcdRev4!([I:0, 0])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev4:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.lcmOf_gcdRev4:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcmOf_gcdRev4!([I:2, 3, 4])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcmOf_gcdRev4:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_gcdRev4!([I:])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lcmOf_gcdRev4:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 16 17)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_gcdRev5:([I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev5:(II)I" (coverage
+        :reachable -
+      )
+      :"jpamb.cases.Incremental.lcmOf_gcdRev5:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 16 17)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev5:(II)I" (coverage
+        :reachable -
+      )
+    )
+    :results ("divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_gcdRev5!([I:0, 0])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev5:(II)I" (coverage
+        :reachable (0 1 2 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.lcmOf_gcdRev5:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev5:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcmOf_gcdRev5!([I:2, 3, 4])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev5:(II)I" (coverage
+        :reachable (0 1 2 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcmOf_gcdRev5:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev5:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcmOf_gcdRev5!([I:])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lcmOf_gcdRev5:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 16 17)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_lcmRev1:([I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable -
+      )
+      :"jpamb.cases.Incremental.lcmOf_lcmRev1:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+      )
+      :"jpamb.cases.Incremental.lcmRev1:(II)I" (coverage
+        :reachable -
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_lcmRev1!([I:0, 0])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.lcmOf_lcmRev1:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+      )
+      :"jpamb.cases.Incremental.lcmRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_lcmRev1!([I:2, 3, 4])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcmOf_lcmRev1:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+      :"jpamb.cases.Incremental.lcmRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_lcmRev1!([I:])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lcmOf_lcmRev1:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 16 17)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_lcmRev2:([I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable -
+      )
+      :"jpamb.cases.Incremental.lcmOf_lcmRev2:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+      )
+      :"jpamb.cases.Incremental.lcmRev2:(II)I" (coverage
+        :reachable -
+      )
+    )
+    :results ("divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_lcmRev2!([I:0, 0])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.lcmOf_lcmRev2:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12)
+      )
+      :"jpamb.cases.Incremental.lcmRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcmOf_lcmRev2!([I:2, 3, 4])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcmOf_lcmRev2:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+      :"jpamb.cases.Incremental.lcmRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_lcmRev2!([I:])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lcmOf_lcmRev2:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 16 17)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_lcmRev3:([I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable -
+      )
+      :"jpamb.cases.Incremental.lcmOf_lcmRev3:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+      )
+      :"jpamb.cases.Incremental.lcmRev3:(II)I" (coverage
+        :reachable -
+      )
+    )
+    :results ("divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_lcmRev3!([I:0, 0])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.lcmOf_lcmRev3:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+      :"jpamb.cases.Incremental.lcmRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcmOf_lcmRev3!([I:2, 3, 4])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcmOf_lcmRev3:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+      :"jpamb.cases.Incremental.lcmRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_lcmRev3!([I:])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lcmOf_lcmRev3:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 16 17)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_lcmRev4:([I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable -
+      )
+      :"jpamb.cases.Incremental.lcmOf_lcmRev4:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+      )
+      :"jpamb.cases.Incremental.lcmRev4:(II)I" (coverage
+        :reachable -
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_lcmRev4!([I:0, 0])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.lcmOf_lcmRev4:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+      )
+      :"jpamb.cases.Incremental.lcmRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_lcmRev4!([I:2, 3, 4])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcmOf_lcmRev4:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+      :"jpamb.cases.Incremental.lcmRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmOf_lcmRev4!([I:])I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.lcmOf_lcmRev4:([I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 16 17)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmRev1:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcmRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmRev1!(0, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.lcmRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmRev1!(0, 5)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcmRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmRev1!(4, 6)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcmRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmRev2:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcmRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.lcmRev2!(0, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.lcmRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcmRev2!(0, 5)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcmRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmRev2!(4, 6)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcmRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmRev3:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcmRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.lcmRev3!(0, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.lcmRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcmRev3!(0, 5)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcmRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmRev3!(4, 6)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcmRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmRev4:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcmRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.lcmRev4!(0, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.lcmRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcmRev4!(0, 5)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcmRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcmRev4!(4, 6)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcmRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcm_gcdRev1:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.lcm_gcdRev1!(0, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev1:(II)I" (coverage
+        :reachable (0 1 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev1:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcm_gcdRev1!(0, 5)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev1:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcm_gcdRev1!(4, 6)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev1:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcm_gcdRev2:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev2:(II)I" (coverage
+        :reachable (0 1 2 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev2:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcm_gcdRev2!(0, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev2:(II)I" (coverage
+        :reachable (0 1 2 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev2:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcm_gcdRev2!(0, 5)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev2:(II)I" (coverage
+        :reachable (0 1 2 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev2:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcm_gcdRev2!(4, 6)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev2:(II)I" (coverage
+        :reachable (0 1 2 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev2:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcm_gcdRev3:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.lcm_gcdRev3!(0, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev3:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcm_gcdRev3!(0, 5)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcm_gcdRev3!(4, 6)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcm_gcdRev4:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.lcm_gcdRev4!(0, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev4:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcm_gcdRev4!(0, 5)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcm_gcdRev4!(4, 6)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.lcm_gcdRev5:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev5:(II)I" (coverage
+        :reachable (0 1 2 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev5:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcm_gcdRev5!(0, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev5:(II)I" (coverage
+        :reachable (0 1 2 5 6 7 8)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev5:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcm_gcdRev5!(0, 5)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev5:(II)I" (coverage
+        :reachable (0 1 2 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev5:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.lcm_gcdRev5!(4, 6)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.gcdRev5:(II)I" (coverage
+        :reachable (0 1 2 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.lcm_gcdRev5:(II)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.makeBucketsRev1:(I)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.makeBucketsRev1:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.makeBucketsRev1!(0)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.makeBucketsRev1:(I)[I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.makeBucketsRev1!(3)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.makeBucketsRev1:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.makeBucketsRev2:(I)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.makeBucketsRev2:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.makeBucketsRev2!(0)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.makeBucketsRev2:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.makeBucketsRev2!(3)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.makeBucketsRev2:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.makeBucketsRev3:(I)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.makeBucketsRev3:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.makeBucketsRev3!(0)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.makeBucketsRev3:(I)[I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.makeBucketsRev3!(3)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.makeBucketsRev3:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.makeBucketsRev4:(I)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.makeBucketsRev4:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.makeBucketsRev4!(0)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.makeBucketsRev4:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.makeBucketsRev4!(3)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.makeBucketsRev4:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.makeBucketsRev5:(I)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.makeBucketsRev5:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.makeBucketsRev5!(0)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.makeBucketsRev5:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.makeBucketsRev5!(3)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.makeBucketsRev5:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.makeBucketsRev6:(I)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.makeBucketsRev6:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.makeBucketsRev6!(0)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.makeBucketsRev6:(I)[I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.makeBucketsRev6!(3)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.makeBucketsRev6:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommonRev1:([II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev1:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 21 22 23 24)
+      )
+    )
+    :results ("null pointer" ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommonRev1!([I:1, 2, 2], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev1:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 21 22)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommonRev1!([I:5], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev1:([II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommonRev1!([I:], -1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev1:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results ("null pointer")
+  )
+  :"jpamb.cases.Incremental.mostCommonRev1!([I:], 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev1:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 21 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommonRev2:([II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev2:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24)
+      )
+    )
+    :results ("null pointer" ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommonRev2!([I:1, 2, 2], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev2:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommonRev2!([I:5], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev2:([II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommonRev2!([I:], -1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev2:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results ("null pointer")
+  )
+  :"jpamb.cases.Incremental.mostCommonRev2!([I:], 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev2:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 21 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommonRev3:([II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev3:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 23 24)
+      )
+    )
+    :results ("null pointer" ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommonRev3!([I:1, 2, 2], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev3:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommonRev3!([I:5], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev3:([II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommonRev3!([I:], -1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev3:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results ("null pointer")
+  )
+  :"jpamb.cases.Incremental.mostCommonRev3!([I:], 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev3:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommonRev4:([II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev4:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24)
+      )
+    )
+    :results ("null pointer" ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommonRev4!([I:1, 2, 2], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev4:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 21 22)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommonRev4!([I:5], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev4:([II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommonRev4!([I:], -1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev4:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results ("null pointer")
+  )
+  :"jpamb.cases.Incremental.mostCommonRev4!([I:], 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev4:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommonRev5:([II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev5:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+      )
+    )
+    :results ("null pointer" "out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommonRev5!([I:1, 2, 2], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev5:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommonRev5!([I:5], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev5:([II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommonRev5!([I:], -1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev5:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results ("null pointer")
+  )
+  :"jpamb.cases.Incremental.mostCommonRev5!([I:], 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev0:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommonRev5:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev1:([II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev1:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev1:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 21 22 23 24)
+      )
+    )
+    :results ("null pointer" ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev1!([I:1, 2, 2], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev1:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev1:([II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev1!([I:5], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev1:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev1:([II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev1!([I:], -1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev1:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev1:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results ("null pointer")
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev1!([I:], 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev1:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev1:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 21 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev2:([II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev2:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev2:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24)
+      )
+    )
+    :results (ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev2!([I:1, 2, 2], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev2:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev2:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev2!([I:5], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev2:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev2:([II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev2!([I:], -1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev2:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev2:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev2!([I:], 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev2:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev2:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 21 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev3:([II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev3:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev3:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24)
+      )
+    )
+    :results ("null pointer" ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev3!([I:1, 2, 2], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev3:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev3:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev3!([I:5], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev3:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev3:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 21 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev3!([I:], -1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev3:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev3:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results ("null pointer")
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev3!([I:], 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev3:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev3:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 21 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev4:([II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev4:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev4:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 21 22 23 24)
+      )
+    )
+    :results (ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev4!([I:1, 2, 2], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev4:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev4:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 21 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev4!([I:5], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev4:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev4:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 21 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev4!([I:], -1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev4:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev4:([II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev4!([I:], 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev4:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev4:([II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev5:([II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev5:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev5:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 21 22 23 24)
+      )
+    )
+    :results ("null pointer" ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev5!([I:1, 2, 2], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev5:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev5:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 21 22)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev5!([I:5], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev5:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev5:([II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev5!([I:], -1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev5:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev5:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results ("null pointer")
+  )
+  :"jpamb.cases.Incremental.mostCommon_countsRev5!([I:], 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.countsRev5:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev0:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_countsRev5:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 21 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev1:([II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev1:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev1:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev1:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24)
+      )
+    )
+    :results ("null pointer" ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev1!([I:1, 2, 2], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev1:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev1:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev1:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev1!([I:5], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev1:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev1:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev1:([II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev1!([I:], -1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev1:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev1:(I)[I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev1:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results ("null pointer")
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev1!([I:], 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev1:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev1:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev1:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 21 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev2:([II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev2:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev2:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev2:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 23 24)
+      )
+    )
+    :results ("null pointer" ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev2!([I:1, 2, 2], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev2:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev2:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev2:([II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("null pointer")
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev2!([I:5], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev2:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev2:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev2:([II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("null pointer")
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev2!([I:], -1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev2:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev2:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev2:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev2!([I:], 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev2:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev2:(I)[I" (coverage
+        :reachable (0 1 2 3)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev2:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results ("null pointer")
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev3:([II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev3:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev3:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev3:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24)
+      )
+    )
+    :results ("null pointer" ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev3!([I:1, 2, 2], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev3:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev3:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev3:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev3!([I:5], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev3:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev3:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev3:([II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev3!([I:], -1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev3:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev3:(I)[I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev3:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results ("null pointer")
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev3!([I:], 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev3:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev3:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev3:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 21 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev4:([II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev4:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev4:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev4:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24)
+      )
+    )
+    :results (ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev4!([I:1, 2, 2], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev4:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev4:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev4:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev4!([I:5], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev4:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev4:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev4:([II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev4!([I:], -1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev4:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev4:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev4:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev4!([I:], 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev4:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev4:(I)[I" (coverage
+        :reachable (0 1 4 5 6)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev4:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 21 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev5:([II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev5:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev5:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev5:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24)
+      )
+    )
+    :results (ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev5!([I:1, 2, 2], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev5:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev5:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev5:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev5!([I:5], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev5:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev5:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev5:([II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev5!([I:], -1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev5:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev5:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev5:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev5!([I:], 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev5:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev5:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev5:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 21 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev6:([II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev6:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev6:(I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev6:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24)
+      )
+    )
+    :results ("null pointer" ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev6!([I:1, 2, 2], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev6:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev6:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev6:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev6!([I:5], 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev6:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev6:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev6:([II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev6!([I:], -1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev6:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev6:(I)[I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev6:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results ("null pointer")
+  )
+  :"jpamb.cases.Incremental.mostCommon_makeBucketsRev6!([I:], 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.counts_makeBucketsRev6:([II)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 25 26)
+      )
+      :"jpamb.cases.Incremental.makeBucketsRev6:(I)[I" (coverage
+        :reachable (0 1 2 5 6 7)
+      )
+      :"jpamb.cases.Incremental.mostCommon_makeBucketsRev6:([II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 21 22 23 24)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageCountRev1:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.pageCountRev1!(-1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.pageCountRev1!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 9 10 11 12 13 14 15 16 17 18 19 21 22)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageCountRev1!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 9 10 11 12 13 14 15 16 17 18 19 20 21 22)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageCountRev2:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable -
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.pageCountRev2!(-1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageCountRev2!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.pageCountRev2!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.pageCountRev3:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.pageCountRev3!(-1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.pageCountRev3!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.pageCountRev3!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 9 10 11 12 13 14 15 16 17 18 19 20 21 22)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageCountRev4:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.pageCountRev4!(-1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.pageCountRev4!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageCountRev4!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageCountRev5:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.pageCountRev5!(-1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.pageCountRev5!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageCountRev5!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageCountRev6:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev6:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.pageCountRev6!(-1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev6:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.pageCountRev6!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev6:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageCountRev6!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCountRev6:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev0:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev1:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev1:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev1!(-1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev1!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev1:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev1:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev1!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev1:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev1:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev2:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev2:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev2!(-1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev2!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev2:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev2:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev2!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev2:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev2:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev3:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev3:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev3!(-1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev3!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev3:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev3:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev3!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev3:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev3:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev4:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev4:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev4!(-1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev4!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev4:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev4:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev4!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev4:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev4:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev5:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev5:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev5!(-1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev5!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev5:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev5:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev5!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev5:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev5:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev6:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev6:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev6:(I)I" (coverage
+        :reachable (0 1 4 5 6 7 8)
+      )
+    )
+    :results ("assertion error" ok)
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev6!(-1, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev6:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results ("assertion error")
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev6!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev6:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev6:(I)I" (coverage
+        :reachable (0 1 4 5 6 7 8)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageCount_pageSizeRev6!(95, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageCount_pageSizeRev6:(II)I" (coverage
+        :reachable (0 1 2 3 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+      :"jpamb.cases.Incremental.pageSizeRev6:(I)I" (coverage
+        :reachable (0 1 4 5 6 7 8)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev1:(I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev1:(I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev1!(0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev1:(I)I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev1!(20)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev1:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev1!(500)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev1:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 8 9)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev2:(I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev2:(I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev2!(0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev2:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev2!(20)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev2:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev2!(500)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev2:(I)I" (coverage
+        :reachable (0 1 4 5 6 7 8)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev3:(I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev3:(I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev3!(0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev3:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev3!(20)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev3:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev3!(500)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev3:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev4:(I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev4:(I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev4!(0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev4:(I)I" (coverage
+        :reachable (0 1 2 3 4)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev4!(20)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev4:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 10 11)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev4!(500)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev4:(I)I" (coverage
+        :reachable (0 1 2 5 6 7 8 9)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev5:(I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev5:(I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev5!(0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev5:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev5!(20)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev5:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev5!(500)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev5:(I)I" (coverage
+        :reachable (0 1 4 5 6 7 8)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev6:(I)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev6:(I)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev6!(0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev6:(I)I" (coverage
+        :reachable (0 1 2 3)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev6!(20)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev6:(I)I" (coverage
+        :reachable (0 1 4 5 6 7 8)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.pageSizeRev6!(500)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.pageSizeRev6:(I)I" (coverage
+        :reachable (0 1 4 5 6 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.prefixSumsRev1:([I)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev1:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.prefixSumsRev1!([I:1, 2, 3])[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev1:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.prefixSumsRev1!([I:])[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev1:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 26 27)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.prefixSumsRev2:([I)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev2:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.prefixSumsRev2!([I:1, 2, 3])[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev2:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.prefixSumsRev2!([I:])[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev2:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 26 27)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.prefixSumsRev3:([I)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev3:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 26 27)
+      )
+    )
+    :results (ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.prefixSumsRev3!([I:1, 2, 3])[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev3:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 26 27)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.prefixSumsRev3!([I:])[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev3:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.prefixSumsRev4:([I)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev4:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 26 27)
+      )
+    )
+    :results (ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.prefixSumsRev4!([I:1, 2, 3])[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev4:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.prefixSumsRev4!([I:])[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev4:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 26 27)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.prefixSumsRev5:([I)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev5:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+    )
+    :results (ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.prefixSumsRev5!([I:1, 2, 3])[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev5:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.prefixSumsRev5!([I:])[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev5:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 26 27)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.prefixSumsRev6:([I)[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev6:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.prefixSumsRev6!([I:1, 2, 3])[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev6:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.prefixSumsRev6!([I:])[I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev6:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 26 27)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.rangeSumRev1:([III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev0:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSumRev1:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSumRev1!([I:1, 2, 3], -1, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev0:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSumRev1:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSumRev1!([I:1, 2, 3], 0, 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev0:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSumRev1:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.rangeSumRev1!([I:1, 2, 3], 0, 4)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev0:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSumRev1:([III)I" (coverage
+        :reachable (0 1 2 3 4 5)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSumRev1!([I:1, 2, 3], 1, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev0:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSumRev1:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.rangeSumRev2:([III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev0:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSumRev2:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSumRev2!([I:1, 2, 3], -1, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev0:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSumRev2:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSumRev2!([I:1, 2, 3], 0, 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev0:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSumRev2:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.rangeSumRev2!([I:1, 2, 3], 0, 4)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev0:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSumRev2:([III)I" (coverage
+        :reachable (0 1 2 3 4 5)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSumRev2!([I:1, 2, 3], 1, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev0:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSumRev2:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev1:([III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev1:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev1:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev1!([I:1, 2, 3], -1, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev1:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev1:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev1!([I:1, 2, 3], 0, 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev1:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev1:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev1!([I:1, 2, 3], 0, 4)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev1:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev1:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev1!([I:1, 2, 3], 1, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev1:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev1:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev2:([III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev2:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev2:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev2!([I:1, 2, 3], -1, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev2:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev2:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev2!([I:1, 2, 3], 0, 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev2:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev2:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev2!([I:1, 2, 3], 0, 4)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev2:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev2:([III)I" (coverage
+        :reachable (0 1 2 3 4 5)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev2!([I:1, 2, 3], 1, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev2:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev2:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev3:([III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev3:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev3:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev3!([I:1, 2, 3], -1, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev3:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev3:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev3!([I:1, 2, 3], 0, 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev3:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev3:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev3!([I:1, 2, 3], 0, 4)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev3:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev3:([III)I" (coverage
+        :reachable (0 1 2 3 4 5)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev3!([I:1, 2, 3], 1, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev3:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev3:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev4:([III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev4:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev4:([III)I" (coverage
+        :reachable (0 1)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev4!([I:1, 2, 3], -1, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev4:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev4:([III)I" (coverage
+        :reachable (0 1)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev4!([I:1, 2, 3], 0, 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev4:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev4:([III)I" (coverage
+        :reachable (0 1)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev4!([I:1, 2, 3], 0, 4)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev4:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev4:([III)I" (coverage
+        :reachable (0 1)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev4!([I:1, 2, 3], 1, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev4:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev4:([III)I" (coverage
+        :reachable (0 1)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev5:([III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev5:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev5:([III)I" (coverage
+        :reachable (0 1)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev5!([I:1, 2, 3], -1, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev5:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev5:([III)I" (coverage
+        :reachable (0 1)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev5!([I:1, 2, 3], 0, 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev5:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev5:([III)I" (coverage
+        :reachable (0 1)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev5!([I:1, 2, 3], 0, 4)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev5:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev5:([III)I" (coverage
+        :reachable (0 1)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev5!([I:1, 2, 3], 1, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev5:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev5:([III)I" (coverage
+        :reachable (0 1)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev6:([III)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev6:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev6:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (ok "out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev6!([I:1, 2, 3], -1, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev6:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev6:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev6!([I:1, 2, 3], 0, 3)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev6:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev6:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev6!([I:1, 2, 3], 0, 4)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev6:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev6:([III)I" (coverage
+        :reachable (0 1 2 3 4 5)
+      )
+    )
+    :results ("out of bounds")
+  )
+  :"jpamb.cases.Incremental.rangeSum_prefixSumsRev6!([I:1, 2, 3], 1, 2)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.prefixSumsRev6:([I)[I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27)
+      )
+      :"jpamb.cases.Incremental.rangeSum_prefixSumsRev6:([III)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.widthRev1:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.widthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16)
+      )
+    )
+    :results (* "divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.widthRev1!(-42, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.widthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 10 11 12 13 14)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.widthRev1!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.widthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.widthRev1!(7, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+      :"jpamb.cases.Incremental.widthRev1:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.widthRev1!(7, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.widthRev1:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.widthRev1!(99, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.widthRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 10 15 16)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.widthRev2:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.widthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14 15)
+      )
+    )
+    :results (* "divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.widthRev2!(-42, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.widthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.widthRev2!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.widthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.widthRev2!(7, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+      :"jpamb.cases.Incremental.widthRev2:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.widthRev2!(7, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.widthRev2:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.widthRev2!(99, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.widthRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.widthRev3:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.widthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 9 10 11 12 13 14 15 16)
+      )
+    )
+    :results (* "divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.widthRev3!(-42, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.widthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 9 10 11 12 13 14)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.widthRev3!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.widthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 9 10 15 16)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.widthRev3!(7, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+      :"jpamb.cases.Incremental.widthRev3:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.widthRev3!(7, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.widthRev3:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.widthRev3!(99, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.widthRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 9 10 15 16)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.widthRev4:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.widthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+    )
+    :results (* "divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.widthRev4!(-42, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.widthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 10 11 12 13)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.widthRev4!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.widthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.widthRev4!(7, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+      :"jpamb.cases.Incremental.widthRev4:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.widthRev4!(7, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.widthRev4:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.widthRev4!(99, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.widthRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.widthRev5:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.widthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15)
+      )
+    )
+    :results (* "divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.widthRev5!(-42, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.widthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.widthRev5!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.widthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.widthRev5!(7, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+      :"jpamb.cases.Incremental.widthRev5:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.widthRev5!(7, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.widthRev5:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.widthRev5!(99, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev0:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.widthRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 10 11 12 13)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev1:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 10 11 12 13 14 15)
+      )
+    )
+    :results (* "divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev1!(-42, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 10 11 12 13)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev1!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev1!(7, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev1!(7, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev1!(99, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev1:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev2:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (* ok)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev2!(-42, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev2!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev2!(7, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev2!(7, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev2!(99, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev2:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev3:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results (* "divide by zero")
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev3!(-42, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev3!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev3!(7, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev3!(7, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev3!(99, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev3:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev4:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 14 15)
+      )
+    )
+    :results (* ok)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev4!(-42, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev4!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev4!(7, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev4!(7, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev4!(99, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev4:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev5:(II)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 10 11 12 13 14 15)
+      )
+    )
+    :results (* "divide by zero" ok)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev5!(-42, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 10 11 12 13)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev5!(0, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 10 11)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 14 15)
+      )
+    )
+    :results (ok)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev5!(7, 0)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results ("divide by zero")
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev5!(7, 1)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2)
+      )
+    )
+    :results (*)
+  )
+  :"jpamb.cases.Incremental.width_digitCountRev5!(99, 10)I" (control
+    :coverage (
+      :"jpamb.cases.Incremental.digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
+      )
+      :"jpamb.cases.Incremental.width_digitCountRev5:(II)I" (coverage
+        :reachable (0 1 2 3 4 5 8 9 14 15)
       )
     )
     :results (ok)
