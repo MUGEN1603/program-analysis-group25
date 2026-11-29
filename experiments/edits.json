@@ -1,0 +1,1014 @@
+[
+  {
+    "id": "pageSize-1",
+    "method": "pageSize",
+    "revision": 1,
+    "kind": "refactor",
+    "change": "<= 0 to < 1",
+    "callers": [
+      "pageCount",
+      "itemsOnPage",
+      "lastPageItems"
+    ]
+  },
+  {
+    "id": "pageSize-2",
+    "method": "pageSize",
+    "revision": 2,
+    "kind": "refactor",
+    "change": "> 50 to >= 51",
+    "callers": [
+      "pageCount",
+      "itemsOnPage",
+      "lastPageItems"
+    ]
+  },
+  {
+    "id": "pageSize-3",
+    "method": "pageSize",
+    "revision": 3,
+    "kind": "values",
+    "change": "<= to >",
+    "callers": [
+      "pageCount",
+      "itemsOnPage",
+      "lastPageItems"
+    ]
+  },
+  {
+    "id": "pageSize-4",
+    "method": "pageSize",
+    "revision": 4,
+    "kind": "values",
+    "change": "0 to 1",
+    "callers": [
+      "pageCount",
+      "itemsOnPage",
+      "lastPageItems"
+    ]
+  },
+  {
+    "id": "pageSize-5",
+    "method": "pageSize",
+    "revision": 5,
+    "kind": "values",
+    "change": "10 to 11",
+    "callers": [
+      "pageCount",
+      "itemsOnPage",
+      "lastPageItems"
+    ]
+  },
+  {
+    "id": "pageSize-6",
+    "method": "pageSize",
+    "revision": 6,
+    "kind": "values",
+    "change": "> to <=",
+    "callers": [
+      "pageCount",
+      "itemsOnPage",
+      "lastPageItems"
+    ]
+  },
+  {
+    "id": "pageCount-1",
+    "method": "pageCount",
+    "revision": 1,
+    "kind": "refactor",
+    "change": ">= 0 to > -1",
+    "callers": [
+      "itemsOnPage",
+      "lastPageItems"
+    ]
+  },
+  {
+    "id": "pageCount-2",
+    "method": "pageCount",
+    "revision": 2,
+    "kind": "values",
+    "change": ">= to <",
+    "callers": [
+      "itemsOnPage",
+      "lastPageItems"
+    ]
+  },
+  {
+    "id": "pageCount-3",
+    "method": "pageCount",
+    "revision": 3,
+    "kind": "values",
+    "change": "0 to 1",
+    "callers": [
+      "itemsOnPage",
+      "lastPageItems"
+    ]
+  },
+  {
+    "id": "pageCount-4",
+    "method": "pageCount",
+    "revision": 4,
+    "kind": "values",
+    "change": "/ to *",
+    "callers": [
+      "itemsOnPage",
+      "lastPageItems"
+    ]
+  },
+  {
+    "id": "pageCount-5",
+    "method": "pageCount",
+    "revision": 5,
+    "kind": "values",
+    "change": "% to /",
+    "callers": [
+      "itemsOnPage",
+      "lastPageItems"
+    ]
+  },
+  {
+    "id": "pageCount-6",
+    "method": "pageCount",
+    "revision": 6,
+    "kind": "values",
+    "change": "!= to ==",
+    "callers": [
+      "itemsOnPage",
+      "lastPageItems"
+    ]
+  },
+  {
+    "id": "itemsOnPage-1",
+    "method": "itemsOnPage",
+    "revision": 1,
+    "kind": "refactor",
+    "change": ">= 0 to > -1",
+    "callers": [
+      "lastPageItems"
+    ]
+  },
+  {
+    "id": "itemsOnPage-2",
+    "method": "itemsOnPage",
+    "revision": 2,
+    "kind": "values",
+    "change": ">= to <",
+    "callers": [
+      "lastPageItems"
+    ]
+  },
+  {
+    "id": "itemsOnPage-3",
+    "method": "itemsOnPage",
+    "revision": 3,
+    "kind": "values",
+    "change": "0 to 1",
+    "callers": [
+      "lastPageItems"
+    ]
+  },
+  {
+    "id": "itemsOnPage-4",
+    "method": "itemsOnPage",
+    "revision": 4,
+    "kind": "values",
+    "change": "< to >=",
+    "callers": [
+      "lastPageItems"
+    ]
+  },
+  {
+    "id": "itemsOnPage-5",
+    "method": "itemsOnPage",
+    "revision": 5,
+    "kind": "values",
+    "change": "== to !=",
+    "callers": [
+      "lastPageItems"
+    ]
+  },
+  {
+    "id": "itemsOnPage-6",
+    "method": "itemsOnPage",
+    "revision": 6,
+    "kind": "values",
+    "change": "- to +",
+    "callers": [
+      "lastPageItems"
+    ]
+  },
+  {
+    "id": "lastPageItems-1",
+    "method": "lastPageItems",
+    "revision": 1,
+    "kind": "values",
+    "change": "- to +",
+    "callers": []
+  },
+  {
+    "id": "lastPageItems-2",
+    "method": "lastPageItems",
+    "revision": 2,
+    "kind": "values",
+    "change": "1 to 2",
+    "callers": []
+  },
+  {
+    "id": "lastPageItems-3",
+    "method": "lastPageItems",
+    "revision": 3,
+    "kind": "values",
+    "change": "- to *",
+    "callers": []
+  },
+  {
+    "id": "lastPageItems-4",
+    "method": "lastPageItems",
+    "revision": 4,
+    "kind": "values",
+    "change": "1 to 0",
+    "callers": []
+  },
+  {
+    "id": "lastPageItems-5",
+    "method": "lastPageItems",
+    "revision": 5,
+    "kind": "values",
+    "change": "1 to -1",
+    "callers": []
+  },
+  {
+    "id": "prefixSums-1",
+    "method": "prefixSums",
+    "revision": 1,
+    "kind": "values",
+    "change": "1 to 2",
+    "callers": [
+      "rangeSum"
+    ]
+  },
+  {
+    "id": "prefixSums-2",
+    "method": "prefixSums",
+    "revision": 2,
+    "kind": "values",
+    "change": "0 to 1",
+    "callers": [
+      "rangeSum"
+    ]
+  },
+  {
+    "id": "prefixSums-3",
+    "method": "prefixSums",
+    "revision": 3,
+    "kind": "values",
+    "change": "< to >=",
+    "callers": [
+      "rangeSum"
+    ]
+  },
+  {
+    "id": "prefixSums-4",
+    "method": "prefixSums",
+    "revision": 4,
+    "kind": "values",
+    "change": "+ to -",
+    "callers": [
+      "rangeSum"
+    ]
+  },
+  {
+    "id": "prefixSums-5",
+    "method": "prefixSums",
+    "revision": 5,
+    "kind": "values",
+    "change": "1 to 2",
+    "callers": [
+      "rangeSum"
+    ]
+  },
+  {
+    "id": "prefixSums-6",
+    "method": "prefixSums",
+    "revision": 6,
+    "kind": "values",
+    "change": "+ to -",
+    "callers": [
+      "rangeSum"
+    ]
+  },
+  {
+    "id": "rangeSum-1",
+    "method": "rangeSum",
+    "revision": 1,
+    "kind": "values",
+    "change": "- to +",
+    "callers": []
+  },
+  {
+    "id": "rangeSum-2",
+    "method": "rangeSum",
+    "revision": 2,
+    "kind": "values",
+    "change": "- to *",
+    "callers": []
+  },
+  {
+    "id": "makeBuckets-1",
+    "method": "makeBuckets",
+    "revision": 1,
+    "kind": "refactor",
+    "change": "<= 0 to < 1",
+    "callers": [
+      "counts",
+      "mostCommon"
+    ]
+  },
+  {
+    "id": "makeBuckets-2",
+    "method": "makeBuckets",
+    "revision": 2,
+    "kind": "values",
+    "change": "<= to >",
+    "callers": [
+      "counts",
+      "mostCommon"
+    ]
+  },
+  {
+    "id": "makeBuckets-3",
+    "method": "makeBuckets",
+    "revision": 3,
+    "kind": "values",
+    "change": "0 to 1",
+    "callers": [
+      "counts",
+      "mostCommon"
+    ]
+  },
+  {
+    "id": "makeBuckets-4",
+    "method": "makeBuckets",
+    "revision": 4,
+    "kind": "values",
+    "change": "<= to <",
+    "callers": [
+      "counts",
+      "mostCommon"
+    ]
+  },
+  {
+    "id": "makeBuckets-5",
+    "method": "makeBuckets",
+    "revision": 5,
+    "kind": "values",
+    "change": "0 to -1",
+    "callers": [
+      "counts",
+      "mostCommon"
+    ]
+  },
+  {
+    "id": "makeBuckets-6",
+    "method": "makeBuckets",
+    "revision": 6,
+    "kind": "values",
+    "change": "0 to 2",
+    "callers": [
+      "counts",
+      "mostCommon"
+    ]
+  },
+  {
+    "id": "counts-1",
+    "method": "counts",
+    "revision": 1,
+    "kind": "values",
+    "change": "+ to -",
+    "callers": [
+      "mostCommon"
+    ]
+  },
+  {
+    "id": "counts-2",
+    "method": "counts",
+    "revision": 2,
+    "kind": "values",
+    "change": "1 to 2",
+    "callers": [
+      "mostCommon"
+    ]
+  },
+  {
+    "id": "counts-3",
+    "method": "counts",
+    "revision": 3,
+    "kind": "values",
+    "change": "0 to 1",
+    "callers": [
+      "mostCommon"
+    ]
+  },
+  {
+    "id": "counts-4",
+    "method": "counts",
+    "revision": 4,
+    "kind": "values",
+    "change": "< to >=",
+    "callers": [
+      "mostCommon"
+    ]
+  },
+  {
+    "id": "counts-5",
+    "method": "counts",
+    "revision": 5,
+    "kind": "values",
+    "change": "+ to -",
+    "callers": [
+      "mostCommon"
+    ]
+  },
+  {
+    "id": "mostCommon-1",
+    "method": "mostCommon",
+    "revision": 1,
+    "kind": "values",
+    "change": "0 to 1",
+    "callers": []
+  },
+  {
+    "id": "mostCommon-2",
+    "method": "mostCommon",
+    "revision": 2,
+    "kind": "values",
+    "change": "1 to 2",
+    "callers": []
+  },
+  {
+    "id": "mostCommon-3",
+    "method": "mostCommon",
+    "revision": 3,
+    "kind": "values",
+    "change": "< to >=",
+    "callers": []
+  },
+  {
+    "id": "mostCommon-4",
+    "method": "mostCommon",
+    "revision": 4,
+    "kind": "values",
+    "change": "> to <=",
+    "callers": []
+  },
+  {
+    "id": "mostCommon-5",
+    "method": "mostCommon",
+    "revision": 5,
+    "kind": "values",
+    "change": "0 to -1",
+    "callers": []
+  },
+  {
+    "id": "isLeap-1",
+    "method": "isLeap",
+    "revision": 1,
+    "kind": "refactor",
+    "change": "% 4 to % -4",
+    "callers": [
+      "daysInMonth",
+      "checkDate",
+      "dayOfYear",
+      "daysBetween"
+    ]
+  },
+  {
+    "id": "isLeap-2",
+    "method": "isLeap",
+    "revision": 2,
+    "kind": "refactor",
+    "change": "% 100 to % -100",
+    "callers": [
+      "daysInMonth",
+      "checkDate",
+      "dayOfYear",
+      "daysBetween"
+    ]
+  },
+  {
+    "id": "isLeap-3",
+    "method": "isLeap",
+    "revision": 3,
+    "kind": "refactor",
+    "change": "% 400 to % -400",
+    "callers": [
+      "daysInMonth",
+      "checkDate",
+      "dayOfYear",
+      "daysBetween"
+    ]
+  },
+  {
+    "id": "isLeap-4",
+    "method": "isLeap",
+    "revision": 4,
+    "kind": "values",
+    "change": "% to /",
+    "callers": [
+      "daysInMonth",
+      "checkDate",
+      "dayOfYear",
+      "daysBetween"
+    ]
+  },
+  {
+    "id": "isLeap-5",
+    "method": "isLeap",
+    "revision": 5,
+    "kind": "values",
+    "change": "4 to 5",
+    "callers": [
+      "daysInMonth",
+      "checkDate",
+      "dayOfYear",
+      "daysBetween"
+    ]
+  },
+  {
+    "id": "daysInMonth-1",
+    "method": "daysInMonth",
+    "revision": 1,
+    "kind": "refactor",
+    "change": ">= 1 to > 0",
+    "callers": [
+      "checkDate",
+      "dayOfYear",
+      "daysBetween"
+    ]
+  },
+  {
+    "id": "daysInMonth-2",
+    "method": "daysInMonth",
+    "revision": 2,
+    "kind": "refactor",
+    "change": "<= 12 to < 13",
+    "callers": [
+      "checkDate",
+      "dayOfYear",
+      "daysBetween"
+    ]
+  },
+  {
+    "id": "daysInMonth-3",
+    "method": "daysInMonth",
+    "revision": 3,
+    "kind": "values",
+    "change": ">= to <",
+    "callers": [
+      "checkDate",
+      "dayOfYear",
+      "daysBetween"
+    ]
+  },
+  {
+    "id": "daysInMonth-4",
+    "method": "daysInMonth",
+    "revision": 4,
+    "kind": "values",
+    "change": "1 to 2",
+    "callers": [
+      "checkDate",
+      "dayOfYear",
+      "daysBetween"
+    ]
+  },
+  {
+    "id": "daysInMonth-5",
+    "method": "daysInMonth",
+    "revision": 5,
+    "kind": "values",
+    "change": "<= to >",
+    "callers": [
+      "checkDate",
+      "dayOfYear",
+      "daysBetween"
+    ]
+  },
+  {
+    "id": "checkDate-1",
+    "method": "checkDate",
+    "revision": 1,
+    "kind": "refactor",
+    "change": ">= 1 to > 0",
+    "callers": [
+      "dayOfYear",
+      "daysBetween"
+    ]
+  },
+  {
+    "id": "checkDate-2",
+    "method": "checkDate",
+    "revision": 2,
+    "kind": "values",
+    "change": ">= to <",
+    "callers": [
+      "dayOfYear",
+      "daysBetween"
+    ]
+  },
+  {
+    "id": "checkDate-3",
+    "method": "checkDate",
+    "revision": 3,
+    "kind": "values",
+    "change": "1 to 2",
+    "callers": [
+      "dayOfYear",
+      "daysBetween"
+    ]
+  },
+  {
+    "id": "checkDate-4",
+    "method": "checkDate",
+    "revision": 4,
+    "kind": "values",
+    "change": "<= to >",
+    "callers": [
+      "dayOfYear",
+      "daysBetween"
+    ]
+  },
+  {
+    "id": "checkDate-5",
+    "method": "checkDate",
+    "revision": 5,
+    "kind": "values",
+    "change": ">= to >",
+    "callers": [
+      "dayOfYear",
+      "daysBetween"
+    ]
+  },
+  {
+    "id": "dayOfYear-1",
+    "method": "dayOfYear",
+    "revision": 1,
+    "kind": "values",
+    "change": "1 to 2",
+    "callers": [
+      "daysBetween"
+    ]
+  },
+  {
+    "id": "dayOfYear-2",
+    "method": "dayOfYear",
+    "revision": 2,
+    "kind": "values",
+    "change": "< to >=",
+    "callers": [
+      "daysBetween"
+    ]
+  },
+  {
+    "id": "dayOfYear-3",
+    "method": "dayOfYear",
+    "revision": 3,
+    "kind": "values",
+    "change": "1 to 0",
+    "callers": [
+      "daysBetween"
+    ]
+  },
+  {
+    "id": "dayOfYear-4",
+    "method": "dayOfYear",
+    "revision": 4,
+    "kind": "values",
+    "change": "< to <=",
+    "callers": [
+      "daysBetween"
+    ]
+  },
+  {
+    "id": "dayOfYear-5",
+    "method": "dayOfYear",
+    "revision": 5,
+    "kind": "values",
+    "change": "1 to -1",
+    "callers": [
+      "daysBetween"
+    ]
+  },
+  {
+    "id": "daysBetween-1",
+    "method": "daysBetween",
+    "revision": 1,
+    "kind": "refactor",
+    "change": ">= 0 to > -1",
+    "callers": []
+  },
+  {
+    "id": "daysBetween-2",
+    "method": "daysBetween",
+    "revision": 2,
+    "kind": "values",
+    "change": "- to +",
+    "callers": []
+  },
+  {
+    "id": "daysBetween-3",
+    "method": "daysBetween",
+    "revision": 3,
+    "kind": "values",
+    "change": ">= to <",
+    "callers": []
+  },
+  {
+    "id": "daysBetween-4",
+    "method": "daysBetween",
+    "revision": 4,
+    "kind": "values",
+    "change": "0 to 1",
+    "callers": []
+  },
+  {
+    "id": "daysBetween-5",
+    "method": "daysBetween",
+    "revision": 5,
+    "kind": "values",
+    "change": "- to *",
+    "callers": []
+  },
+  {
+    "id": "gcd-1",
+    "method": "gcd",
+    "revision": 1,
+    "kind": "values",
+    "change": "== to !=",
+    "callers": [
+      "lcm",
+      "lcmOf"
+    ]
+  },
+  {
+    "id": "gcd-2",
+    "method": "gcd",
+    "revision": 2,
+    "kind": "values",
+    "change": "0 to 1",
+    "callers": [
+      "lcm",
+      "lcmOf"
+    ]
+  },
+  {
+    "id": "gcd-3",
+    "method": "gcd",
+    "revision": 3,
+    "kind": "values",
+    "change": "% to /",
+    "callers": [
+      "lcm",
+      "lcmOf"
+    ]
+  },
+  {
+    "id": "gcd-4",
+    "method": "gcd",
+    "revision": 4,
+    "kind": "values",
+    "change": "== to <=",
+    "callers": [
+      "lcm",
+      "lcmOf"
+    ]
+  },
+  {
+    "id": "gcd-5",
+    "method": "gcd",
+    "revision": 5,
+    "kind": "values",
+    "change": "0 to -1",
+    "callers": [
+      "lcm",
+      "lcmOf"
+    ]
+  },
+  {
+    "id": "lcm-1",
+    "method": "lcm",
+    "revision": 1,
+    "kind": "values",
+    "change": "/ to *",
+    "callers": [
+      "lcmOf"
+    ]
+  },
+  {
+    "id": "lcm-2",
+    "method": "lcm",
+    "revision": 2,
+    "kind": "values",
+    "change": "* to /",
+    "callers": [
+      "lcmOf"
+    ]
+  },
+  {
+    "id": "lcm-3",
+    "method": "lcm",
+    "revision": 3,
+    "kind": "values",
+    "change": "/ to %",
+    "callers": [
+      "lcmOf"
+    ]
+  },
+  {
+    "id": "lcm-4",
+    "method": "lcm",
+    "revision": 4,
+    "kind": "values",
+    "change": "* to +",
+    "callers": [
+      "lcmOf"
+    ]
+  },
+  {
+    "id": "lcmOf-1",
+    "method": "lcmOf",
+    "revision": 1,
+    "kind": "values",
+    "change": "1 to 2",
+    "callers": []
+  },
+  {
+    "id": "lcmOf-2",
+    "method": "lcmOf",
+    "revision": 2,
+    "kind": "values",
+    "change": "0 to 1",
+    "callers": []
+  },
+  {
+    "id": "lcmOf-3",
+    "method": "lcmOf",
+    "revision": 3,
+    "kind": "values",
+    "change": "< to >=",
+    "callers": []
+  },
+  {
+    "id": "lcmOf-4",
+    "method": "lcmOf",
+    "revision": 4,
+    "kind": "values",
+    "change": "1 to 0",
+    "callers": []
+  },
+  {
+    "id": "lcmOf-5",
+    "method": "lcmOf",
+    "revision": 5,
+    "kind": "values",
+    "change": "0 to -1",
+    "callers": []
+  },
+  {
+    "id": "digitCount-1",
+    "method": "digitCount",
+    "revision": 1,
+    "kind": "values",
+    "change": "0 to 1",
+    "callers": [
+      "width",
+      "hexWidth"
+    ]
+  },
+  {
+    "id": "digitCount-2",
+    "method": "digitCount",
+    "revision": 2,
+    "kind": "values",
+    "change": "!= to ==",
+    "callers": [
+      "width",
+      "hexWidth"
+    ]
+  },
+  {
+    "id": "digitCount-3",
+    "method": "digitCount",
+    "revision": 3,
+    "kind": "values",
+    "change": "0 to 1",
+    "callers": [
+      "width",
+      "hexWidth"
+    ]
+  },
+  {
+    "id": "digitCount-4",
+    "method": "digitCount",
+    "revision": 4,
+    "kind": "values",
+    "change": "/ to *",
+    "callers": [
+      "width",
+      "hexWidth"
+    ]
+  },
+  {
+    "id": "digitCount-5",
+    "method": "digitCount",
+    "revision": 5,
+    "kind": "values",
+    "change": "0 to -1",
+    "callers": [
+      "width",
+      "hexWidth"
+    ]
+  },
+  {
+    "id": "width-1",
+    "method": "width",
+    "revision": 1,
+    "kind": "refactor",
+    "change": "< 0 to <= -1",
+    "callers": [
+      "hexWidth"
+    ]
+  },
+  {
+    "id": "width-2",
+    "method": "width",
+    "revision": 2,
+    "kind": "values",
+    "change": "== to !=",
+    "callers": [
+      "hexWidth"
+    ]
+  },
+  {
+    "id": "width-3",
+    "method": "width",
+    "revision": 3,
+    "kind": "values",
+    "change": "0 to 1",
+    "callers": [
+      "hexWidth"
+    ]
+  },
+  {
+    "id": "width-4",
+    "method": "width",
+    "revision": 4,
+    "kind": "values",
+    "change": "1 to 2",
+    "callers": [
+      "hexWidth"
+    ]
+  },
+  {
+    "id": "width-5",
+    "method": "width",
+    "revision": 5,
+    "kind": "values",
+    "change": "< to >=",
+    "callers": [
+      "hexWidth"
+    ]
+  },
+  {
+    "id": "hexWidth-1",
+    "method": "hexWidth",
+    "revision": 1,
+    "kind": "values",
+    "change": "16 to 17",
+    "callers": []
+  },
+  {
+    "id": "hexWidth-2",
+    "method": "hexWidth",
+    "revision": 2,
+    "kind": "values",
+    "change": "16 to 15",
+    "callers": []
+  },
+  {
+    "id": "hexWidth-3",
+    "method": "hexWidth",
+    "revision": 3,
+    "kind": "values",
+    "change": "16 to 0",
+    "callers": []
+  },
+  {
+    "id": "hexWidth-4",
+    "method": "hexWidth",
+    "revision": 4,
+    "kind": "values",
+    "change": "16 to -16",
+    "callers": []
+  }
+]

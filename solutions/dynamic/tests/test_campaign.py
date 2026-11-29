@@ -1,9 +1,10 @@
+import json
 import os
 import subprocess
 import sys
 
 import pytest
-from conftest import CLASS_FILE, COUNT, ROOT, SIZE
+from conftest import COUNT, ROOT, SIZE, rev0_class
 
 
 def test_campaign_corpus_witness_and_global_budget(pagination):
@@ -35,7 +36,7 @@ def test_campaign_corpus_witness_and_global_budget(pagination):
 def test_cross_process_records_are_identical(tmp_path):
     folder = tmp_path / "classes"
     folder.mkdir()
-    (folder / "Incremental.json").write_bytes((ROOT / CLASS_FILE).read_bytes())
+    (folder / "Incremental.json").write_text(json.dumps(rev0_class()))
 
     def record(methods, hashseed):
         return subprocess.check_output(

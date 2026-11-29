@@ -104,68 +104,848 @@ jpamb.cases.Incremental.checkDateRev0:(III)V                 (2023, 1, 0) -> ass
 jpamb.cases.Incremental.checkDateRev0:(III)V                 (2023, 13, 1) -> assertion error
 jpamb.cases.Incremental.checkDateRev0:(III)V                 (2023, 2, 29) -> assertion error
 jpamb.cases.Incremental.checkDateRev0:(III)V                 (2024, 2, 29) -> ok
+jpamb.cases.Incremental.checkDateRev1:(III)V                 (2023, 1, 0) -> assertion error
+jpamb.cases.Incremental.checkDateRev1:(III)V                 (2023, 13, 1) -> assertion error
+jpamb.cases.Incremental.checkDateRev1:(III)V                 (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.checkDateRev1:(III)V                 (2024, 2, 29) -> ok
+jpamb.cases.Incremental.checkDateRev2:(III)V                 (2023, 1, 0) -> ok
+jpamb.cases.Incremental.checkDateRev2:(III)V                 (2023, 13, 1) -> assertion error
+jpamb.cases.Incremental.checkDateRev2:(III)V                 (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.checkDateRev2:(III)V                 (2024, 2, 29) -> assertion error
+jpamb.cases.Incremental.checkDateRev3:(III)V                 (2023, 1, 0) -> assertion error
+jpamb.cases.Incremental.checkDateRev3:(III)V                 (2023, 13, 1) -> assertion error
+jpamb.cases.Incremental.checkDateRev3:(III)V                 (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.checkDateRev3:(III)V                 (2024, 2, 29) -> ok
+jpamb.cases.Incremental.checkDateRev4:(III)V                 (2023, 1, 0) -> assertion error
+jpamb.cases.Incremental.checkDateRev4:(III)V                 (2023, 13, 1) -> assertion error
+jpamb.cases.Incremental.checkDateRev4:(III)V                 (2023, 2, 29) -> ok
+jpamb.cases.Incremental.checkDateRev4:(III)V                 (2024, 2, 29) -> assertion error
+jpamb.cases.Incremental.checkDateRev5:(III)V                 (2023, 1, 0) -> assertion error
+jpamb.cases.Incremental.checkDateRev5:(III)V                 (2023, 13, 1) -> assertion error
+jpamb.cases.Incremental.checkDateRev5:(III)V                 (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.checkDateRev5:(III)V                 (2024, 2, 29) -> ok
+jpamb.cases.Incremental.checkDate_daysInMonthRev1:(III)V     (2023, 1, 0) -> assertion error
+jpamb.cases.Incremental.checkDate_daysInMonthRev1:(III)V     (2023, 13, 1) -> assertion error
+jpamb.cases.Incremental.checkDate_daysInMonthRev1:(III)V     (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.checkDate_daysInMonthRev1:(III)V     (2024, 2, 29) -> ok
+jpamb.cases.Incremental.checkDate_daysInMonthRev2:(III)V     (2023, 1, 0) -> assertion error
+jpamb.cases.Incremental.checkDate_daysInMonthRev2:(III)V     (2023, 13, 1) -> assertion error
+jpamb.cases.Incremental.checkDate_daysInMonthRev2:(III)V     (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.checkDate_daysInMonthRev2:(III)V     (2024, 2, 29) -> ok
+jpamb.cases.Incremental.checkDate_daysInMonthRev3:(III)V     (2023, 1, 0) -> assertion error
+jpamb.cases.Incremental.checkDate_daysInMonthRev3:(III)V     (2023, 13, 1) -> assertion error
+jpamb.cases.Incremental.checkDate_daysInMonthRev3:(III)V     (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.checkDate_daysInMonthRev3:(III)V     (2024, 2, 29) -> assertion error
+jpamb.cases.Incremental.checkDate_daysInMonthRev4:(III)V     (2023, 1, 0) -> assertion error
+jpamb.cases.Incremental.checkDate_daysInMonthRev4:(III)V     (2023, 13, 1) -> assertion error
+jpamb.cases.Incremental.checkDate_daysInMonthRev4:(III)V     (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.checkDate_daysInMonthRev4:(III)V     (2024, 2, 29) -> ok
+jpamb.cases.Incremental.checkDate_daysInMonthRev5:(III)V     (2023, 1, 0) -> assertion error
+jpamb.cases.Incremental.checkDate_daysInMonthRev5:(III)V     (2023, 13, 1) -> ok
+jpamb.cases.Incremental.checkDate_daysInMonthRev5:(III)V     (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.checkDate_daysInMonthRev5:(III)V     (2024, 2, 29) -> assertion error
+jpamb.cases.Incremental.checkDate_isLeapRev1:(III)V          (2023, 1, 0) -> assertion error
+jpamb.cases.Incremental.checkDate_isLeapRev1:(III)V          (2023, 13, 1) -> assertion error
+jpamb.cases.Incremental.checkDate_isLeapRev1:(III)V          (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.checkDate_isLeapRev1:(III)V          (2024, 2, 29) -> ok
+jpamb.cases.Incremental.checkDate_isLeapRev2:(III)V          (2023, 1, 0) -> assertion error
+jpamb.cases.Incremental.checkDate_isLeapRev2:(III)V          (2023, 13, 1) -> assertion error
+jpamb.cases.Incremental.checkDate_isLeapRev2:(III)V          (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.checkDate_isLeapRev2:(III)V          (2024, 2, 29) -> ok
+jpamb.cases.Incremental.checkDate_isLeapRev3:(III)V          (2023, 1, 0) -> assertion error
+jpamb.cases.Incremental.checkDate_isLeapRev3:(III)V          (2023, 13, 1) -> assertion error
+jpamb.cases.Incremental.checkDate_isLeapRev3:(III)V          (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.checkDate_isLeapRev3:(III)V          (2024, 2, 29) -> ok
+jpamb.cases.Incremental.checkDate_isLeapRev4:(III)V          (2023, 1, 0) -> assertion error
+jpamb.cases.Incremental.checkDate_isLeapRev4:(III)V          (2023, 13, 1) -> assertion error
+jpamb.cases.Incremental.checkDate_isLeapRev4:(III)V          (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.checkDate_isLeapRev4:(III)V          (2024, 2, 29) -> assertion error
+jpamb.cases.Incremental.checkDate_isLeapRev5:(III)V          (2023, 1, 0) -> assertion error
+jpamb.cases.Incremental.checkDate_isLeapRev5:(III)V          (2023, 13, 1) -> assertion error
+jpamb.cases.Incremental.checkDate_isLeapRev5:(III)V          (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.checkDate_isLeapRev5:(III)V          (2024, 2, 29) -> assertion error
 jpamb.cases.Incremental.countsRev0:([II)[I                   ([I:0], -1) -> null pointer
 jpamb.cases.Incremental.countsRev0:([II)[I                   ([I:1, 2, 2], 2) -> ok
 jpamb.cases.Incremental.countsRev0:([II)[I                   ([I:3], 2) -> out of bounds
 jpamb.cases.Incremental.countsRev0:([II)[I                   ([I:], -1) -> ok
+jpamb.cases.Incremental.countsRev1:([II)[I                   ([I:0], -1) -> null pointer
+jpamb.cases.Incremental.countsRev1:([II)[I                   ([I:1, 2, 2], 2) -> out of bounds
+jpamb.cases.Incremental.countsRev1:([II)[I                   ([I:3], 2) -> out of bounds
+jpamb.cases.Incremental.countsRev1:([II)[I                   ([I:], -1) -> ok
+jpamb.cases.Incremental.countsRev2:([II)[I                   ([I:0], -1) -> ok
+jpamb.cases.Incremental.countsRev2:([II)[I                   ([I:1, 2, 2], 2) -> ok
+jpamb.cases.Incremental.countsRev2:([II)[I                   ([I:3], 2) -> ok
+jpamb.cases.Incremental.countsRev2:([II)[I                   ([I:], -1) -> ok
+jpamb.cases.Incremental.countsRev3:([II)[I                   ([I:0], -1) -> ok
+jpamb.cases.Incremental.countsRev3:([II)[I                   ([I:1, 2, 2], 2) -> ok
+jpamb.cases.Incremental.countsRev3:([II)[I                   ([I:3], 2) -> ok
+jpamb.cases.Incremental.countsRev3:([II)[I                   ([I:], -1) -> ok
+jpamb.cases.Incremental.countsRev4:([II)[I                   ([I:0], -1) -> ok
+jpamb.cases.Incremental.countsRev4:([II)[I                   ([I:1, 2, 2], 2) -> ok
+jpamb.cases.Incremental.countsRev4:([II)[I                   ([I:3], 2) -> ok
+jpamb.cases.Incremental.countsRev4:([II)[I                   ([I:], -1) -> out of bounds
+jpamb.cases.Incremental.countsRev5:([II)[I                   ([I:0], -1) -> null pointer
+jpamb.cases.Incremental.countsRev5:([II)[I                   ([I:1, 2, 2], 2) -> ok
+jpamb.cases.Incremental.countsRev5:([II)[I                   ([I:3], 2) -> out of bounds
+jpamb.cases.Incremental.countsRev5:([II)[I                   ([I:], -1) -> ok
+jpamb.cases.Incremental.counts_makeBucketsRev1:([II)[I       ([I:0], -1) -> null pointer
+jpamb.cases.Incremental.counts_makeBucketsRev1:([II)[I       ([I:1, 2, 2], 2) -> ok
+jpamb.cases.Incremental.counts_makeBucketsRev1:([II)[I       ([I:3], 2) -> out of bounds
+jpamb.cases.Incremental.counts_makeBucketsRev1:([II)[I       ([I:], -1) -> ok
+jpamb.cases.Incremental.counts_makeBucketsRev2:([II)[I       ([I:0], -1) -> out of bounds
+jpamb.cases.Incremental.counts_makeBucketsRev2:([II)[I       ([I:1, 2, 2], 2) -> null pointer
+jpamb.cases.Incremental.counts_makeBucketsRev2:([II)[I       ([I:3], 2) -> null pointer
+jpamb.cases.Incremental.counts_makeBucketsRev2:([II)[I       ([I:], -1) -> ok
+jpamb.cases.Incremental.counts_makeBucketsRev3:([II)[I       ([I:0], -1) -> null pointer
+jpamb.cases.Incremental.counts_makeBucketsRev3:([II)[I       ([I:1, 2, 2], 2) -> ok
+jpamb.cases.Incremental.counts_makeBucketsRev3:([II)[I       ([I:3], 2) -> out of bounds
+jpamb.cases.Incremental.counts_makeBucketsRev3:([II)[I       ([I:], -1) -> ok
+jpamb.cases.Incremental.counts_makeBucketsRev4:([II)[I       ([I:0], -1) -> out of bounds
+jpamb.cases.Incremental.counts_makeBucketsRev4:([II)[I       ([I:1, 2, 2], 2) -> ok
+jpamb.cases.Incremental.counts_makeBucketsRev4:([II)[I       ([I:3], 2) -> out of bounds
+jpamb.cases.Incremental.counts_makeBucketsRev4:([II)[I       ([I:], -1) -> ok
+jpamb.cases.Incremental.counts_makeBucketsRev5:([II)[I       ([I:0], -1) -> out of bounds
+jpamb.cases.Incremental.counts_makeBucketsRev5:([II)[I       ([I:1, 2, 2], 2) -> ok
+jpamb.cases.Incremental.counts_makeBucketsRev5:([II)[I       ([I:3], 2) -> out of bounds
+jpamb.cases.Incremental.counts_makeBucketsRev5:([II)[I       ([I:], -1) -> ok
+jpamb.cases.Incremental.counts_makeBucketsRev6:([II)[I       ([I:0], -1) -> null pointer
+jpamb.cases.Incremental.counts_makeBucketsRev6:([II)[I       ([I:1, 2, 2], 2) -> ok
+jpamb.cases.Incremental.counts_makeBucketsRev6:([II)[I       ([I:3], 2) -> out of bounds
+jpamb.cases.Incremental.counts_makeBucketsRev6:([II)[I       ([I:], -1) -> ok
 jpamb.cases.Incremental.dayOfYearRev0:(III)I                 (2023, 1, 1) -> ok
 jpamb.cases.Incremental.dayOfYearRev0:(III)I                 (2023, 2, 29) -> assertion error
 jpamb.cases.Incremental.dayOfYearRev0:(III)I                 (2024, 3, 1) -> ok
+jpamb.cases.Incremental.dayOfYearRev1:(III)I                 (2023, 1, 1) -> ok
+jpamb.cases.Incremental.dayOfYearRev1:(III)I                 (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.dayOfYearRev1:(III)I                 (2024, 3, 1) -> ok
+jpamb.cases.Incremental.dayOfYearRev2:(III)I                 (2023, 1, 1) -> assertion error
+jpamb.cases.Incremental.dayOfYearRev2:(III)I                 (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.dayOfYearRev2:(III)I                 (2024, 3, 1) -> ok
+jpamb.cases.Incremental.dayOfYearRev3:(III)I                 (2023, 1, 1) -> assertion error
+jpamb.cases.Incremental.dayOfYearRev3:(III)I                 (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.dayOfYearRev3:(III)I                 (2024, 3, 1) -> assertion error
+jpamb.cases.Incremental.dayOfYearRev4:(III)I                 (2023, 1, 1) -> ok
+jpamb.cases.Incremental.dayOfYearRev4:(III)I                 (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.dayOfYearRev4:(III)I                 (2024, 3, 1) -> ok
+jpamb.cases.Incremental.dayOfYearRev5:(III)I                 (2023, 1, 1) -> assertion error
+jpamb.cases.Incremental.dayOfYearRev5:(III)I                 (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.dayOfYearRev5:(III)I                 (2024, 3, 1) -> assertion error
+jpamb.cases.Incremental.dayOfYear_checkDateRev1:(III)I       (2023, 1, 1) -> ok
+jpamb.cases.Incremental.dayOfYear_checkDateRev1:(III)I       (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.dayOfYear_checkDateRev1:(III)I       (2024, 3, 1) -> ok
+jpamb.cases.Incremental.dayOfYear_checkDateRev2:(III)I       (2023, 1, 1) -> assertion error
+jpamb.cases.Incremental.dayOfYear_checkDateRev2:(III)I       (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.dayOfYear_checkDateRev2:(III)I       (2024, 3, 1) -> assertion error
+jpamb.cases.Incremental.dayOfYear_checkDateRev3:(III)I       (2023, 1, 1) -> assertion error
+jpamb.cases.Incremental.dayOfYear_checkDateRev3:(III)I       (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.dayOfYear_checkDateRev3:(III)I       (2024, 3, 1) -> assertion error
+jpamb.cases.Incremental.dayOfYear_checkDateRev4:(III)I       (2023, 1, 1) -> assertion error
+jpamb.cases.Incremental.dayOfYear_checkDateRev4:(III)I       (2023, 2, 29) -> ok
+jpamb.cases.Incremental.dayOfYear_checkDateRev4:(III)I       (2024, 3, 1) -> assertion error
+jpamb.cases.Incremental.dayOfYear_checkDateRev5:(III)I       (2023, 1, 1) -> assertion error
+jpamb.cases.Incremental.dayOfYear_checkDateRev5:(III)I       (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.dayOfYear_checkDateRev5:(III)I       (2024, 3, 1) -> assertion error
+jpamb.cases.Incremental.dayOfYear_daysInMonthRev1:(III)I     (2023, 1, 1) -> ok
+jpamb.cases.Incremental.dayOfYear_daysInMonthRev1:(III)I     (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.dayOfYear_daysInMonthRev1:(III)I     (2024, 3, 1) -> ok
+jpamb.cases.Incremental.dayOfYear_daysInMonthRev2:(III)I     (2023, 1, 1) -> ok
+jpamb.cases.Incremental.dayOfYear_daysInMonthRev2:(III)I     (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.dayOfYear_daysInMonthRev2:(III)I     (2024, 3, 1) -> ok
+jpamb.cases.Incremental.dayOfYear_daysInMonthRev3:(III)I     (2023, 1, 1) -> assertion error
+jpamb.cases.Incremental.dayOfYear_daysInMonthRev3:(III)I     (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.dayOfYear_daysInMonthRev3:(III)I     (2024, 3, 1) -> assertion error
+jpamb.cases.Incremental.dayOfYear_daysInMonthRev4:(III)I     (2023, 1, 1) -> assertion error
+jpamb.cases.Incremental.dayOfYear_daysInMonthRev4:(III)I     (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.dayOfYear_daysInMonthRev4:(III)I     (2024, 3, 1) -> assertion error
+jpamb.cases.Incremental.dayOfYear_daysInMonthRev5:(III)I     (2023, 1, 1) -> assertion error
+jpamb.cases.Incremental.dayOfYear_daysInMonthRev5:(III)I     (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.dayOfYear_daysInMonthRev5:(III)I     (2024, 3, 1) -> assertion error
+jpamb.cases.Incremental.dayOfYear_isLeapRev1:(III)I          (2023, 1, 1) -> ok
+jpamb.cases.Incremental.dayOfYear_isLeapRev1:(III)I          (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.dayOfYear_isLeapRev1:(III)I          (2024, 3, 1) -> ok
+jpamb.cases.Incremental.dayOfYear_isLeapRev2:(III)I          (2023, 1, 1) -> ok
+jpamb.cases.Incremental.dayOfYear_isLeapRev2:(III)I          (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.dayOfYear_isLeapRev2:(III)I          (2024, 3, 1) -> ok
+jpamb.cases.Incremental.dayOfYear_isLeapRev3:(III)I          (2023, 1, 1) -> ok
+jpamb.cases.Incremental.dayOfYear_isLeapRev3:(III)I          (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.dayOfYear_isLeapRev3:(III)I          (2024, 3, 1) -> ok
+jpamb.cases.Incremental.dayOfYear_isLeapRev4:(III)I          (2023, 1, 1) -> ok
+jpamb.cases.Incremental.dayOfYear_isLeapRev4:(III)I          (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.dayOfYear_isLeapRev4:(III)I          (2024, 3, 1) -> ok
+jpamb.cases.Incremental.dayOfYear_isLeapRev5:(III)I          (2023, 1, 1) -> ok
+jpamb.cases.Incremental.dayOfYear_isLeapRev5:(III)I          (2023, 2, 29) -> assertion error
+jpamb.cases.Incremental.dayOfYear_isLeapRev5:(III)I          (2024, 3, 1) -> ok
 jpamb.cases.Incremental.daysBetweenRev0:(IIIII)I             (2023, 3, 1, 2, 1) -> assertion error
 jpamb.cases.Incremental.daysBetweenRev0:(IIIII)I             (2024, 1, 1, 12, 31) -> ok
+jpamb.cases.Incremental.daysBetweenRev1:(IIIII)I             (2023, 3, 1, 2, 1) -> assertion error
+jpamb.cases.Incremental.daysBetweenRev1:(IIIII)I             (2024, 1, 1, 12, 31) -> ok
+jpamb.cases.Incremental.daysBetweenRev2:(IIIII)I             (2023, 3, 1, 2, 1) -> ok
+jpamb.cases.Incremental.daysBetweenRev2:(IIIII)I             (2024, 1, 1, 12, 31) -> ok
+jpamb.cases.Incremental.daysBetweenRev3:(IIIII)I             (2023, 3, 1, 2, 1) -> ok
+jpamb.cases.Incremental.daysBetweenRev3:(IIIII)I             (2024, 1, 1, 12, 31) -> assertion error
+jpamb.cases.Incremental.daysBetweenRev4:(IIIII)I             (2023, 3, 1, 2, 1) -> assertion error
+jpamb.cases.Incremental.daysBetweenRev4:(IIIII)I             (2024, 1, 1, 12, 31) -> ok
+jpamb.cases.Incremental.daysBetweenRev5:(IIIII)I             (2023, 3, 1, 2, 1) -> ok
+jpamb.cases.Incremental.daysBetweenRev5:(IIIII)I             (2024, 1, 1, 12, 31) -> ok
+jpamb.cases.Incremental.daysBetween_checkDateRev1:(IIIII)I   (2023, 3, 1, 2, 1) -> assertion error
+jpamb.cases.Incremental.daysBetween_checkDateRev1:(IIIII)I   (2024, 1, 1, 12, 31) -> ok
+jpamb.cases.Incremental.daysBetween_checkDateRev2:(IIIII)I   (2023, 3, 1, 2, 1) -> assertion error
+jpamb.cases.Incremental.daysBetween_checkDateRev2:(IIIII)I   (2024, 1, 1, 12, 31) -> assertion error
+jpamb.cases.Incremental.daysBetween_checkDateRev3:(IIIII)I   (2023, 3, 1, 2, 1) -> assertion error
+jpamb.cases.Incremental.daysBetween_checkDateRev3:(IIIII)I   (2024, 1, 1, 12, 31) -> assertion error
+jpamb.cases.Incremental.daysBetween_checkDateRev4:(IIIII)I   (2023, 3, 1, 2, 1) -> assertion error
+jpamb.cases.Incremental.daysBetween_checkDateRev4:(IIIII)I   (2024, 1, 1, 12, 31) -> assertion error
+jpamb.cases.Incremental.daysBetween_checkDateRev5:(IIIII)I   (2023, 3, 1, 2, 1) -> assertion error
+jpamb.cases.Incremental.daysBetween_checkDateRev5:(IIIII)I   (2024, 1, 1, 12, 31) -> assertion error
+jpamb.cases.Incremental.daysBetween_dayOfYearRev1:(IIIII)I   (2023, 3, 1, 2, 1) -> assertion error
+jpamb.cases.Incremental.daysBetween_dayOfYearRev1:(IIIII)I   (2024, 1, 1, 12, 31) -> ok
+jpamb.cases.Incremental.daysBetween_dayOfYearRev2:(IIIII)I   (2023, 3, 1, 2, 1) -> ok
+jpamb.cases.Incremental.daysBetween_dayOfYearRev2:(IIIII)I   (2024, 1, 1, 12, 31) -> assertion error
+jpamb.cases.Incremental.daysBetween_dayOfYearRev3:(IIIII)I   (2023, 3, 1, 2, 1) -> assertion error
+jpamb.cases.Incremental.daysBetween_dayOfYearRev3:(IIIII)I   (2024, 1, 1, 12, 31) -> assertion error
+jpamb.cases.Incremental.daysBetween_dayOfYearRev4:(IIIII)I   (2023, 3, 1, 2, 1) -> assertion error
+jpamb.cases.Incremental.daysBetween_dayOfYearRev4:(IIIII)I   (2024, 1, 1, 12, 31) -> ok
+jpamb.cases.Incremental.daysBetween_dayOfYearRev5:(IIIII)I   (2023, 3, 1, 2, 1) -> assertion error
+jpamb.cases.Incremental.daysBetween_dayOfYearRev5:(IIIII)I   (2024, 1, 1, 12, 31) -> assertion error
+jpamb.cases.Incremental.daysBetween_daysInMonthRev1:(IIIII)I (2023, 3, 1, 2, 1) -> assertion error
+jpamb.cases.Incremental.daysBetween_daysInMonthRev1:(IIIII)I (2024, 1, 1, 12, 31) -> ok
+jpamb.cases.Incremental.daysBetween_daysInMonthRev2:(IIIII)I (2023, 3, 1, 2, 1) -> assertion error
+jpamb.cases.Incremental.daysBetween_daysInMonthRev2:(IIIII)I (2024, 1, 1, 12, 31) -> ok
+jpamb.cases.Incremental.daysBetween_daysInMonthRev3:(IIIII)I (2023, 3, 1, 2, 1) -> assertion error
+jpamb.cases.Incremental.daysBetween_daysInMonthRev3:(IIIII)I (2024, 1, 1, 12, 31) -> assertion error
+jpamb.cases.Incremental.daysBetween_daysInMonthRev4:(IIIII)I (2023, 3, 1, 2, 1) -> assertion error
+jpamb.cases.Incremental.daysBetween_daysInMonthRev4:(IIIII)I (2024, 1, 1, 12, 31) -> assertion error
+jpamb.cases.Incremental.daysBetween_daysInMonthRev5:(IIIII)I (2023, 3, 1, 2, 1) -> assertion error
+jpamb.cases.Incremental.daysBetween_daysInMonthRev5:(IIIII)I (2024, 1, 1, 12, 31) -> assertion error
+jpamb.cases.Incremental.daysBetween_isLeapRev1:(IIIII)I      (2023, 3, 1, 2, 1) -> assertion error
+jpamb.cases.Incremental.daysBetween_isLeapRev1:(IIIII)I      (2024, 1, 1, 12, 31) -> ok
+jpamb.cases.Incremental.daysBetween_isLeapRev2:(IIIII)I      (2023, 3, 1, 2, 1) -> assertion error
+jpamb.cases.Incremental.daysBetween_isLeapRev2:(IIIII)I      (2024, 1, 1, 12, 31) -> ok
+jpamb.cases.Incremental.daysBetween_isLeapRev3:(IIIII)I      (2023, 3, 1, 2, 1) -> assertion error
+jpamb.cases.Incremental.daysBetween_isLeapRev3:(IIIII)I      (2024, 1, 1, 12, 31) -> ok
+jpamb.cases.Incremental.daysBetween_isLeapRev4:(IIIII)I      (2023, 3, 1, 2, 1) -> assertion error
+jpamb.cases.Incremental.daysBetween_isLeapRev4:(IIIII)I      (2024, 1, 1, 12, 31) -> ok
+jpamb.cases.Incremental.daysBetween_isLeapRev5:(IIIII)I      (2023, 3, 1, 2, 1) -> assertion error
+jpamb.cases.Incremental.daysBetween_isLeapRev5:(IIIII)I      (2024, 1, 1, 12, 31) -> ok
 jpamb.cases.Incremental.daysInMonthRev0:(II)I                (2023, 1) -> ok
 jpamb.cases.Incremental.daysInMonthRev0:(II)I                (2023, 13) -> assertion error
 jpamb.cases.Incremental.daysInMonthRev0:(II)I                (2023, 4) -> ok
 jpamb.cases.Incremental.daysInMonthRev0:(II)I                (2024, 2) -> ok
+jpamb.cases.Incremental.daysInMonthRev1:(II)I                (2023, 1) -> ok
+jpamb.cases.Incremental.daysInMonthRev1:(II)I                (2023, 13) -> assertion error
+jpamb.cases.Incremental.daysInMonthRev1:(II)I                (2023, 4) -> ok
+jpamb.cases.Incremental.daysInMonthRev1:(II)I                (2024, 2) -> ok
+jpamb.cases.Incremental.daysInMonthRev2:(II)I                (2023, 1) -> ok
+jpamb.cases.Incremental.daysInMonthRev2:(II)I                (2023, 13) -> assertion error
+jpamb.cases.Incremental.daysInMonthRev2:(II)I                (2023, 4) -> ok
+jpamb.cases.Incremental.daysInMonthRev2:(II)I                (2024, 2) -> ok
+jpamb.cases.Incremental.daysInMonthRev3:(II)I                (2023, 1) -> assertion error
+jpamb.cases.Incremental.daysInMonthRev3:(II)I                (2023, 13) -> assertion error
+jpamb.cases.Incremental.daysInMonthRev3:(II)I                (2023, 4) -> assertion error
+jpamb.cases.Incremental.daysInMonthRev3:(II)I                (2024, 2) -> assertion error
+jpamb.cases.Incremental.daysInMonthRev4:(II)I                (2023, 1) -> assertion error
+jpamb.cases.Incremental.daysInMonthRev4:(II)I                (2023, 13) -> assertion error
+jpamb.cases.Incremental.daysInMonthRev4:(II)I                (2023, 4) -> ok
+jpamb.cases.Incremental.daysInMonthRev4:(II)I                (2024, 2) -> ok
+jpamb.cases.Incremental.daysInMonthRev5:(II)I                (2023, 1) -> assertion error
+jpamb.cases.Incremental.daysInMonthRev5:(II)I                (2023, 13) -> ok
+jpamb.cases.Incremental.daysInMonthRev5:(II)I                (2023, 4) -> assertion error
+jpamb.cases.Incremental.daysInMonthRev5:(II)I                (2024, 2) -> assertion error
+jpamb.cases.Incremental.daysInMonth_isLeapRev1:(II)I         (2023, 1) -> ok
+jpamb.cases.Incremental.daysInMonth_isLeapRev1:(II)I         (2023, 13) -> assertion error
+jpamb.cases.Incremental.daysInMonth_isLeapRev1:(II)I         (2023, 4) -> ok
+jpamb.cases.Incremental.daysInMonth_isLeapRev1:(II)I         (2024, 2) -> ok
+jpamb.cases.Incremental.daysInMonth_isLeapRev2:(II)I         (2023, 1) -> ok
+jpamb.cases.Incremental.daysInMonth_isLeapRev2:(II)I         (2023, 13) -> assertion error
+jpamb.cases.Incremental.daysInMonth_isLeapRev2:(II)I         (2023, 4) -> ok
+jpamb.cases.Incremental.daysInMonth_isLeapRev2:(II)I         (2024, 2) -> ok
+jpamb.cases.Incremental.daysInMonth_isLeapRev3:(II)I         (2023, 1) -> ok
+jpamb.cases.Incremental.daysInMonth_isLeapRev3:(II)I         (2023, 13) -> assertion error
+jpamb.cases.Incremental.daysInMonth_isLeapRev3:(II)I         (2023, 4) -> ok
+jpamb.cases.Incremental.daysInMonth_isLeapRev3:(II)I         (2024, 2) -> ok
+jpamb.cases.Incremental.daysInMonth_isLeapRev4:(II)I         (2023, 1) -> ok
+jpamb.cases.Incremental.daysInMonth_isLeapRev4:(II)I         (2023, 13) -> assertion error
+jpamb.cases.Incremental.daysInMonth_isLeapRev4:(II)I         (2023, 4) -> ok
+jpamb.cases.Incremental.daysInMonth_isLeapRev4:(II)I         (2024, 2) -> ok
+jpamb.cases.Incremental.daysInMonth_isLeapRev5:(II)I         (2023, 1) -> ok
+jpamb.cases.Incremental.daysInMonth_isLeapRev5:(II)I         (2023, 13) -> assertion error
+jpamb.cases.Incremental.daysInMonth_isLeapRev5:(II)I         (2023, 4) -> ok
+jpamb.cases.Incremental.daysInMonth_isLeapRev5:(II)I         (2024, 2) -> ok
 jpamb.cases.Incremental.digitCountRev0:(II)I                 (0, 10) -> ok
 jpamb.cases.Incremental.digitCountRev0:(II)I                 (1234, 10) -> ok
 jpamb.cases.Incremental.digitCountRev0:(II)I                 (5, 0) -> divide by zero
 jpamb.cases.Incremental.digitCountRev0:(II)I                 (5, 1) -> *
+jpamb.cases.Incremental.digitCountRev1:(II)I                 (0, 10) -> ok
+jpamb.cases.Incremental.digitCountRev1:(II)I                 (1234, 10) -> ok
+jpamb.cases.Incremental.digitCountRev1:(II)I                 (5, 0) -> divide by zero
+jpamb.cases.Incremental.digitCountRev1:(II)I                 (5, 1) -> *
+jpamb.cases.Incremental.digitCountRev2:(II)I                 (0, 10) -> *
+jpamb.cases.Incremental.digitCountRev2:(II)I                 (1234, 10) -> ok
+jpamb.cases.Incremental.digitCountRev2:(II)I                 (5, 0) -> ok
+jpamb.cases.Incremental.digitCountRev2:(II)I                 (5, 1) -> ok
+jpamb.cases.Incremental.digitCountRev3:(II)I                 (0, 10) -> *
+jpamb.cases.Incremental.digitCountRev3:(II)I                 (1234, 10) -> ok
+jpamb.cases.Incremental.digitCountRev3:(II)I                 (5, 0) -> divide by zero
+jpamb.cases.Incremental.digitCountRev3:(II)I                 (5, 1) -> *
+jpamb.cases.Incremental.digitCountRev4:(II)I                 (0, 10) -> ok
+jpamb.cases.Incremental.digitCountRev4:(II)I                 (1234, 10) -> ok
+jpamb.cases.Incremental.digitCountRev4:(II)I                 (5, 0) -> ok
+jpamb.cases.Incremental.digitCountRev4:(II)I                 (5, 1) -> *
+jpamb.cases.Incremental.digitCountRev5:(II)I                 (0, 10) -> ok
+jpamb.cases.Incremental.digitCountRev5:(II)I                 (1234, 10) -> ok
+jpamb.cases.Incremental.digitCountRev5:(II)I                 (5, 0) -> divide by zero
+jpamb.cases.Incremental.digitCountRev5:(II)I                 (5, 1) -> *
 jpamb.cases.Incremental.gcdRev0:(II)I                        (0, 0) -> ok
 jpamb.cases.Incremental.gcdRev0:(II)I                        (12, 18) -> ok
 jpamb.cases.Incremental.gcdRev0:(II)I                        (7, 0) -> ok
+jpamb.cases.Incremental.gcdRev1:(II)I                        (0, 0) -> divide by zero
+jpamb.cases.Incremental.gcdRev1:(II)I                        (12, 18) -> ok
+jpamb.cases.Incremental.gcdRev1:(II)I                        (7, 0) -> divide by zero
+jpamb.cases.Incremental.gcdRev2:(II)I                        (0, 0) -> divide by zero
+jpamb.cases.Incremental.gcdRev2:(II)I                        (12, 18) -> divide by zero
+jpamb.cases.Incremental.gcdRev2:(II)I                        (7, 0) -> divide by zero
+jpamb.cases.Incremental.gcdRev3:(II)I                        (0, 0) -> ok
+jpamb.cases.Incremental.gcdRev3:(II)I                        (12, 18) -> ok
+jpamb.cases.Incremental.gcdRev3:(II)I                        (7, 0) -> ok
+jpamb.cases.Incremental.gcdRev4:(II)I                        (0, 0) -> ok
+jpamb.cases.Incremental.gcdRev4:(II)I                        (12, 18) -> ok
+jpamb.cases.Incremental.gcdRev4:(II)I                        (7, 0) -> ok
+jpamb.cases.Incremental.gcdRev5:(II)I                        (0, 0) -> divide by zero
+jpamb.cases.Incremental.gcdRev5:(II)I                        (12, 18) -> divide by zero
+jpamb.cases.Incremental.gcdRev5:(II)I                        (7, 0) -> divide by zero
 jpamb.cases.Incremental.hexWidthRev0:(I)I                    (-1) -> ok
 jpamb.cases.Incremental.hexWidthRev0:(I)I                    (0) -> ok
 jpamb.cases.Incremental.hexWidthRev0:(I)I                    (255) -> ok
+jpamb.cases.Incremental.hexWidthRev1:(I)I                    (-1) -> ok
+jpamb.cases.Incremental.hexWidthRev1:(I)I                    (0) -> ok
+jpamb.cases.Incremental.hexWidthRev1:(I)I                    (255) -> ok
+jpamb.cases.Incremental.hexWidthRev2:(I)I                    (-1) -> ok
+jpamb.cases.Incremental.hexWidthRev2:(I)I                    (0) -> ok
+jpamb.cases.Incremental.hexWidthRev2:(I)I                    (255) -> ok
+jpamb.cases.Incremental.hexWidthRev3:(I)I                    (-1) -> divide by zero
+jpamb.cases.Incremental.hexWidthRev3:(I)I                    (0) -> ok
+jpamb.cases.Incremental.hexWidthRev3:(I)I                    (255) -> divide by zero
+jpamb.cases.Incremental.hexWidthRev4:(I)I                    (-1) -> ok
+jpamb.cases.Incremental.hexWidthRev4:(I)I                    (0) -> ok
+jpamb.cases.Incremental.hexWidthRev4:(I)I                    (255) -> ok
+jpamb.cases.Incremental.hexWidth_digitCountRev1:(I)I         (-1) -> ok
+jpamb.cases.Incremental.hexWidth_digitCountRev1:(I)I         (0) -> ok
+jpamb.cases.Incremental.hexWidth_digitCountRev1:(I)I         (255) -> ok
+jpamb.cases.Incremental.hexWidth_digitCountRev2:(I)I         (-1) -> ok
+jpamb.cases.Incremental.hexWidth_digitCountRev2:(I)I         (0) -> *
+jpamb.cases.Incremental.hexWidth_digitCountRev2:(I)I         (255) -> ok
+jpamb.cases.Incremental.hexWidth_digitCountRev3:(I)I         (-1) -> *
+jpamb.cases.Incremental.hexWidth_digitCountRev3:(I)I         (0) -> *
+jpamb.cases.Incremental.hexWidth_digitCountRev3:(I)I         (255) -> *
+jpamb.cases.Incremental.hexWidth_digitCountRev4:(I)I         (-1) -> ok
+jpamb.cases.Incremental.hexWidth_digitCountRev4:(I)I         (0) -> ok
+jpamb.cases.Incremental.hexWidth_digitCountRev4:(I)I         (255) -> ok
+jpamb.cases.Incremental.hexWidth_digitCountRev5:(I)I         (-1) -> ok
+jpamb.cases.Incremental.hexWidth_digitCountRev5:(I)I         (0) -> ok
+jpamb.cases.Incremental.hexWidth_digitCountRev5:(I)I         (255) -> ok
+jpamb.cases.Incremental.hexWidth_widthRev1:(I)I              (-1) -> ok
+jpamb.cases.Incremental.hexWidth_widthRev1:(I)I              (0) -> ok
+jpamb.cases.Incremental.hexWidth_widthRev1:(I)I              (255) -> ok
+jpamb.cases.Incremental.hexWidth_widthRev2:(I)I              (-1) -> ok
+jpamb.cases.Incremental.hexWidth_widthRev2:(I)I              (0) -> ok
+jpamb.cases.Incremental.hexWidth_widthRev2:(I)I              (255) -> ok
+jpamb.cases.Incremental.hexWidth_widthRev3:(I)I              (-1) -> ok
+jpamb.cases.Incremental.hexWidth_widthRev3:(I)I              (0) -> ok
+jpamb.cases.Incremental.hexWidth_widthRev3:(I)I              (255) -> ok
+jpamb.cases.Incremental.hexWidth_widthRev4:(I)I              (-1) -> ok
+jpamb.cases.Incremental.hexWidth_widthRev4:(I)I              (0) -> ok
+jpamb.cases.Incremental.hexWidth_widthRev4:(I)I              (255) -> ok
+jpamb.cases.Incremental.hexWidth_widthRev5:(I)I              (-1) -> ok
+jpamb.cases.Incremental.hexWidth_widthRev5:(I)I              (0) -> ok
+jpamb.cases.Incremental.hexWidth_widthRev5:(I)I              (255) -> ok
 jpamb.cases.Incremental.isLeapRev0:(I)Z                      (1900) -> ok
 jpamb.cases.Incremental.isLeapRev0:(I)Z                      (2000) -> ok
 jpamb.cases.Incremental.isLeapRev0:(I)Z                      (2024) -> ok
+jpamb.cases.Incremental.isLeapRev1:(I)Z                      (1900) -> ok
+jpamb.cases.Incremental.isLeapRev1:(I)Z                      (2000) -> ok
+jpamb.cases.Incremental.isLeapRev1:(I)Z                      (2024) -> ok
+jpamb.cases.Incremental.isLeapRev2:(I)Z                      (1900) -> ok
+jpamb.cases.Incremental.isLeapRev2:(I)Z                      (2000) -> ok
+jpamb.cases.Incremental.isLeapRev2:(I)Z                      (2024) -> ok
+jpamb.cases.Incremental.isLeapRev3:(I)Z                      (1900) -> ok
+jpamb.cases.Incremental.isLeapRev3:(I)Z                      (2000) -> ok
+jpamb.cases.Incremental.isLeapRev3:(I)Z                      (2024) -> ok
+jpamb.cases.Incremental.isLeapRev4:(I)Z                      (1900) -> ok
+jpamb.cases.Incremental.isLeapRev4:(I)Z                      (2000) -> ok
+jpamb.cases.Incremental.isLeapRev4:(I)Z                      (2024) -> ok
+jpamb.cases.Incremental.isLeapRev5:(I)Z                      (1900) -> ok
+jpamb.cases.Incremental.isLeapRev5:(I)Z                      (2000) -> ok
+jpamb.cases.Incremental.isLeapRev5:(I)Z                      (2024) -> ok
 jpamb.cases.Incremental.itemsOnPageRev0:(III)I               (0, -1, 10) -> assertion error
 jpamb.cases.Incremental.itemsOnPageRev0:(III)I               (0, 95, 10) -> ok
 jpamb.cases.Incremental.itemsOnPageRev0:(III)I               (10, 95, 10) -> assertion error
 jpamb.cases.Incremental.itemsOnPageRev0:(III)I               (9, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPageRev1:(III)I               (0, -1, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPageRev1:(III)I               (0, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPageRev1:(III)I               (10, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPageRev1:(III)I               (9, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPageRev2:(III)I               (0, -1, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPageRev2:(III)I               (0, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPageRev2:(III)I               (10, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPageRev2:(III)I               (9, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPageRev3:(III)I               (0, -1, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPageRev3:(III)I               (0, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPageRev3:(III)I               (10, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPageRev3:(III)I               (9, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPageRev4:(III)I               (0, -1, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPageRev4:(III)I               (0, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPageRev4:(III)I               (10, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPageRev4:(III)I               (9, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPageRev5:(III)I               (0, -1, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPageRev5:(III)I               (0, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPageRev5:(III)I               (10, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPageRev5:(III)I               (9, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPageRev6:(III)I               (0, -1, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPageRev6:(III)I               (0, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPageRev6:(III)I               (10, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPageRev6:(III)I               (9, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageCountRev1:(III)I     (0, -1, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageCountRev1:(III)I     (0, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageCountRev1:(III)I     (10, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageCountRev1:(III)I     (9, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageCountRev2:(III)I     (0, -1, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageCountRev2:(III)I     (0, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageCountRev2:(III)I     (10, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageCountRev2:(III)I     (9, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageCountRev3:(III)I     (0, -1, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageCountRev3:(III)I     (0, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageCountRev3:(III)I     (10, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageCountRev3:(III)I     (9, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageCountRev4:(III)I     (0, -1, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageCountRev4:(III)I     (0, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageCountRev4:(III)I     (10, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageCountRev4:(III)I     (9, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageCountRev5:(III)I     (0, -1, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageCountRev5:(III)I     (0, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageCountRev5:(III)I     (10, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageCountRev5:(III)I     (9, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageCountRev6:(III)I     (0, -1, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageCountRev6:(III)I     (0, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageCountRev6:(III)I     (10, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageCountRev6:(III)I     (9, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev1:(III)I      (0, -1, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev1:(III)I      (0, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev1:(III)I      (10, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev1:(III)I      (9, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev2:(III)I      (0, -1, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev2:(III)I      (0, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev2:(III)I      (10, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev2:(III)I      (9, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev3:(III)I      (0, -1, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev3:(III)I      (0, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev3:(III)I      (10, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev3:(III)I      (9, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev4:(III)I      (0, -1, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev4:(III)I      (0, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev4:(III)I      (10, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev4:(III)I      (9, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev5:(III)I      (0, -1, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev5:(III)I      (0, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev5:(III)I      (10, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev5:(III)I      (9, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev6:(III)I      (0, -1, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev6:(III)I      (0, 95, 10) -> ok
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev6:(III)I      (10, 95, 10) -> assertion error
+jpamb.cases.Incremental.itemsOnPage_pageSizeRev6:(III)I      (9, 95, 10) -> assertion error
 jpamb.cases.Incremental.lastPageItemsRev0:(II)I              (0, 10) -> assertion error
 jpamb.cases.Incremental.lastPageItemsRev0:(II)I              (100, 10) -> ok
 jpamb.cases.Incremental.lastPageItemsRev0:(II)I              (95, 10) -> ok
+jpamb.cases.Incremental.lastPageItemsRev1:(II)I              (0, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItemsRev1:(II)I              (100, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItemsRev1:(II)I              (95, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItemsRev2:(II)I              (0, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItemsRev2:(II)I              (100, 10) -> ok
+jpamb.cases.Incremental.lastPageItemsRev2:(II)I              (95, 10) -> ok
+jpamb.cases.Incremental.lastPageItemsRev3:(II)I              (0, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItemsRev3:(II)I              (100, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItemsRev3:(II)I              (95, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItemsRev4:(II)I              (0, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItemsRev4:(II)I              (100, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItemsRev4:(II)I              (95, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItemsRev5:(II)I              (0, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItemsRev5:(II)I              (100, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItemsRev5:(II)I              (95, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_itemsOnPageRev1:(II)I  (0, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_itemsOnPageRev1:(II)I  (100, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_itemsOnPageRev1:(II)I  (95, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_itemsOnPageRev2:(II)I  (0, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_itemsOnPageRev2:(II)I  (100, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_itemsOnPageRev2:(II)I  (95, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_itemsOnPageRev3:(II)I  (0, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_itemsOnPageRev3:(II)I  (100, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_itemsOnPageRev3:(II)I  (95, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_itemsOnPageRev4:(II)I  (0, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_itemsOnPageRev4:(II)I  (100, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_itemsOnPageRev4:(II)I  (95, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_itemsOnPageRev5:(II)I  (0, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_itemsOnPageRev5:(II)I  (100, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_itemsOnPageRev5:(II)I  (95, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_itemsOnPageRev6:(II)I  (0, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_itemsOnPageRev6:(II)I  (100, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_itemsOnPageRev6:(II)I  (95, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageCountRev1:(II)I    (0, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_pageCountRev1:(II)I    (100, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageCountRev1:(II)I    (95, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageCountRev2:(II)I    (0, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_pageCountRev2:(II)I    (100, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_pageCountRev2:(II)I    (95, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_pageCountRev3:(II)I    (0, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_pageCountRev3:(II)I    (100, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageCountRev3:(II)I    (95, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageCountRev4:(II)I    (0, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_pageCountRev4:(II)I    (100, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageCountRev4:(II)I    (95, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageCountRev5:(II)I    (0, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_pageCountRev5:(II)I    (100, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageCountRev5:(II)I    (95, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageCountRev6:(II)I    (0, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageCountRev6:(II)I    (100, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageCountRev6:(II)I    (95, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageSizeRev1:(II)I     (0, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_pageSizeRev1:(II)I     (100, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageSizeRev1:(II)I     (95, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageSizeRev2:(II)I     (0, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_pageSizeRev2:(II)I     (100, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageSizeRev2:(II)I     (95, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageSizeRev3:(II)I     (0, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_pageSizeRev3:(II)I     (100, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageSizeRev3:(II)I     (95, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageSizeRev4:(II)I     (0, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_pageSizeRev4:(II)I     (100, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageSizeRev4:(II)I     (95, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageSizeRev5:(II)I     (0, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_pageSizeRev5:(II)I     (100, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageSizeRev5:(II)I     (95, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageSizeRev6:(II)I     (0, 10) -> assertion error
+jpamb.cases.Incremental.lastPageItems_pageSizeRev6:(II)I     (100, 10) -> ok
+jpamb.cases.Incremental.lastPageItems_pageSizeRev6:(II)I     (95, 10) -> ok
 jpamb.cases.Incremental.lcmOfRev0:([I)I                      ([I:0, 0]) -> divide by zero
 jpamb.cases.Incremental.lcmOfRev0:([I)I                      ([I:2, 3, 4]) -> ok
 jpamb.cases.Incremental.lcmOfRev0:([I)I                      ([I:]) -> ok
+jpamb.cases.Incremental.lcmOfRev1:([I)I                      ([I:0, 0]) -> divide by zero
+jpamb.cases.Incremental.lcmOfRev1:([I)I                      ([I:2, 3, 4]) -> ok
+jpamb.cases.Incremental.lcmOfRev1:([I)I                      ([I:]) -> ok
+jpamb.cases.Incremental.lcmOfRev2:([I)I                      ([I:0, 0]) -> ok
+jpamb.cases.Incremental.lcmOfRev2:([I)I                      ([I:2, 3, 4]) -> ok
+jpamb.cases.Incremental.lcmOfRev2:([I)I                      ([I:]) -> ok
+jpamb.cases.Incremental.lcmOfRev3:([I)I                      ([I:0, 0]) -> ok
+jpamb.cases.Incremental.lcmOfRev3:([I)I                      ([I:2, 3, 4]) -> ok
+jpamb.cases.Incremental.lcmOfRev3:([I)I                      ([I:]) -> out of bounds
+jpamb.cases.Incremental.lcmOfRev4:([I)I                      ([I:0, 0]) -> divide by zero
+jpamb.cases.Incremental.lcmOfRev4:([I)I                      ([I:2, 3, 4]) -> ok
+jpamb.cases.Incremental.lcmOfRev4:([I)I                      ([I:]) -> ok
+jpamb.cases.Incremental.lcmOfRev5:([I)I                      ([I:0, 0]) -> out of bounds
+jpamb.cases.Incremental.lcmOfRev5:([I)I                      ([I:2, 3, 4]) -> out of bounds
+jpamb.cases.Incremental.lcmOfRev5:([I)I                      ([I:]) -> out of bounds
+jpamb.cases.Incremental.lcmOf_gcdRev1:([I)I                  ([I:0, 0]) -> divide by zero
+jpamb.cases.Incremental.lcmOf_gcdRev1:([I)I                  ([I:2, 3, 4]) -> ok
+jpamb.cases.Incremental.lcmOf_gcdRev1:([I)I                  ([I:]) -> ok
+jpamb.cases.Incremental.lcmOf_gcdRev2:([I)I                  ([I:0, 0]) -> divide by zero
+jpamb.cases.Incremental.lcmOf_gcdRev2:([I)I                  ([I:2, 3, 4]) -> divide by zero
+jpamb.cases.Incremental.lcmOf_gcdRev2:([I)I                  ([I:]) -> ok
+jpamb.cases.Incremental.lcmOf_gcdRev3:([I)I                  ([I:0, 0]) -> divide by zero
+jpamb.cases.Incremental.lcmOf_gcdRev3:([I)I                  ([I:2, 3, 4]) -> ok
+jpamb.cases.Incremental.lcmOf_gcdRev3:([I)I                  ([I:]) -> ok
+jpamb.cases.Incremental.lcmOf_gcdRev4:([I)I                  ([I:0, 0]) -> divide by zero
+jpamb.cases.Incremental.lcmOf_gcdRev4:([I)I                  ([I:2, 3, 4]) -> ok
+jpamb.cases.Incremental.lcmOf_gcdRev4:([I)I                  ([I:]) -> ok
+jpamb.cases.Incremental.lcmOf_gcdRev5:([I)I                  ([I:0, 0]) -> divide by zero
+jpamb.cases.Incremental.lcmOf_gcdRev5:([I)I                  ([I:2, 3, 4]) -> divide by zero
+jpamb.cases.Incremental.lcmOf_gcdRev5:([I)I                  ([I:]) -> ok
+jpamb.cases.Incremental.lcmOf_lcmRev1:([I)I                  ([I:0, 0]) -> ok
+jpamb.cases.Incremental.lcmOf_lcmRev1:([I)I                  ([I:2, 3, 4]) -> ok
+jpamb.cases.Incremental.lcmOf_lcmRev1:([I)I                  ([I:]) -> ok
+jpamb.cases.Incremental.lcmOf_lcmRev2:([I)I                  ([I:0, 0]) -> divide by zero
+jpamb.cases.Incremental.lcmOf_lcmRev2:([I)I                  ([I:2, 3, 4]) -> ok
+jpamb.cases.Incremental.lcmOf_lcmRev2:([I)I                  ([I:]) -> ok
+jpamb.cases.Incremental.lcmOf_lcmRev3:([I)I                  ([I:0, 0]) -> divide by zero
+jpamb.cases.Incremental.lcmOf_lcmRev3:([I)I                  ([I:2, 3, 4]) -> ok
+jpamb.cases.Incremental.lcmOf_lcmRev3:([I)I                  ([I:]) -> ok
+jpamb.cases.Incremental.lcmOf_lcmRev4:([I)I                  ([I:0, 0]) -> ok
+jpamb.cases.Incremental.lcmOf_lcmRev4:([I)I                  ([I:2, 3, 4]) -> ok
+jpamb.cases.Incremental.lcmOf_lcmRev4:([I)I                  ([I:]) -> ok
 jpamb.cases.Incremental.lcmRev0:(II)I                        (0, 0) -> divide by zero
 jpamb.cases.Incremental.lcmRev0:(II)I                        (0, 5) -> ok
 jpamb.cases.Incremental.lcmRev0:(II)I                        (4, 6) -> ok
+jpamb.cases.Incremental.lcmRev1:(II)I                        (0, 0) -> ok
+jpamb.cases.Incremental.lcmRev1:(II)I                        (0, 5) -> ok
+jpamb.cases.Incremental.lcmRev1:(II)I                        (4, 6) -> ok
+jpamb.cases.Incremental.lcmRev2:(II)I                        (0, 0) -> divide by zero
+jpamb.cases.Incremental.lcmRev2:(II)I                        (0, 5) -> ok
+jpamb.cases.Incremental.lcmRev2:(II)I                        (4, 6) -> ok
+jpamb.cases.Incremental.lcmRev3:(II)I                        (0, 0) -> divide by zero
+jpamb.cases.Incremental.lcmRev3:(II)I                        (0, 5) -> ok
+jpamb.cases.Incremental.lcmRev3:(II)I                        (4, 6) -> ok
+jpamb.cases.Incremental.lcmRev4:(II)I                        (0, 0) -> divide by zero
+jpamb.cases.Incremental.lcmRev4:(II)I                        (0, 5) -> ok
+jpamb.cases.Incremental.lcmRev4:(II)I                        (4, 6) -> ok
+jpamb.cases.Incremental.lcm_gcdRev1:(II)I                    (0, 0) -> divide by zero
+jpamb.cases.Incremental.lcm_gcdRev1:(II)I                    (0, 5) -> divide by zero
+jpamb.cases.Incremental.lcm_gcdRev1:(II)I                    (4, 6) -> ok
+jpamb.cases.Incremental.lcm_gcdRev2:(II)I                    (0, 0) -> divide by zero
+jpamb.cases.Incremental.lcm_gcdRev2:(II)I                    (0, 5) -> divide by zero
+jpamb.cases.Incremental.lcm_gcdRev2:(II)I                    (4, 6) -> divide by zero
+jpamb.cases.Incremental.lcm_gcdRev3:(II)I                    (0, 0) -> divide by zero
+jpamb.cases.Incremental.lcm_gcdRev3:(II)I                    (0, 5) -> ok
+jpamb.cases.Incremental.lcm_gcdRev3:(II)I                    (4, 6) -> ok
+jpamb.cases.Incremental.lcm_gcdRev4:(II)I                    (0, 0) -> divide by zero
+jpamb.cases.Incremental.lcm_gcdRev4:(II)I                    (0, 5) -> ok
+jpamb.cases.Incremental.lcm_gcdRev4:(II)I                    (4, 6) -> ok
+jpamb.cases.Incremental.lcm_gcdRev5:(II)I                    (0, 0) -> divide by zero
+jpamb.cases.Incremental.lcm_gcdRev5:(II)I                    (0, 5) -> divide by zero
+jpamb.cases.Incremental.lcm_gcdRev5:(II)I                    (4, 6) -> divide by zero
 jpamb.cases.Incremental.makeBucketsRev0:(I)[I                (0) -> ok
 jpamb.cases.Incremental.makeBucketsRev0:(I)[I                (3) -> ok
+jpamb.cases.Incremental.makeBucketsRev1:(I)[I                (0) -> ok
+jpamb.cases.Incremental.makeBucketsRev1:(I)[I                (3) -> ok
+jpamb.cases.Incremental.makeBucketsRev2:(I)[I                (0) -> ok
+jpamb.cases.Incremental.makeBucketsRev2:(I)[I                (3) -> ok
+jpamb.cases.Incremental.makeBucketsRev3:(I)[I                (0) -> ok
+jpamb.cases.Incremental.makeBucketsRev3:(I)[I                (3) -> ok
+jpamb.cases.Incremental.makeBucketsRev4:(I)[I                (0) -> ok
+jpamb.cases.Incremental.makeBucketsRev4:(I)[I                (3) -> ok
+jpamb.cases.Incremental.makeBucketsRev5:(I)[I                (0) -> ok
+jpamb.cases.Incremental.makeBucketsRev5:(I)[I                (3) -> ok
+jpamb.cases.Incremental.makeBucketsRev6:(I)[I                (0) -> ok
+jpamb.cases.Incremental.makeBucketsRev6:(I)[I                (3) -> ok
 jpamb.cases.Incremental.mostCommonRev0:([II)I                ([I:1, 2, 2], 2) -> ok
 jpamb.cases.Incremental.mostCommonRev0:([II)I                ([I:5], 2) -> out of bounds
 jpamb.cases.Incremental.mostCommonRev0:([II)I                ([I:], -1) -> null pointer
 jpamb.cases.Incremental.mostCommonRev0:([II)I                ([I:], 3) -> ok
+jpamb.cases.Incremental.mostCommonRev1:([II)I                ([I:1, 2, 2], 2) -> ok
+jpamb.cases.Incremental.mostCommonRev1:([II)I                ([I:5], 2) -> out of bounds
+jpamb.cases.Incremental.mostCommonRev1:([II)I                ([I:], -1) -> null pointer
+jpamb.cases.Incremental.mostCommonRev1:([II)I                ([I:], 3) -> ok
+jpamb.cases.Incremental.mostCommonRev2:([II)I                ([I:1, 2, 2], 2) -> ok
+jpamb.cases.Incremental.mostCommonRev2:([II)I                ([I:5], 2) -> out of bounds
+jpamb.cases.Incremental.mostCommonRev2:([II)I                ([I:], -1) -> null pointer
+jpamb.cases.Incremental.mostCommonRev2:([II)I                ([I:], 3) -> ok
+jpamb.cases.Incremental.mostCommonRev3:([II)I                ([I:1, 2, 2], 2) -> ok
+jpamb.cases.Incremental.mostCommonRev3:([II)I                ([I:5], 2) -> out of bounds
+jpamb.cases.Incremental.mostCommonRev3:([II)I                ([I:], -1) -> null pointer
+jpamb.cases.Incremental.mostCommonRev3:([II)I                ([I:], 3) -> ok
+jpamb.cases.Incremental.mostCommonRev4:([II)I                ([I:1, 2, 2], 2) -> ok
+jpamb.cases.Incremental.mostCommonRev4:([II)I                ([I:5], 2) -> out of bounds
+jpamb.cases.Incremental.mostCommonRev4:([II)I                ([I:], -1) -> null pointer
+jpamb.cases.Incremental.mostCommonRev4:([II)I                ([I:], 3) -> ok
+jpamb.cases.Incremental.mostCommonRev5:([II)I                ([I:1, 2, 2], 2) -> out of bounds
+jpamb.cases.Incremental.mostCommonRev5:([II)I                ([I:5], 2) -> out of bounds
+jpamb.cases.Incremental.mostCommonRev5:([II)I                ([I:], -1) -> null pointer
+jpamb.cases.Incremental.mostCommonRev5:([II)I                ([I:], 3) -> out of bounds
+jpamb.cases.Incremental.mostCommon_countsRev1:([II)I         ([I:1, 2, 2], 2) -> out of bounds
+jpamb.cases.Incremental.mostCommon_countsRev1:([II)I         ([I:5], 2) -> out of bounds
+jpamb.cases.Incremental.mostCommon_countsRev1:([II)I         ([I:], -1) -> null pointer
+jpamb.cases.Incremental.mostCommon_countsRev1:([II)I         ([I:], 3) -> ok
+jpamb.cases.Incremental.mostCommon_countsRev2:([II)I         ([I:1, 2, 2], 2) -> ok
+jpamb.cases.Incremental.mostCommon_countsRev2:([II)I         ([I:5], 2) -> out of bounds
+jpamb.cases.Incremental.mostCommon_countsRev2:([II)I         ([I:], -1) -> ok
+jpamb.cases.Incremental.mostCommon_countsRev2:([II)I         ([I:], 3) -> ok
+jpamb.cases.Incremental.mostCommon_countsRev3:([II)I         ([I:1, 2, 2], 2) -> ok
+jpamb.cases.Incremental.mostCommon_countsRev3:([II)I         ([I:5], 2) -> ok
+jpamb.cases.Incremental.mostCommon_countsRev3:([II)I         ([I:], -1) -> null pointer
+jpamb.cases.Incremental.mostCommon_countsRev3:([II)I         ([I:], 3) -> ok
+jpamb.cases.Incremental.mostCommon_countsRev4:([II)I         ([I:1, 2, 2], 2) -> ok
+jpamb.cases.Incremental.mostCommon_countsRev4:([II)I         ([I:5], 2) -> ok
+jpamb.cases.Incremental.mostCommon_countsRev4:([II)I         ([I:], -1) -> out of bounds
+jpamb.cases.Incremental.mostCommon_countsRev4:([II)I         ([I:], 3) -> out of bounds
+jpamb.cases.Incremental.mostCommon_countsRev5:([II)I         ([I:1, 2, 2], 2) -> ok
+jpamb.cases.Incremental.mostCommon_countsRev5:([II)I         ([I:5], 2) -> out of bounds
+jpamb.cases.Incremental.mostCommon_countsRev5:([II)I         ([I:], -1) -> null pointer
+jpamb.cases.Incremental.mostCommon_countsRev5:([II)I         ([I:], 3) -> ok
+jpamb.cases.Incremental.mostCommon_makeBucketsRev1:([II)I    ([I:1, 2, 2], 2) -> ok
+jpamb.cases.Incremental.mostCommon_makeBucketsRev1:([II)I    ([I:5], 2) -> out of bounds
+jpamb.cases.Incremental.mostCommon_makeBucketsRev1:([II)I    ([I:], -1) -> null pointer
+jpamb.cases.Incremental.mostCommon_makeBucketsRev1:([II)I    ([I:], 3) -> ok
+jpamb.cases.Incremental.mostCommon_makeBucketsRev2:([II)I    ([I:1, 2, 2], 2) -> null pointer
+jpamb.cases.Incremental.mostCommon_makeBucketsRev2:([II)I    ([I:5], 2) -> null pointer
+jpamb.cases.Incremental.mostCommon_makeBucketsRev2:([II)I    ([I:], -1) -> ok
+jpamb.cases.Incremental.mostCommon_makeBucketsRev2:([II)I    ([I:], 3) -> null pointer
+jpamb.cases.Incremental.mostCommon_makeBucketsRev3:([II)I    ([I:1, 2, 2], 2) -> ok
+jpamb.cases.Incremental.mostCommon_makeBucketsRev3:([II)I    ([I:5], 2) -> out of bounds
+jpamb.cases.Incremental.mostCommon_makeBucketsRev3:([II)I    ([I:], -1) -> null pointer
+jpamb.cases.Incremental.mostCommon_makeBucketsRev3:([II)I    ([I:], 3) -> ok
+jpamb.cases.Incremental.mostCommon_makeBucketsRev4:([II)I    ([I:1, 2, 2], 2) -> ok
+jpamb.cases.Incremental.mostCommon_makeBucketsRev4:([II)I    ([I:5], 2) -> out of bounds
+jpamb.cases.Incremental.mostCommon_makeBucketsRev4:([II)I    ([I:], -1) -> ok
+jpamb.cases.Incremental.mostCommon_makeBucketsRev4:([II)I    ([I:], 3) -> ok
+jpamb.cases.Incremental.mostCommon_makeBucketsRev5:([II)I    ([I:1, 2, 2], 2) -> ok
+jpamb.cases.Incremental.mostCommon_makeBucketsRev5:([II)I    ([I:5], 2) -> out of bounds
+jpamb.cases.Incremental.mostCommon_makeBucketsRev5:([II)I    ([I:], -1) -> ok
+jpamb.cases.Incremental.mostCommon_makeBucketsRev5:([II)I    ([I:], 3) -> ok
+jpamb.cases.Incremental.mostCommon_makeBucketsRev6:([II)I    ([I:1, 2, 2], 2) -> ok
+jpamb.cases.Incremental.mostCommon_makeBucketsRev6:([II)I    ([I:5], 2) -> out of bounds
+jpamb.cases.Incremental.mostCommon_makeBucketsRev6:([II)I    ([I:], -1) -> null pointer
+jpamb.cases.Incremental.mostCommon_makeBucketsRev6:([II)I    ([I:], 3) -> ok
 jpamb.cases.Incremental.pageCountRev0:(II)I                  (-1, 10) -> assertion error
 jpamb.cases.Incremental.pageCountRev0:(II)I                  (0, 10) -> ok
 jpamb.cases.Incremental.pageCountRev0:(II)I                  (95, 10) -> ok
+jpamb.cases.Incremental.pageCountRev1:(II)I                  (-1, 10) -> assertion error
+jpamb.cases.Incremental.pageCountRev1:(II)I                  (0, 10) -> ok
+jpamb.cases.Incremental.pageCountRev1:(II)I                  (95, 10) -> ok
+jpamb.cases.Incremental.pageCountRev2:(II)I                  (-1, 10) -> ok
+jpamb.cases.Incremental.pageCountRev2:(II)I                  (0, 10) -> assertion error
+jpamb.cases.Incremental.pageCountRev2:(II)I                  (95, 10) -> assertion error
+jpamb.cases.Incremental.pageCountRev3:(II)I                  (-1, 10) -> assertion error
+jpamb.cases.Incremental.pageCountRev3:(II)I                  (0, 10) -> assertion error
+jpamb.cases.Incremental.pageCountRev3:(II)I                  (95, 10) -> ok
+jpamb.cases.Incremental.pageCountRev4:(II)I                  (-1, 10) -> assertion error
+jpamb.cases.Incremental.pageCountRev4:(II)I                  (0, 10) -> ok
+jpamb.cases.Incremental.pageCountRev4:(II)I                  (95, 10) -> ok
+jpamb.cases.Incremental.pageCountRev5:(II)I                  (-1, 10) -> assertion error
+jpamb.cases.Incremental.pageCountRev5:(II)I                  (0, 10) -> ok
+jpamb.cases.Incremental.pageCountRev5:(II)I                  (95, 10) -> ok
+jpamb.cases.Incremental.pageCountRev6:(II)I                  (-1, 10) -> assertion error
+jpamb.cases.Incremental.pageCountRev6:(II)I                  (0, 10) -> ok
+jpamb.cases.Incremental.pageCountRev6:(II)I                  (95, 10) -> ok
+jpamb.cases.Incremental.pageCount_pageSizeRev1:(II)I         (-1, 10) -> assertion error
+jpamb.cases.Incremental.pageCount_pageSizeRev1:(II)I         (0, 10) -> ok
+jpamb.cases.Incremental.pageCount_pageSizeRev1:(II)I         (95, 10) -> ok
+jpamb.cases.Incremental.pageCount_pageSizeRev2:(II)I         (-1, 10) -> assertion error
+jpamb.cases.Incremental.pageCount_pageSizeRev2:(II)I         (0, 10) -> ok
+jpamb.cases.Incremental.pageCount_pageSizeRev2:(II)I         (95, 10) -> ok
+jpamb.cases.Incremental.pageCount_pageSizeRev3:(II)I         (-1, 10) -> assertion error
+jpamb.cases.Incremental.pageCount_pageSizeRev3:(II)I         (0, 10) -> ok
+jpamb.cases.Incremental.pageCount_pageSizeRev3:(II)I         (95, 10) -> ok
+jpamb.cases.Incremental.pageCount_pageSizeRev4:(II)I         (-1, 10) -> assertion error
+jpamb.cases.Incremental.pageCount_pageSizeRev4:(II)I         (0, 10) -> ok
+jpamb.cases.Incremental.pageCount_pageSizeRev4:(II)I         (95, 10) -> ok
+jpamb.cases.Incremental.pageCount_pageSizeRev5:(II)I         (-1, 10) -> assertion error
+jpamb.cases.Incremental.pageCount_pageSizeRev5:(II)I         (0, 10) -> ok
+jpamb.cases.Incremental.pageCount_pageSizeRev5:(II)I         (95, 10) -> ok
+jpamb.cases.Incremental.pageCount_pageSizeRev6:(II)I         (-1, 10) -> assertion error
+jpamb.cases.Incremental.pageCount_pageSizeRev6:(II)I         (0, 10) -> ok
+jpamb.cases.Incremental.pageCount_pageSizeRev6:(II)I         (95, 10) -> ok
 jpamb.cases.Incremental.pageSizeRev0:(I)I                    (0) -> ok
 jpamb.cases.Incremental.pageSizeRev0:(I)I                    (20) -> ok
 jpamb.cases.Incremental.pageSizeRev0:(I)I                    (500) -> ok
+jpamb.cases.Incremental.pageSizeRev1:(I)I                    (0) -> ok
+jpamb.cases.Incremental.pageSizeRev1:(I)I                    (20) -> ok
+jpamb.cases.Incremental.pageSizeRev1:(I)I                    (500) -> ok
+jpamb.cases.Incremental.pageSizeRev2:(I)I                    (0) -> ok
+jpamb.cases.Incremental.pageSizeRev2:(I)I                    (20) -> ok
+jpamb.cases.Incremental.pageSizeRev2:(I)I                    (500) -> ok
+jpamb.cases.Incremental.pageSizeRev3:(I)I                    (0) -> ok
+jpamb.cases.Incremental.pageSizeRev3:(I)I                    (20) -> ok
+jpamb.cases.Incremental.pageSizeRev3:(I)I                    (500) -> ok
+jpamb.cases.Incremental.pageSizeRev4:(I)I                    (0) -> ok
+jpamb.cases.Incremental.pageSizeRev4:(I)I                    (20) -> ok
+jpamb.cases.Incremental.pageSizeRev4:(I)I                    (500) -> ok
+jpamb.cases.Incremental.pageSizeRev5:(I)I                    (0) -> ok
+jpamb.cases.Incremental.pageSizeRev5:(I)I                    (20) -> ok
+jpamb.cases.Incremental.pageSizeRev5:(I)I                    (500) -> ok
+jpamb.cases.Incremental.pageSizeRev6:(I)I                    (0) -> ok
+jpamb.cases.Incremental.pageSizeRev6:(I)I                    (20) -> ok
+jpamb.cases.Incremental.pageSizeRev6:(I)I                    (500) -> ok
 jpamb.cases.Incremental.prefixSumsRev0:([I)[I                ([I:1, 2, 3]) -> ok
 jpamb.cases.Incremental.prefixSumsRev0:([I)[I                ([I:]) -> ok
+jpamb.cases.Incremental.prefixSumsRev1:([I)[I                ([I:1, 2, 3]) -> ok
+jpamb.cases.Incremental.prefixSumsRev1:([I)[I                ([I:]) -> ok
+jpamb.cases.Incremental.prefixSumsRev2:([I)[I                ([I:1, 2, 3]) -> ok
+jpamb.cases.Incremental.prefixSumsRev2:([I)[I                ([I:]) -> ok
+jpamb.cases.Incremental.prefixSumsRev3:([I)[I                ([I:1, 2, 3]) -> ok
+jpamb.cases.Incremental.prefixSumsRev3:([I)[I                ([I:]) -> out of bounds
+jpamb.cases.Incremental.prefixSumsRev4:([I)[I                ([I:1, 2, 3]) -> out of bounds
+jpamb.cases.Incremental.prefixSumsRev4:([I)[I                ([I:]) -> ok
+jpamb.cases.Incremental.prefixSumsRev5:([I)[I                ([I:1, 2, 3]) -> out of bounds
+jpamb.cases.Incremental.prefixSumsRev5:([I)[I                ([I:]) -> ok
+jpamb.cases.Incremental.prefixSumsRev6:([I)[I                ([I:1, 2, 3]) -> ok
+jpamb.cases.Incremental.prefixSumsRev6:([I)[I                ([I:]) -> ok
 jpamb.cases.Incremental.rangeSumRev0:([III)I                 ([I:1, 2, 3], -1, 2) -> out of bounds
 jpamb.cases.Incremental.rangeSumRev0:([III)I                 ([I:1, 2, 3], 0, 3) -> ok
 jpamb.cases.Incremental.rangeSumRev0:([III)I                 ([I:1, 2, 3], 0, 4) -> out of bounds
 jpamb.cases.Incremental.rangeSumRev0:([III)I                 ([I:1, 2, 3], 1, 2) -> ok
+jpamb.cases.Incremental.rangeSumRev1:([III)I                 ([I:1, 2, 3], -1, 2) -> out of bounds
+jpamb.cases.Incremental.rangeSumRev1:([III)I                 ([I:1, 2, 3], 0, 3) -> ok
+jpamb.cases.Incremental.rangeSumRev1:([III)I                 ([I:1, 2, 3], 0, 4) -> out of bounds
+jpamb.cases.Incremental.rangeSumRev1:([III)I                 ([I:1, 2, 3], 1, 2) -> ok
+jpamb.cases.Incremental.rangeSumRev2:([III)I                 ([I:1, 2, 3], -1, 2) -> out of bounds
+jpamb.cases.Incremental.rangeSumRev2:([III)I                 ([I:1, 2, 3], 0, 3) -> ok
+jpamb.cases.Incremental.rangeSumRev2:([III)I                 ([I:1, 2, 3], 0, 4) -> out of bounds
+jpamb.cases.Incremental.rangeSumRev2:([III)I                 ([I:1, 2, 3], 1, 2) -> ok
+jpamb.cases.Incremental.rangeSum_prefixSumsRev1:([III)I      ([I:1, 2, 3], -1, 2) -> out of bounds
+jpamb.cases.Incremental.rangeSum_prefixSumsRev1:([III)I      ([I:1, 2, 3], 0, 3) -> ok
+jpamb.cases.Incremental.rangeSum_prefixSumsRev1:([III)I      ([I:1, 2, 3], 0, 4) -> ok
+jpamb.cases.Incremental.rangeSum_prefixSumsRev1:([III)I      ([I:1, 2, 3], 1, 2) -> ok
+jpamb.cases.Incremental.rangeSum_prefixSumsRev2:([III)I      ([I:1, 2, 3], -1, 2) -> out of bounds
+jpamb.cases.Incremental.rangeSum_prefixSumsRev2:([III)I      ([I:1, 2, 3], 0, 3) -> ok
+jpamb.cases.Incremental.rangeSum_prefixSumsRev2:([III)I      ([I:1, 2, 3], 0, 4) -> out of bounds
+jpamb.cases.Incremental.rangeSum_prefixSumsRev2:([III)I      ([I:1, 2, 3], 1, 2) -> ok
+jpamb.cases.Incremental.rangeSum_prefixSumsRev3:([III)I      ([I:1, 2, 3], -1, 2) -> out of bounds
+jpamb.cases.Incremental.rangeSum_prefixSumsRev3:([III)I      ([I:1, 2, 3], 0, 3) -> ok
+jpamb.cases.Incremental.rangeSum_prefixSumsRev3:([III)I      ([I:1, 2, 3], 0, 4) -> out of bounds
+jpamb.cases.Incremental.rangeSum_prefixSumsRev3:([III)I      ([I:1, 2, 3], 1, 2) -> ok
+jpamb.cases.Incremental.rangeSum_prefixSumsRev4:([III)I      ([I:1, 2, 3], -1, 2) -> out of bounds
+jpamb.cases.Incremental.rangeSum_prefixSumsRev4:([III)I      ([I:1, 2, 3], 0, 3) -> out of bounds
+jpamb.cases.Incremental.rangeSum_prefixSumsRev4:([III)I      ([I:1, 2, 3], 0, 4) -> out of bounds
+jpamb.cases.Incremental.rangeSum_prefixSumsRev4:([III)I      ([I:1, 2, 3], 1, 2) -> out of bounds
+jpamb.cases.Incremental.rangeSum_prefixSumsRev5:([III)I      ([I:1, 2, 3], -1, 2) -> out of bounds
+jpamb.cases.Incremental.rangeSum_prefixSumsRev5:([III)I      ([I:1, 2, 3], 0, 3) -> out of bounds
+jpamb.cases.Incremental.rangeSum_prefixSumsRev5:([III)I      ([I:1, 2, 3], 0, 4) -> out of bounds
+jpamb.cases.Incremental.rangeSum_prefixSumsRev5:([III)I      ([I:1, 2, 3], 1, 2) -> out of bounds
+jpamb.cases.Incremental.rangeSum_prefixSumsRev6:([III)I      ([I:1, 2, 3], -1, 2) -> out of bounds
+jpamb.cases.Incremental.rangeSum_prefixSumsRev6:([III)I      ([I:1, 2, 3], 0, 3) -> ok
+jpamb.cases.Incremental.rangeSum_prefixSumsRev6:([III)I      ([I:1, 2, 3], 0, 4) -> out of bounds
+jpamb.cases.Incremental.rangeSum_prefixSumsRev6:([III)I      ([I:1, 2, 3], 1, 2) -> ok
 jpamb.cases.Incremental.widthRev0:(II)I                      (-42, 10) -> ok
 jpamb.cases.Incremental.widthRev0:(II)I                      (0, 10) -> ok
 jpamb.cases.Incremental.widthRev0:(II)I                      (7, 0) -> divide by zero
 jpamb.cases.Incremental.widthRev0:(II)I                      (7, 1) -> *
 jpamb.cases.Incremental.widthRev0:(II)I                      (99, 10) -> ok
+jpamb.cases.Incremental.widthRev1:(II)I                      (-42, 10) -> ok
+jpamb.cases.Incremental.widthRev1:(II)I                      (0, 10) -> ok
+jpamb.cases.Incremental.widthRev1:(II)I                      (7, 0) -> divide by zero
+jpamb.cases.Incremental.widthRev1:(II)I                      (7, 1) -> *
+jpamb.cases.Incremental.widthRev1:(II)I                      (99, 10) -> ok
+jpamb.cases.Incremental.widthRev2:(II)I                      (-42, 10) -> ok
+jpamb.cases.Incremental.widthRev2:(II)I                      (0, 10) -> ok
+jpamb.cases.Incremental.widthRev2:(II)I                      (7, 0) -> divide by zero
+jpamb.cases.Incremental.widthRev2:(II)I                      (7, 1) -> *
+jpamb.cases.Incremental.widthRev2:(II)I                      (99, 10) -> ok
+jpamb.cases.Incremental.widthRev3:(II)I                      (-42, 10) -> ok
+jpamb.cases.Incremental.widthRev3:(II)I                      (0, 10) -> ok
+jpamb.cases.Incremental.widthRev3:(II)I                      (7, 0) -> divide by zero
+jpamb.cases.Incremental.widthRev3:(II)I                      (7, 1) -> *
+jpamb.cases.Incremental.widthRev3:(II)I                      (99, 10) -> ok
+jpamb.cases.Incremental.widthRev4:(II)I                      (-42, 10) -> ok
+jpamb.cases.Incremental.widthRev4:(II)I                      (0, 10) -> ok
+jpamb.cases.Incremental.widthRev4:(II)I                      (7, 0) -> divide by zero
+jpamb.cases.Incremental.widthRev4:(II)I                      (7, 1) -> *
+jpamb.cases.Incremental.widthRev4:(II)I                      (99, 10) -> ok
+jpamb.cases.Incremental.widthRev5:(II)I                      (-42, 10) -> ok
+jpamb.cases.Incremental.widthRev5:(II)I                      (0, 10) -> ok
+jpamb.cases.Incremental.widthRev5:(II)I                      (7, 0) -> divide by zero
+jpamb.cases.Incremental.widthRev5:(II)I                      (7, 1) -> *
+jpamb.cases.Incremental.widthRev5:(II)I                      (99, 10) -> ok
+jpamb.cases.Incremental.width_digitCountRev1:(II)I           (-42, 10) -> ok
+jpamb.cases.Incremental.width_digitCountRev1:(II)I           (0, 10) -> ok
+jpamb.cases.Incremental.width_digitCountRev1:(II)I           (7, 0) -> divide by zero
+jpamb.cases.Incremental.width_digitCountRev1:(II)I           (7, 1) -> *
+jpamb.cases.Incremental.width_digitCountRev1:(II)I           (99, 10) -> ok
+jpamb.cases.Incremental.width_digitCountRev2:(II)I           (-42, 10) -> ok
+jpamb.cases.Incremental.width_digitCountRev2:(II)I           (0, 10) -> *
+jpamb.cases.Incremental.width_digitCountRev2:(II)I           (7, 0) -> ok
+jpamb.cases.Incremental.width_digitCountRev2:(II)I           (7, 1) -> ok
+jpamb.cases.Incremental.width_digitCountRev2:(II)I           (99, 10) -> ok
+jpamb.cases.Incremental.width_digitCountRev3:(II)I           (-42, 10) -> *
+jpamb.cases.Incremental.width_digitCountRev3:(II)I           (0, 10) -> *
+jpamb.cases.Incremental.width_digitCountRev3:(II)I           (7, 0) -> divide by zero
+jpamb.cases.Incremental.width_digitCountRev3:(II)I           (7, 1) -> *
+jpamb.cases.Incremental.width_digitCountRev3:(II)I           (99, 10) -> *
+jpamb.cases.Incremental.width_digitCountRev4:(II)I           (-42, 10) -> ok
+jpamb.cases.Incremental.width_digitCountRev4:(II)I           (0, 10) -> ok
+jpamb.cases.Incremental.width_digitCountRev4:(II)I           (7, 0) -> ok
+jpamb.cases.Incremental.width_digitCountRev4:(II)I           (7, 1) -> *
+jpamb.cases.Incremental.width_digitCountRev4:(II)I           (99, 10) -> ok
+jpamb.cases.Incremental.width_digitCountRev5:(II)I           (-42, 10) -> ok
+jpamb.cases.Incremental.width_digitCountRev5:(II)I           (0, 10) -> ok
+jpamb.cases.Incremental.width_digitCountRev5:(II)I           (7, 0) -> divide by zero
+jpamb.cases.Incremental.width_digitCountRev5:(II)I           (7, 1) -> *
+jpamb.cases.Incremental.width_digitCountRev5:(II)I           (99, 10) -> ok
 jpamb.cases.Loops.decrementLoop:(I)V                         (7) -> ok
 jpamb.cases.Loops.decrementLoop:(I)V                         (8) -> assertion error
 jpamb.cases.Loops.doWhileDivision:(II)I                      (0, 0) -> divide by zero

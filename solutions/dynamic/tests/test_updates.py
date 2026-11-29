@@ -4,15 +4,14 @@ from dataclasses import asdict, replace
 import pytest
 from campaign import Config, run_campaign
 from conftest import (
-    CLASS_FILE,
     COUNT,
     ITEMS,
     LAST,
     PAGINATION,
     PREFIX,
-    ROOT,
     SIZE,
     make_snapshot,
+    rev0_class,
     scripted,
 )
 
@@ -128,7 +127,7 @@ def test_incompatible_or_stale_records_rerun(pagination, bad):
 def test_removed_method_and_edge_use_old_graph(tmp_path):
     from hybrid import update
 
-    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    raw = rev0_class()
     old = make_snapshot(tmp_path, "old", raw)
     raw["methods"] = [m for m in raw["methods"] if m["name"] != "pageSizeRev0"]
     count = next(m for m in raw["methods"] if m["name"] == "pageCountRev0")
@@ -153,7 +152,7 @@ def test_removed_method_and_edge_use_old_graph(tmp_path):
 def test_two_edits_refresh_dependencies(tmp_path):
     from hybrid import update
 
-    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    raw = rev0_class()
     old = make_snapshot(tmp_path, "zero", raw)
     methods = {m["name"]: m for m in raw["methods"]}
     call = next(
@@ -191,7 +190,7 @@ def test_two_edits_refresh_dependencies(tmp_path):
 
 @pytest.mark.parametrize("mode", ["cost", "exception", "cutoff"])
 def test_scalar_cost_cutoff_and_completed_exception(tmp_path, mode):
-    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    raw = rev0_class()
     old = make_snapshot(tmp_path, "old-cost", raw)
     leaf = next(m for m in raw["methods"] if m["name"] == "pageSizeRev0")
     ops = leaf["code"]["bytecode"]
@@ -227,7 +226,7 @@ def test_repeated_calls_use_the_second_distinct_operand(tmp_path):
 
     from hybrid import update
 
-    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    raw = rev0_class()
     count = next(m for m in raw["methods"] if m["name"] == "pageCountRev0")
     leaf_call = copy.deepcopy(count["code"]["bytecode"][9])
     count["code"]["bytecode"] = [

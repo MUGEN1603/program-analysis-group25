@@ -1,16 +1,15 @@
-import json
 import subprocess
 
 from campaign import Config
 from campaign_io import decode_records, encode_records
-from conftest import CLASS_FILE, PREFIX, ROOT, make_snapshot
+from conftest import PREFIX, ROOT, make_snapshot, rev0_class
 from dynamic import execute_scalar
 from hybrid import update
 
 import jvm
 
 
-def test_six_team_array_methods_against_java(pagination):
+def test_six_array_methods_against_java(pagination):
     from array_values import IntArray
 
     view, _ = pagination
@@ -52,7 +51,7 @@ def test_six_team_array_methods_against_java(pagination):
 def test_heap_inputs_preserve_aliases_and_visible_writes(tmp_path):
     from array_values import IntArray
 
-    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    raw = rev0_class()
     rewrite = next(m for m in raw["methods"] if m["name"] == "rangeSumRev0")
     template = rewrite["params"][0]
     rewrite["params"] = [template, template]
@@ -83,7 +82,7 @@ def test_heap_inputs_preserve_aliases_and_visible_writes(tmp_path):
 
 
 def test_array_changes_rerun_and_round_trip(tmp_path):
-    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    raw = rev0_class()
     old = make_snapshot(tmp_path, "old", raw)
     m = next(m for m in raw["methods"] if m["name"] == "prefixSumsRev0")
     m["code"]["bytecode"][2]["value"]["value"] = 2
@@ -100,7 +99,7 @@ def test_array_changes_rerun_and_round_trip(tmp_path):
     assert large.outcome == "unsupported" and "allocation" in large.diagnostic
 
 
-def test_all_team_rev0_annotations_on_bounded_backend(pagination):
+def test_all_rev0_annotations_on_bounded_backend(pagination):
     from array_values import IntArray
 
     import jpamb
@@ -110,6 +109,7 @@ def test_all_team_rev0_annotations_on_bounded_backend(pagination):
         case
         for case in jpamb.Suite(ROOT).cases(eff=jpamb.Effect(None))
         if case.methodid.encode().startswith(PREFIX)
+        and case.methodid.extension.name.endswith("Rev0")
     ]
     assert len(cases) == 66 and len({c.methodid for c in cases}) == 20
     cutoffs = []
@@ -141,7 +141,7 @@ def test_all_team_rev0_annotations_on_bounded_backend(pagination):
     assert sorted(cutoffs) == ["digitCountRev0", "widthRev0"]
 
 
-def test_all_terminating_team_cases_against_compiled_classes(pagination):
+def test_all_terminating_cases_against_compiled_classes(pagination):
     from array_values import IntArray
 
     import jpamb
@@ -149,7 +149,11 @@ def test_all_terminating_team_cases_against_compiled_classes(pagination):
     view, _ = pagination
     requests, observed = [], []
     for case in jpamb.Suite(ROOT).cases(eff=jpamb.Effect(None)):
-        if not case.methodid.encode().startswith(PREFIX) or case.result == "*":
+        if (
+            not case.methodid.encode().startswith(PREFIX)
+            or not case.methodid.extension.name.endswith("Rev0")
+            or case.result == "*"
+        ):
             continue
         args = tuple(
             IntArray(1, tuple(v.values)) if isinstance(v, jpamb.case.Array) else v.value
@@ -185,7 +189,7 @@ def test_reference_null_and_equality_checks_execute_and_reject_bad_conditions(
 ):
     from array_values import IntArray
 
-    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    raw = rev0_class()
     one_arg = next(m for m in raw["methods"] if m["name"] == "prefixSumsRev0")["params"]
     two_args = [one_arg[0], one_arg[0]]
 
@@ -267,13 +271,30 @@ def test_reference_null_and_equality_checks_execute_and_reject_bad_conditions(
     nonnull_check = jvm.AbsMethodID.decode(view.physical[PREFIX + "nonNullCheck:([I)I"])
     alias_check = jvm.AbsMethodID.decode(view.physical[PREFIX + "aliasCheck:([I[I)I"])
 
-    assert execute_scalar(view.bytecode, null_check, (IntArray(0, ()),), 50).outcome == -1
-    assert execute_scalar(view.bytecode, null_check, (IntArray(1, (10, 20)),), 50).outcome == 2
-    assert execute_scalar(view.bytecode, nonnull_check, (IntArray(0, ()),), 50).outcome == -1
-    assert execute_scalar(view.bytecode, nonnull_check, (IntArray(1, (7,)),), 50).outcome == 1
-    assert execute_scalar(
-        view.bytecode, alias_check, (IntArray(1, (5,)), IntArray(1, (5,))), 50
-    ).outcome == 1
-    assert execute_scalar(
-        view.bytecode, alias_check, (IntArray(1, (5,)), IntArray(2, (5,))), 50
-    ).outcome == 0
+    assert (
+        execute_scalar(view.bytecode, null_check, (IntArray(0, ()),), 50).outcome == -1
+    )
+    assert (
+        execute_scalar(view.bytecode, null_check, (IntArray(1, (10, 20)),), 50).outcome
+        == 2
+    )
+    assert (
+        execute_scalar(view.bytecode, nonnull_check, (IntArray(0, ()),), 50).outcome
+        == -1
+    )
+    assert (
+        execute_scalar(view.bytecode, nonnull_check, (IntArray(1, (7,)),), 50).outcome
+        == 1
+    )
+    assert (
+        execute_scalar(
+            view.bytecode, alias_check, (IntArray(1, (5,)), IntArray(1, (5,))), 50
+        ).outcome
+        == 1
+    )
+    assert (
+        execute_scalar(
+            view.bytecode, alias_check, (IntArray(1, (5,)), IntArray(2, (5,))), 50
+        ).outcome
+        == 0
+    )

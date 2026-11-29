@@ -13,6 +13,8 @@ def case_outcomes():
     outcomes = {}
     for line in (ROOT / "target/stats/cases.txt").read_text().splitlines():
         method, case = line.split(None, 1)
+        if re.search(r"Rev[1-9]\d*:", method):
+            continue
         outcomes.setdefault(method, set()).add(case.split("->")[1].strip())
     return outcomes
 

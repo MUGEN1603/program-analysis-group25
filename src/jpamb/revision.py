@@ -59,12 +59,15 @@ def load_method_view(folder: Path, revision: int | None = None) -> MethodView:
             name = methodid.name
             match = re.fullmatch(r"(.+)Rev(\d+)", name)
             if revision is not None and match:
-                versioned.add(
-                    jvm.AbsMethodID(
-                        classname,
-                        jvm.MethodID(match[1], methodid.params, methodid.return_type),
-                    ).encode()
-                )
+                if int(match[2]) == 0:
+                    versioned.add(
+                        jvm.AbsMethodID(
+                            classname,
+                            jvm.MethodID(
+                                match[1], methodid.params, methodid.return_type
+                            ),
+                        ).encode()
+                    )
                 if int(match[2]) != revision:
                     excluded.add(original_id)
                     continue

@@ -2,7 +2,15 @@ import copy
 import json
 
 import pytest
-from conftest import CLASS_FILE, COUNT, PAGINATION, PREFIX, ROOT, SIZE, make_snapshot
+from conftest import (
+    COUNT,
+    PAGINATION,
+    PREFIX,
+    ROOT,
+    SIZE,
+    make_snapshot,
+    rev0_class,
+)
 
 from jpamb.revision import diff_methods
 
@@ -31,7 +39,7 @@ def test_diamond_cycle_and_lost_edges():
 
 
 def test_sparse_suffix_view_requires_complete_snapshot(tmp_path):
-    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    raw = rev0_class()
     leaf = copy.deepcopy(raw["methods"][1])
     leaf["name"] = "pageSizeRev1"
     raw["methods"].append(leaf)
@@ -41,7 +49,7 @@ def test_sparse_suffix_view_requires_complete_snapshot(tmp_path):
 
 @pytest.mark.parametrize("risk", ["dispatch", "external", "field", "initializer"])
 def test_untracked_dependencies_mark_region_unsupported(tmp_path, risk):
-    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    raw = rev0_class()
     helper = next(m for m in raw["methods"] if m["name"] == "pageSizeRev0")
     if risk == "initializer":
         helper = next(m for m in raw["methods"] if m["name"] == "<clinit>")
@@ -67,7 +75,7 @@ def test_separate_sparse_revision_folders_need_explicit_removals(tmp_path):
     from campaign import Config
     from hybrid import update
 
-    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    raw = rev0_class()
     before = make_snapshot(tmp_path, "complete", raw, 0)
     leaf = copy.deepcopy(next(m for m in raw["methods"] if m["name"] == "pageSizeRev0"))
     leaf["name"] = "pageSizeRev1"
@@ -112,7 +120,7 @@ def test_real_recursive_graph_delta(tmp_path):
 def test_overloaded_entries_resolve_by_descriptor(tmp_path):
     from campaign import Config, run_campaign
 
-    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    raw = rev0_class()
     overload = copy.deepcopy(
         next(m for m in raw["methods"] if m["name"] == "pageSizeRev0")
     )
@@ -128,7 +136,7 @@ def test_overloaded_entries_resolve_by_descriptor(tmp_path):
 
 
 def test_assertion_field_metadata_is_part_of_scope(tmp_path):
-    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    raw = rev0_class()
     raw["fields"].clear()
     view = make_snapshot(tmp_path, "broken-assertions", raw)
     assert PAGINATION <= view.unsupported.keys()

@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -13,6 +14,14 @@ LAST = PREFIX + "lastPageItems:(II)I"
 PAGINATION = {SIZE, COUNT, ITEMS, LAST}
 
 
+def rev0_class():
+    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    raw["methods"] = [
+        m for m in raw["methods"] if not re.search(r"Rev[1-9]\d*$", m["name"])
+    ]
+    return raw
+
+
 def make_snapshot(tmp_path, name, raw, revision=0):
     from campaign_snapshot import Snapshot
 
@@ -24,7 +33,7 @@ def make_snapshot(tmp_path, name, raw, revision=0):
 
 @pytest.fixture
 def pagination(tmp_path):
-    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    raw = rev0_class()
     before = make_snapshot(tmp_path, "before", raw)
     leaf = next(m for m in raw["methods"] if m["name"] == "pageSizeRev0")
     literal = leaf["code"]["bytecode"][2]["value"]
