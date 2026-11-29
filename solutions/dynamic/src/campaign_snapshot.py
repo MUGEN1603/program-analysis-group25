@@ -29,6 +29,30 @@ def affected_methods(changed, *graphs) -> set[str]:
     return affected
 
 
+def components(graph, roots) -> list[list[str]]:
+    index, low, stack, out = {}, {}, [], []
+
+    def visit(v):
+        index[v] = low[v] = len(index)
+        stack.append(v)
+        for w in graph.get(v, ()):
+            if w not in index:
+                visit(w)
+                low[v] = min(low[v], low[w])
+            elif w in stack:
+                low[v] = min(low[v], index[w])
+        if low[v] == index[v]:
+            component = []
+            while not component or component[-1] != v:
+                component.append(stack.pop())
+            out.append(sorted(component))
+
+    for root in sorted(roots):
+        if root not in index:
+            visit(root)
+    return out
+
+
 class _DecodedSuite(jpamb.Suite):
     """Read from the same in-memory class files used to construct the diff."""
 

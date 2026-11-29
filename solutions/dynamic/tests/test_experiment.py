@@ -2,18 +2,17 @@ import json
 import os
 import subprocess
 import sys
-from pathlib import Path
 
 import pytest
 from campaign import Config
-from conftest import CLASS_FILE, COUNT, PAGINATION, ROOT, SIZE
+from conftest import CLASS_FILE, COUNT, PAGINATION, ROOT, SIZE, rev0_class
 from hybrid import update
 
 
 def test_pagination_uses_active_checkout(tmp_path, monkeypatch):
     from campaign_experiment import pagination_folders
 
-    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    raw = rev0_class()
     raw["methods"] = [m for m in raw["methods"] if m["name"] == "pageSizeRev0"]
     source = tmp_path / CLASS_FILE
     source.parent.mkdir(parents=True)
@@ -96,8 +95,13 @@ def test_real_listing_static_and_dynamic_integration():
     assert second["static"]["new"][helper]["returns"]["interval"] == [2, 5]
     assert (
         first["modes"]["behaviour"]["decisions"][caller]["reason"]
-        == "Missing or incompatible campaign"
+        == "Return or exception changed from 5 to 1"
     )
+    assert "divide by zero" in first["static"]["old"][caller]["outcomes"]
+    assert first["modes"]["graph"]["static_entries_requested"] == 2
+    assert first["modes"]["behaviour"]["static_entries_requested"] == 1
+    assert first["modes"]["behaviour"]["static_reused"] == [caller]
+    assert second["modes"]["behaviour"]["static_entries_requested"] == 2
     assert first["outcomes"][caller]["divide by zero"] == "confirmed"
     assert second["outcomes"][caller]["divide by zero"] == "impossible"
     assert second["modes"]["behaviour"]["counts"]["campaigns_rerun"] == 0
@@ -118,8 +122,6 @@ def test_unknown_and_discrepancies(pagination):
 
 
 def test_sign_product_excludes_zero_inside_straddling_interval():
-    # Exercise the team's incremental abstraction in isolation from static.py
-    # in the starter solution.
     program = """
 from abstractions import SignInterval, Interval
 import jvm
@@ -249,7 +251,7 @@ def test_all_twenty_methods_use_matching_nullable_input_domains():
                 "pagination",
                 "--policy",
                 "potential",
-                "--all-team-entries",
+                "--all-entries",
             ],
             env=env,
             cwd=ROOT,
@@ -265,47 +267,41 @@ def test_all_twenty_methods_use_matching_nullable_input_domains():
     assert not any(mode["mismatches"] for mode in report["modes"].values())
 
 
-def test_static_cache_respects_the_callers_abstract_context(tmp_path, monkeypatch):
+def test_behaviour_stops_at_an_unchanged_summary(tmp_path):
     import campaign_experiment as experiment
 
-    monkeypatch.syspath_prepend(str(ROOT / "solutions/incremental/src"))
-    raw = json.loads(
-        (
-            ROOT / "solutions/dynamic/tests/fixtures/listing_one/ListingOne.json"
-        ).read_text()
+    folder = ROOT / "solutions/dynamic/tests/fixtures/listing_one"
+    caller, helper, outer = (
+        f"ListingOne.{name}:(I)I" for name in ("caller", "helper", "outer")
     )
-    # Keep a real call edge, but make the early return unconditional at runtime.
-    caller = next(m for m in raw["methods"] if m["name"] == "callerRev0")
-    caller["code"]["bytecode"][0] = {
-        "opr": "push",
-        "value": {"type": "integer", "value": 0},
-        "offset": 0,
-    }
-    before = tmp_path / "before"
-    after = tmp_path / "after"
-    for folder in (before, after):
-        folder.mkdir()
-    (before / "ListingOne.json").write_text(json.dumps(raw))
-    helper = next(m for m in raw["methods"] if m["name"] == "helperRev0")
-    helper["code"]["bytecode"][2]["value"]["value"] = 9
-    (after / "ListingOne.json").write_text(json.dumps(raw))
-    entries = {"ListingOne.caller:(I)I", "ListingOne.helper:(I)I"}
-    report = experiment.compare(
-        before,
-        after,
-        0,
-        0,
-        entries,
-        Config(),
-        "potential",
-        "unreached",
-        False,
-        tmp_path,
-    )
-    assert all(not mode["mismatches"] for mode in report["modes"].values())
-    assert report["modes"]["graph"]["static_entries_requested"] == 2
-    assert report["modes"]["behaviour"]["static_entries_requested"] == 1
-    assert report["modes"]["behaviour"]["static_reused"] == ["ListingOne.caller:(I)I"]
+
+    def static(old, new):
+        scratch = tmp_path / f"{old}-{new}"
+        scratch.mkdir()
+        report = experiment.compare(
+            folder,
+            folder,
+            old,
+            new,
+            {caller, helper, outer},
+            Config(),
+            "potential",
+            "listing",
+            False,
+            scratch,
+        )
+        assert all(not mode["mismatches"] for mode in report["modes"].values())
+        return {
+            mode: sorted(set(report["selected"]) - set(row["static_reused"]))
+            for mode, row in report["modes"].items()
+        }
+
+    same = static(0, 1)
+    assert same["full"] == same["graph"] == [caller, helper, outer]
+    assert same["behaviour"] == [helper]
+    changed = static(1, 2)
+    assert changed["graph"] == [caller, helper, outer]
+    assert helper in changed["behaviour"] and caller in changed["behaviour"]
 
 
 def test_persistent_campaigns_survive_two_processes_and_a_damaged_record(tmp_path):
@@ -394,70 +390,13 @@ def test_compare_rejects_a_snapshot_that_moves_between_modes(
     assert not list(store.folder.glob("*.json"))
 
 
-def test_team_store_preserves_campaigns_across_listing_edits(tmp_path, monkeypatch):
-    inc = str(ROOT / "solutions/incremental/src")
-    monkeypatch.syspath_prepend(inc)
-    monkeypatch.setenv(
-        "PYTHONPATH", inc + os.pathsep + os.environ.get("PYTHONPATH", "")
-    )
-    from store import Store
-    from values import value_from_json
-
-    folder = ROOT / "solutions/dynamic/tests/fixtures/listing_one"
-    caller = "ListingOne.caller:(I)I"
-    outer = "ListingOne.outer:(I)I"
-    helper = "ListingOne.helper:(I)I"
-
-    def run(old, new):
-        return json.loads(
-            subprocess.check_output(
-                [
-                    sys.executable,
-                    "-m",
-                    "campaign_experiment",
-                    "compare",
-                    str(folder),
-                    str(folder),
-                    "--before-revision",
-                    str(old),
-                    "--after-revision",
-                    str(new),
-                    "--policy",
-                    "potential",
-                    "--entry",
-                    caller,
-                    "--entry",
-                    outer,
-                    "--entry",
-                    helper,
-                    "--team-store",
-                    str(tmp_path),
-                    "--traces",
-                ],
-                cwd=ROOT,
-            )
-        )
-
-    first = run(0, 1)
-    second = run(1, 2)
-    assert second["old_campaigns_loaded"] == sorted(first["campaigns"])
-    assert first["campaigns"] == second["old_campaigns"]
-    assert all(not row["mismatches"] for row in second["modes"].values())
-    store = Store(Path(first["team_checkpoint"]))
-    record = store.get(caller)
-    assert record["status"]["divide by zero"] == "confirmed"
-    assert value_from_json(record["summary"]["return"]) is not None
-    assert record["fuzz"]["campaign"] == first["campaigns"][caller]
-    assert record["fuzz"]["campaign"]["trials"][0]["execution"]["calls"] == []
-
-
 def test_potential_policy_covers_negative_array_allocation_and_isnot_null_check(
     tmp_path, monkeypatch
 ):
     import campaign_experiment as experiment
 
     monkeypatch.syspath_prepend(str(ROOT / "solutions/incremental/src"))
-    raw = json.loads((ROOT / CLASS_FILE).read_text())
+    raw = rev0_class()
     template = next(m for m in raw["methods"] if m["name"] == "makeBucketsRev0")
     alloc = {
         **template,
@@ -536,3 +475,35 @@ def test_potential_policy_covers_negative_array_allocation_and_isnot_null_check(
     assert pot_report["outcomes"][safe_id]["null pointer"] == "impossible"
     assert not pot_report["discrepancies"] and not all_report["discrepancies"]
     assert all(not row["mismatches"] for row in pot_report["modes"].values())
+
+
+def test_behaviour_reanalyses_a_method_whose_cycle_changed(monkeypatch):
+    from types import SimpleNamespace
+
+    import campaign_experiment as experiment
+    import static
+
+    def fake(bc, ids, summary_of, **options):
+        return {i: static.Summary(None, frozenset({"ok"})) for i in ids}
+
+    monkeypatch.setattr(static, "summarize_component", fake)
+
+    def view(graph, code):
+        ids = {m: m for m in graph}
+        return SimpleNamespace(
+            graph=graph,
+            methods={m: {"code": code[m]} for m in graph},
+            physical=ids,
+            logical=ids,
+            unsupported={},
+            bytecode=None,
+        )
+
+    a, b = "C.a:()V", "C.b:()V"
+    old = view({a: [b], b: [a]}, {a: 1, b: 1})
+    new = view({a: [], b: [a]}, {a: 2, b: 1})
+    saved = experiment._static_update(old, {a, b}, "potential")[2]
+    analysed = experiment._static_update(
+        new, {a, b}, "potential", previous=old, saved=saved, mode="behaviour"
+    )[3]
+    assert sorted(analysed) == [a, b]

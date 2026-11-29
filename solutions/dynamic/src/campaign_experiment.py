@@ -1,19 +1,19 @@
-"""Reproduce the independent three-mode dynamic comparison on complete snapshots."""
+"""Compare full, call-graph and behaviour-based invalidation on two revisions."""
 
 import argparse
 import json
 import os
 import subprocess
+from collections import defaultdict
 from contextlib import redirect_stderr
 from dataclasses import asdict
-from functools import cache
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
 from campaign import Config, run_campaign
 from campaign_io import DirectoryCampaignStore, decode_records, encode_records
-from campaign_snapshot import Snapshot, affected_methods
+from campaign_snapshot import Snapshot, affected_methods, components
 from hybrid import update
 
 import jpamb
@@ -49,14 +49,21 @@ def classify(summaries, records):
     return outcomes, conflicts
 
 
-def static_reference(view, entries):
-    """Fresh summaries from the team's context-sensitive interpreter."""
-    return analyse_entries(view, entries, "potential")[0]
-
-
-def analyse_entries(view, selected, policy):
-    summaries, eligible, _, _ = _static_update(view, selected, policy)
-    return summaries, eligible
+def _dirty(view, previous, entries, order, mode):
+    if mode == "full":
+        return {m for component in order for m in component}
+    changed = set().union(*diff_methods(previous.methods, view.methods).values())
+    if mode == "graph":
+        return affected_methods(changed, previous.graph, view.graph)
+    before = {}
+    for component in components(previous.graph, entries):
+        for m in component:
+            before[m] = component
+    for component in order:
+        for m in component:
+            if before.get(m) != component:
+                changed.add(m)
+    return changed
 
 
 def _static_update(view, selected, policy, *, previous=None, saved=None, mode="full"):
@@ -64,59 +71,47 @@ def _static_update(view, selected, policy, *, previous=None, saved=None, mode="f
     if policy == "all":
         return dict.fromkeys(sorted(entries)), entries, {}, []
 
-    from static import summarize_entry
+    from static import summarize_component
 
-    affected = set()
-    if mode == "graph":
-        changes = diff_methods(previous.methods, view.methods)
-        affected = affected_methods(
-            set().union(*changes.values()), previous.graph, view.graph
-        )
+    order = components(view.graph, entries)
+    dirty = _dirty(view, previous, entries, order, mode)
+    callers = defaultdict(set)
+    for caller, targets in view.graph.items():
+        for callee in targets:
+            callers[callee].add(caller)
 
-    @cache
-    def unchanged(method):
-        physical = method.encode()
-        if (
-            physical not in view.logical
-            or previous.logical[physical] != view.logical[physical]
-        ):
-            return False
-        try:
-            # The interpreter reads instructions and frame sizes. Comparing
-            # decoded methods also covers frame changes omitted by the graph diff.
-            return previous.bytecode.getmethod(method) == view.bytecode.getmethod(
-                method
-            )
-        except NotImplementedError:
-            return False
+    records, analysed = {}, []
 
-    summaries, records, reused = {}, {}, []
+    def summary_of(method):
+        return records.get(view.logical.get(method.encode()))
+
     with open(os.devnull, "w") as sink, redirect_stderr(sink):
-        for key in sorted(entries):
-            record = None
-            if key not in view.unsupported:
-                old = saved.get(key) if saved is not None else None
-                if (
-                    old is not None
-                    and key not in affected
-                    and all(unchanged(m) for m in old.dependencies)
-                ):
-                    record = old
-                    reused.append(key)
-                else:
-                    record = summarize_entry(
-                        view.bytecode,
-                        jvm.AbsMethodID.decode(view.physical[key]),
-                        nullable_arrays=True,
-                    )
-            records[key] = record
-            summaries[key] = record.value if record is not None else None
-    eligible = {
-        key
-        for key, summary in summaries.items()
-        if summary is None or bool(set(summary["outcomes"]) - {"ok"})
-    }
-    return summaries, eligible, records, reused
+        for component in order:
+            if mode != "full" and all(m in saved and m not in dirty for m in component):
+                for m in component:
+                    records[m] = saved[m]
+                continue
+            analysed.extend(component)
+            if any(m in view.unsupported or m not in view.methods for m in component):
+                new = dict.fromkeys(component)
+            else:
+                ids = [jvm.AbsMethodID.decode(view.physical[m]) for m in component]
+                result = summarize_component(
+                    view.bytecode, ids, summary_of, nullable_arrays=True
+                )
+                new = {m: result[i] for m, i in zip(component, ids)}
+            for m in component:
+                records[m] = new[m]
+                if mode == "behaviour" and (m not in saved or saved[m] != new[m]):
+                    dirty |= callers[m]
+
+    summaries, eligible = {}, set()
+    for key in sorted(entries):
+        summary = records[key].value() if records[key] is not None else None
+        summaries[key] = summary
+        if summary is None or set(summary["outcomes"]) - {"ok"}:
+            eligible.add(key)
+    return summaries, eligible, records, analysed
 
 
 def _counts(result):
@@ -160,22 +155,11 @@ def compare(
     removed=(),
     *,
     store=None,
-    team_store=None,
 ):
     old = Snapshot.load(before, before_rev)
     old_static, eligible, old_summaries, _ = _static_update(old, selected, policy)
     old_eligible = eligible
-    if team_store is not None:
-        from team_checkpoint import TeamCheckpoint
-
-        if store is not None:
-            raise ValueError("Choose one campaign store")
-        team_old = TeamCheckpoint(team_store, old, selected, config, policy)
-        stored = team_old.load(old_eligible)
-    else:
-        stored = (
-            store.load(old.identity, old_eligible, config) if store is not None else {}
-        )
+    stored = store.load(old.identity, old_eligible, config) if store is not None else {}
     # The normal no-edit scheduler validates revision, engine, config and trials,
     # and fills each missing or incompatible entry with a fresh campaign.
     prepared = update(old, old, stored, old_eligible, config, "graph")
@@ -201,7 +185,8 @@ def compare(
         if unknown:
             raise ValueError(f"Unknown selected method IDs: {sorted(unknown)}")
         saved = {} if mode == "full" else decode_records(cache.read_text())
-        new_static, eligible, _, static_reused = _static_update(
+        work = perf_counter_ns()
+        new_static, eligible, new_summaries, analysed = _static_update(
             new,
             selected,
             policy,
@@ -209,7 +194,9 @@ def compare(
             saved=None if mode == "full" else old_summaries,
             mode=mode,
         )
+        static = perf_counter_ns() - work
         result = update(prior, new, saved, eligible, config, mode, removed=removed)
+        work = perf_counter_ns() - work
         outcomes, conflicts = classify(new_static, result.records)
         (scratch / f"{mode}.json").write_text(encode_records(result.records))
         elapsed = perf_counter_ns() - start
@@ -230,11 +217,13 @@ def compare(
         modes[mode] = {
             "mismatches": wrong,
             "elapsed_ns": elapsed,
+            "work_ns": work,
+            "static_ns": static,
+            "replay_ns": result.replay_ns,
+            "fuzz_ns": result.fuzz_ns,
             "counts": _counts(result),
-            "static_entries_requested": len(new_static) - len(static_reused)
-            if policy == "potential"
-            else 0,
-            "static_reused": static_reused,
+            "static_entries_requested": len(analysed),
+            "static_reused": sorted(new_summaries.keys() - set(analysed)),
             "decisions": {k: asdict(v) for k, v in result.decisions.items()},
             "evicted": result.evicted,
         }
@@ -276,11 +265,6 @@ def compare(
         report["old_campaigns"] = json.loads(cache.read_text())
         report["campaigns"] = json.loads((scratch / "behaviour.json").read_text())
     agreed = not conflicts and not any(row["mismatches"] for row in modes.values())
-    if team_store is not None and agreed:
-        team_new = TeamCheckpoint(team_store, new, selected, config, policy)
-        team_old.save(old_static, initial, classify(old_static, initial)[0])
-        team_new.save(reference_static, result.records, outcomes)
-        report["team_checkpoint"] = str(team_new.store.root)
     if store is not None and agreed:
         store.save(old.identity, old_eligible, config, initial)
         store.save(new.identity, eligible, config, result.records)
@@ -288,7 +272,6 @@ def compare(
 
 
 def pagination_folders(scratch, edit="default"):
-    # Two complete decoded copies of the team's class, with identical physical names.
     file = "Incremental.json"
     suite, eff = jpamb.setup()
     if not suite.decompiled_folder.is_dir():
@@ -328,9 +311,9 @@ def main():
         "pagination", help="change the default page size from 10 to 11"
     )
     demo.add_argument(
-        "--all-team-entries",
+        "--all-entries",
         action="store_true",
-        help="select all 20 team Rev0 methods",
+        help="select all 20 Rev0 methods",
     )
     demo.add_argument("--edit", choices=["default", "boundary"], default="default")
     files = commands.add_parser("compare", help="compare complete JVM2JSON folders")
@@ -349,13 +332,7 @@ def main():
         help="intentional logical removal across suffixes; repeat for each ID",
     )
     for cmd in (demo, files):
-        storage = cmd.add_mutually_exclusive_group()
-        storage.add_argument(
-            "--team-store",
-            type=Path,
-            help="persist summaries and lossless campaign traces in the team per-method Store",
-        )
-        storage.add_argument(
+        cmd.add_argument(
             "--campaign-store",
             type=Path,
             help="load the previous revision's campaigns and save validated checkpoints here",
@@ -398,11 +375,11 @@ def main():
                     "gcd:(II)I",
                 )
             }
-            if args.all_team_entries:
-                team = Snapshot.load(before, old_rev)
+            if args.all_entries:
+                view = Snapshot.load(before, old_rev)
                 entries = {
                     key
-                    for key, physical in team.physical.items()
+                    for key, physical in view.physical.items()
                     if "Rev0:" in physical
                 }
             edit = (
@@ -426,7 +403,6 @@ def main():
             args.traces,
             scratch,
             getattr(args, "removed", ()),
-            team_store=args.team_store,
             store=DirectoryCampaignStore(args.campaign_store)
             if args.campaign_store
             else None,
