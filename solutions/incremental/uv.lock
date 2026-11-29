@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = ">=3.13"
 
 [[package]]
@@ -143,6 +143,7 @@ dev = [
     { name = "hypothesis", specifier = ">=6.165.5" },
     { name = "pytest", specifier = ">=8.3.4" },
     { name = "ruff", specifier = ">=0.16.5" },
+    { name = "scipy", specifier = ">=1.14" },
 ]
 
 [[package]]

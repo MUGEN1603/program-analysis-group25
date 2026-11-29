@@ -15,6 +15,7 @@ from scipy.stats import wilcoxon
 
 ROOT = Path(__file__).resolve().parents[1]
 MODES = ("full", "graph", "behaviour")
+PARTS = ("work", "static", "replay", "fuzz")
 NAMES = {"full": "Full", "graph": "Call graph", "behaviour": "Behaviour-based"}
 
 
@@ -31,7 +32,7 @@ def load(path):
         r = json.loads(line)
         if "baseline" in r:
             continue
-        runs[r["edit"]].append(r)
+        runs[r["id"]].append(r)
     edits, failed = [], []
     for edit, rs in runs.items():
         if any("error" in r for r in rs):
@@ -51,6 +52,11 @@ def load(path):
                 ),
                 **{f"{m}_ms": median(r["modes"][m]["ms"] for r in rs) for m in MODES},
                 **{
+                    f"{m}_{part}_ms": median(r["modes"][m][f"{part}_ms"] for r in rs)
+                    for m in MODES
+                    for part in PARTS
+                },
+                **{
                     f"{m}_{k}": first["modes"][m][k]
                     for m in MODES
                     for k in ("static", "rerun", "replays")
@@ -60,9 +66,9 @@ def load(path):
     return edits, failed
 
 
-def test(edits, a, b):
-    x = [e[f"{a}_ms"] for e in edits]
-    y = [e[f"{b}_ms"] for e in edits]
+def test(edits, a, b, time="ms"):
+    x = [e[f"{a}_{time}"] for e in edits]
+    y = [e[f"{b}_{time}"] for e in edits]
     res = wilcoxon(x, y)
     faster = sum(i > j for i, j in zip(x, y))
     return {
@@ -102,7 +108,7 @@ def latex(tests, rules):
     lines = [
         r"\begin{tabular}{lrrrrrr}",
         r"\toprule",
-        r"Rule & Edits & \multicolumn{3}{c}{Campaigns run} & \multicolumn{2}{c}{Median ms} \\",
+        r"Rule & Edits & \multicolumn{3}{c}{Methods fuzzed} & \multicolumn{2}{c}{Median ms} \\",
         r" & & Full & Call graph & Behaviour & Call graph & Behaviour \\",
         r"\midrule",
     ]
@@ -129,6 +135,11 @@ def main():
     args = parser.parse_args()
     edits, failed = load(args.input)
     tests = [test(edits, "graph", "behaviour"), test(edits, "full", "behaviour")]
+    work = [
+        test(edits, "graph", "behaviour", "work_ms"),
+        test(edits, "full", "behaviour", "work_ms"),
+        test(edits, "full", "graph", "work_ms"),
+    ]
     rules = per_rule(edits)
     summary = {
         "edits": len(edits) + len(failed),
@@ -142,6 +153,11 @@ def main():
             for m in MODES
         },
         "rq2_tests": tests,
+        "rq2_work_tests": work,
+        "rq2_time_parts_ms": {
+            m: {part: sum(e[f"{m}_{part}_ms"] for e in edits) for part in PARTS}
+            for m in MODES
+        },
         "rq3_rules": rules,
     }
     out = args.input.parent
