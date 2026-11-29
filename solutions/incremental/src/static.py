@@ -504,6 +504,7 @@ class AbstractInterpreter:
     finals: dict[PC, set[str]] = field(default_factory=dict)
     seen: set[PC] = field(default_factory=set)
     constants: dict[jvm.AbsMethodID, list[int]] = field(default_factory=dict)
+    summary_of: object = None
 
     @staticmethod
     def initial(bc: jpamb.Bytecode, methodid: jvm.AbsMethodID, inputs, domain=SignSet):
@@ -557,6 +558,17 @@ class AbstractInterpreter:
         finals = set()
 
         match self.bc[pc]:
+            case jvm.InvokeStatic(method=method) if self.summary_of is not None:
+                summary = self.summary_of(method)
+                if summary is None:
+                    raise NotImplementedError(f"no summary for {method}")
+                finals.update(summary.outcomes - {"ok"})
+                if "ok" in summary.outcomes:
+                    after = drop(state, len(method.extension.params))
+                    if summary.returns is not None:
+                        after = after.push(summary.returns)
+                    self.join(pc, pc + 1, after)
+
             case jvm.InvokeStatic(method=method):
                 n = len(method.extension.params)
                 callee = self.bc.getmethod(method)
@@ -608,60 +620,96 @@ class AbstractInterpreter:
         return any(pc not in reaches for pc in self.states)
 
 
-@dataclass
-class EntrySummary:
-    """A converged entry result and the methods interpreted in its calling context."""
+@dataclass(frozen=True)
+class Summary:
+    returns: object
+    outcomes: frozenset[str]
 
-    value: dict
-    dependencies: frozenset[jvm.AbsMethodID]
+    def value(self) -> dict:
+        match self.returns:
+            case SignInterval(sign=sign, interval=interval):
+                returns = {
+                    "signs": sorted(sign.signs),
+                    "interval": [interval.low(), interval.high()],
+                }
+            case Ref(null=null, length=length):
+                returns = {
+                    "nullable": null,
+                    "length": [length.interval.low(), length.interval.high()],
+                    "length_signs": sorted(length.sign.signs),
+                }
+            case _:
+                returns = "void" if "ok" in self.outcomes else "no normal return"
+        return {"returns": returns, "outcomes": sorted(self.outcomes)}
 
 
-def summarize_entry(bc, method, *, nullable_arrays=False, step_limit=100_000):
-    """Summarize one entry using its actual abstract calls. None denotes unknown."""
+EMPTY = Summary(None, frozenset())
+
+
+def summarize(bc, method, summary_of, previous, *, nullable_arrays, stuck, step_limit):
+    ai = AbstractInterpreter.initial(bc, method, None, SignInterval)
+    ai.summary_of = summary_of
+    if nullable_arrays:
+        pc = ai.worklist[0]
+        state = ai.states[pc]
+        for i, param in enumerate(method.extension.params):
+            if isinstance(param, jvm.Array):
+                state = state.store(i, Ref(True, state.locals[i].length))
+        ai.states[pc] = state
+
+    outcomes = set(previous.outcomes)
+    for _ in range(step_limit):
+        if not ai.worklist:
+            break
+        outcomes.update(ai.step()[1])
+    if ai.worklist:
+        raise NotImplementedError(f"step limit reached in {method}")
+    if stuck and ai.stuck():
+        outcomes.add("*")
+
+    returns = ai.returns.get(method)
+    if returns is not None and previous.returns is not None:
+        returns = widen(previous.returns, returns, ai.k(method))
+    return Summary(returns or previous.returns, frozenset(outcomes))
+
+
+def summarize_component(
+    bc, component, summary_of, *, nullable_arrays=False, step_limit=100_000
+):
+    """Summaries of methods that call each other, or None for all if one fails."""
+    current = dict.fromkeys(component, EMPTY)
+
+    def lookup(method):
+        return current[method] if method in current else summary_of(method)
+
+    recursive = len(component) > 1 or any(
+        isinstance(op, jvm.InvokeStatic) and op.method == component[0]
+        for op in bc.getmethod(component[0]).opcodes
+    )
+    stuck = not recursive
     try:
-        ai = AbstractInterpreter.initial(bc, method, None, SignInterval)
-        if nullable_arrays:
-            pc = ai.worklist[0]
-            state = ai.states[pc]
-            for i, param in enumerate(method.extension.params):
-                if isinstance(param, jvm.Array):
-                    state = state.store(i, Ref(True, state.locals[i].length))
-            ai.states[pc] = state
-
-        outcomes = set()
-        for _ in range(step_limit):
-            if not ai.worklist:
-                break
-            outcomes.update(ai.step()[1])
-        if ai.worklist:
-            return None
-        if ai.stuck():
-            outcomes.add("*")
-
-        value = ai.returns.get(method)
-        if isinstance(value, SignInterval):
-            returns = {
-                "signs": sorted(value.sign.signs),
-                "interval": [value.interval.low(), value.interval.high()],
-            }
-        elif isinstance(value, Ref):
-            returns = {
-                "nullable": value.null,
-                "length": [value.length.interval.low(), value.length.interval.high()],
-                "length_signs": sorted(value.length.sign.signs),
-            }
-        elif method not in ai.returns:
-            returns = "no normal return"
-        elif value is None:
-            returns = "void"
-        else:
-            return None
-        return EntrySummary(
-            {"returns": returns, "outcomes": sorted(outcomes)},
-            frozenset(pc.method for pc in ai.seen),
-        )
+        while True:
+            new = {}
+            for m in component:
+                new[m] = summarize(
+                    bc,
+                    m,
+                    lookup,
+                    current[m],
+                    nullable_arrays=nullable_arrays,
+                    stuck=stuck,
+                    step_limit=step_limit,
+                )
+            if not recursive:
+                return new
+            if new != current:
+                current = new
+            elif stuck:
+                return current
+            else:
+                stuck = True
     except NotImplementedError:
-        return None
+        return dict.fromkeys(component)
 
 
 def interpret():
