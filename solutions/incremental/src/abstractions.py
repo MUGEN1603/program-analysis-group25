@@ -148,10 +148,11 @@ type Sign = Literal[-1, 0, 1]
 
 
 def compare(opr: jvm.CmpOpr, a: int, b: int) -> bool:
+    """Compare integer representatives, treating identity as equality."""
     match opr:
-        case jvm.CmpOpr.Eq:
+        case jvm.CmpOpr.Eq | jvm.CmpOpr.Is:
             return a == b
-        case jvm.CmpOpr.Ne:
+        case jvm.CmpOpr.Ne | jvm.CmpOpr.IsNot:
             return a != b
         case jvm.CmpOpr.Lt:
             return a < b
@@ -169,6 +170,10 @@ def negate(opr: jvm.CmpOpr) -> jvm.CmpOpr:
             return jvm.CmpOpr.Ne
         case jvm.CmpOpr.Ne:
             return jvm.CmpOpr.Eq
+        case jvm.CmpOpr.Is:
+            return jvm.CmpOpr.IsNot
+        case jvm.CmpOpr.IsNot:
+            return jvm.CmpOpr.Is
         case jvm.CmpOpr.Lt:
             return jvm.CmpOpr.Ge
         case jvm.CmpOpr.Le:
@@ -429,9 +434,9 @@ class Interval(Abstraction, Lattice):
                 return self & Interval.make(other.low() + 1, math.inf)
             case jvm.CmpOpr.Ge:
                 return self & Interval.make(other.low(), math.inf)
-            case jvm.CmpOpr.Eq:
+            case jvm.CmpOpr.Eq | jvm.CmpOpr.Is:
                 return self & other
-            case jvm.CmpOpr.Ne:
+            case jvm.CmpOpr.Ne | jvm.CmpOpr.IsNot:
                 if other.low() == other.high():
                     c = other.low()
                     if self.low() == c:
@@ -486,9 +491,9 @@ class Interval(Abstraction, Lattice):
         overlap = max(a, c) <= min(b, d)
         same = a == b == c == d
         match opr:
-            case jvm.CmpOpr.Eq:
+            case jvm.CmpOpr.Eq | jvm.CmpOpr.Is:
                 cases = {True: overlap, False: not same}
-            case jvm.CmpOpr.Ne:
+            case jvm.CmpOpr.Ne | jvm.CmpOpr.IsNot:
                 cases = {True: not same, False: overlap}
             case jvm.CmpOpr.Lt:
                 cases = {True: a < d, False: b >= c}

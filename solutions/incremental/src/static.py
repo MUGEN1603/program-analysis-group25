@@ -326,11 +326,12 @@ def manystep(
             [val], after = state.pop(1)
 
             if isinstance(val, Ref):
+                jump_if_null = op in (jvm.CmpOpr.Eq, jvm.CmpOpr.Is)
                 cases = []
                 if val.null:
-                    cases.append((op == jvm.CmpOpr.Eq, Ref(True, domain.bot())))
+                    cases.append((jump_if_null, Ref(True, domain.bot())))
                 if not empty(val.length):
-                    cases.append((op == jvm.CmpOpr.Ne, Ref(False, val.length)))
+                    cases.append((not jump_if_null, Ref(False, val.length)))
             else:
                 zero = const(domain, 0)
                 cases = [
@@ -411,6 +412,8 @@ def manystep(
 
         case jvm.NewArray(dim=1):
             [count], after = state.pop(1)
+            if True in count.compare(const(domain, 0), jvm.CmpOpr.Lt):
+                yield "negative array size"
             length = count.narrow(const(domain, 0), jvm.CmpOpr.Ge, True)
             if not empty(length):
                 yield (pc + 1, after.push(Ref(False, length)))
@@ -603,6 +606,62 @@ class AbstractInterpreter:
                     reaches.add(pc)
                     todo.append(pc)
         return any(pc not in reaches for pc in self.states)
+
+
+@dataclass
+class EntrySummary:
+    """A converged entry result and the methods interpreted in its calling context."""
+
+    value: dict
+    dependencies: frozenset[jvm.AbsMethodID]
+
+
+def summarize_entry(bc, method, *, nullable_arrays=False, step_limit=100_000):
+    """Summarize one entry using its actual abstract calls. None denotes unknown."""
+    try:
+        ai = AbstractInterpreter.initial(bc, method, None, SignInterval)
+        if nullable_arrays:
+            pc = ai.worklist[0]
+            state = ai.states[pc]
+            for i, param in enumerate(method.extension.params):
+                if isinstance(param, jvm.Array):
+                    state = state.store(i, Ref(True, state.locals[i].length))
+            ai.states[pc] = state
+
+        outcomes = set()
+        for _ in range(step_limit):
+            if not ai.worklist:
+                break
+            outcomes.update(ai.step()[1])
+        if ai.worklist:
+            return None
+        if ai.stuck():
+            outcomes.add("*")
+
+        value = ai.returns.get(method)
+        if isinstance(value, SignInterval):
+            returns = {
+                "signs": sorted(value.sign.signs),
+                "interval": [value.interval.low(), value.interval.high()],
+            }
+        elif isinstance(value, Ref):
+            returns = {
+                "nullable": value.null,
+                "length": [value.length.interval.low(), value.length.interval.high()],
+                "length_signs": sorted(value.length.sign.signs),
+            }
+        elif method not in ai.returns:
+            returns = "no normal return"
+        elif value is None:
+            returns = "void"
+        else:
+            return None
+        return EntrySummary(
+            {"returns": returns, "outcomes": sorted(outcomes)},
+            frozenset(pc.method for pc in ai.seen),
+        )
+    except NotImplementedError:
+        return None
 
 
 def interpret():

@@ -20,6 +20,7 @@ import os
 import shutil
 from collections.abc import Iterator
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.parse import quote
 
 from program import Program, canonical_json, sha256
@@ -49,11 +50,12 @@ def method_filename(logical: str) -> str:
 
 def _write_json(path: Path, obj) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
-    with open(tmp, "w", encoding="utf-8", newline="\n") as fp:
-        json.dump(obj, fp, indent=1, sort_keys=True, ensure_ascii=False)
-        fp.write("\n")
-    os.replace(tmp, path)
+    with TemporaryDirectory(dir=path.parent) as staging:
+        tmp = Path(staging) / path.name
+        with tmp.open("w", encoding="utf-8", newline="\n") as fp:
+            json.dump(obj, fp, indent=1, sort_keys=True, ensure_ascii=False)
+            fp.write("\n")
+        os.replace(tmp, path)
 
 
 def _read_json(path: Path):
@@ -238,6 +240,9 @@ class Store:
     def copy_to(self, dest: Path | str) -> "Store":
         """A copy of this store at ``dest`` (replacing what is there)."""
         dest = Path(dest)
+        source, target = self.root.resolve(), dest.resolve()
+        if target.is_relative_to(source) or source.is_relative_to(target):
+            raise ValueError(f"Store and destination overlap: {source}, {target}")
         if dest.exists():
             shutil.rmtree(dest)
         if self.root.exists():

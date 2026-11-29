@@ -1,0 +1,149 @@
+{
+  "revision": "team-957d2e6",
+  "entry": "jpamb.cases.Incremental.lastPageItemsRev0:(II)I",
+  "arguments": [
+    95,
+    10
+  ],
+  "limit": 200,
+  "steps": 95,
+  "outcome": 5,
+  "entry_path": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "calls": [
+    {
+      "parent": null,
+      "site": 2,
+      "method": "jpamb.cases.Incremental.pageCountRev0:(II)I",
+      "arguments": [
+        95,
+        10
+      ],
+      "start": 3,
+      "end": 28,
+      "outcome": 10,
+      "heap_before": {
+        "objects": 0,
+        "cells": 0
+      },
+      "heap_after": {
+        "objects": 0,
+        "cells": 0
+      }
+    },
+    {
+      "parent": 0,
+      "site": 9,
+      "method": "jpamb.cases.Incremental.pageSizeRev0:(I)I",
+      "arguments": [
+        10
+      ],
+      "start": 9,
+      "end": 16,
+      "outcome": 10,
+      "heap_before": {
+        "objects": 0,
+        "cells": 0
+      },
+      "heap_after": {
+        "objects": 0,
+        "cells": 0
+      }
+    },
+    {
+      "parent": null,
+      "site": 9,
+      "method": "jpamb.cases.Incremental.itemsOnPageRev0:(III)I",
+      "arguments": [
+        9,
+        95,
+        10
+      ],
+      "start": 35,
+      "end": 94,
+      "outcome": 5,
+      "heap_before": {
+        "objects": 0,
+        "cells": 0
+      },
+      "heap_after": {
+        "objects": 0,
+        "cells": 0
+      }
+    },
+    {
+      "parent": 2,
+      "site": 2,
+      "method": "jpamb.cases.Incremental.pageCountRev0:(II)I",
+      "arguments": [
+        95,
+        10
+      ],
+      "start": 38,
+      "end": 63,
+      "outcome": 10,
+      "heap_before": {
+        "objects": 0,
+        "cells": 0
+      },
+      "heap_after": {
+        "objects": 0,
+        "cells": 0
+      }
+    },
+    {
+      "parent": 3,
+      "site": 9,
+      "method": "jpamb.cases.Incremental.pageSizeRev0:(I)I",
+      "arguments": [
+        10
+      ],
+      "start": 44,
+      "end": 51,
+      "outcome": 10,
+      "heap_before": {
+        "objects": 0,
+        "cells": 0
+      },
+      "heap_after": {
+        "objects": 0,
+        "cells": 0
+      }
+    },
+    {
+      "parent": 2,
+      "site": 16,
+      "method": "jpamb.cases.Incremental.pageSizeRev0:(I)I",
+      "arguments": [
+        10
+      ],
+      "start": 73,
+      "end": 80,
+      "outcome": 10,
+      "heap_before": {
+        "objects": 0,
+        "cells": 0
+      },
+      "heap_after": {
+        "objects": 0,
+        "cells": 0
+      }
+    }
+  ],
+  "diagnostic": null,
+  "heap_after": {
+    "objects": 0,
+    "cells": 0
+  }
+}

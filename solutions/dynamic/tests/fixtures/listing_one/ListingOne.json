@@ -1,0 +1,145 @@
+{
+  "name": "ListingOne",
+  "super": {"name": "java/lang/Object"},
+  "interfaces": [],
+  "methods": [
+    {
+      "name": "helperRev0",
+      "access": ["static"],
+      "params": [{"type": "int", "annotations": []}],
+      "returns": {"type": "int"},
+      "code": {"exceptions": [], "max_stack": 3, "max_locals": 1, "bytecode": [
+        {"opr": "load", "index": 0, "type": "int", "offset": 0},
+        {"opr": "ifz", "condition": "le", "target": 4, "offset": 1},
+        {"opr": "push", "value": {"type": "integer", "value": 5}, "offset": 4},
+        {"opr": "goto", "target": 5, "offset": 5},
+        {"opr": "push", "value": {"type": "integer", "value": 1}, "offset": 8},
+        {"opr": "return", "type": "int", "offset": 9}
+      ]}
+    },
+    {
+      "name": "callerRev0",
+      "access": ["static"],
+      "params": [{"type": "int", "annotations": []}],
+      "returns": {"type": "int"},
+      "code": {"exceptions": [], "max_stack": 3, "max_locals": 1, "bytecode": [
+        {"opr": "load", "index": 0, "type": "int", "offset": 0},
+        {"opr": "ifz", "condition": "gt", "target": 4, "offset": 1},
+        {"opr": "push", "value": {"type": "integer", "value": 0}, "offset": 4},
+        {"opr": "return", "type": "int", "offset": 5},
+        {"opr": "push", "value": {"type": "integer", "value": 10}, "offset": 6},
+        {"opr": "load", "index": 0, "type": "int", "offset": 8},
+        {"opr": "invoke", "access": "static", "method": {"ref": {"kind": "class", "name": "ListingOne"}, "args": ["int"], "returns": "int", "name": "helperRev0", "is_interface": false}, "offset": 9},
+        {"opr": "push", "value": {"type": "integer", "value": 1}, "offset": 12},
+        {"opr": "binary", "operant": "sub", "type": "int", "offset": 13},
+        {"opr": "binary", "operant": "div", "type": "int", "offset": 14},
+        {"opr": "return", "type": "int", "offset": 15}
+      ]}
+    },
+    {
+      "name": "outerRev0",
+      "access": ["static"],
+      "params": [{"type": "int", "annotations": []}],
+      "returns": {"type": "int"},
+      "code": {"exceptions": [], "max_stack": 3, "max_locals": 1, "bytecode": [
+        {"opr": "load", "index": 0, "type": "int", "offset": 0},
+        {"opr": "push", "value": {"type": "integer", "value": 1}, "offset": 1},
+        {"opr": "binary", "operant": "add", "type": "int", "offset": 2},
+        {"opr": "invoke", "access": "static", "method": {"ref": {"kind": "class", "name": "ListingOne"}, "args": ["int"], "returns": "int", "name": "callerRev0", "is_interface": false}, "offset": 3},
+        {"opr": "return", "type": "int", "offset": 6}
+      ]}
+    },
+    {
+      "name": "helperRev1",
+      "access": ["static"],
+      "params": [{"type": "int", "annotations": []}],
+      "returns": {"type": "int"},
+      "code": {"exceptions": [], "max_stack": 3, "max_locals": 1, "bytecode": [
+        {"opr": "load", "index": 0, "type": "int", "offset": 0},
+        {"opr": "ifz", "condition": "le", "target": 4, "offset": 1},
+        {"opr": "push", "value": {"type": "integer", "value": 1}, "offset": 4},
+        {"opr": "goto", "target": 5, "offset": 5},
+        {"opr": "push", "value": {"type": "integer", "value": 5}, "offset": 8},
+        {"opr": "return", "type": "int", "offset": 9}
+      ]}
+    },
+    {
+      "name": "callerRev1",
+      "access": ["static"],
+      "params": [{"type": "int", "annotations": []}],
+      "returns": {"type": "int"},
+      "code": {"exceptions": [], "max_stack": 3, "max_locals": 1, "bytecode": [
+        {"opr": "load", "index": 0, "type": "int", "offset": 0},
+        {"opr": "ifz", "condition": "gt", "target": 4, "offset": 1},
+        {"opr": "push", "value": {"type": "integer", "value": 0}, "offset": 4},
+        {"opr": "return", "type": "int", "offset": 5},
+        {"opr": "push", "value": {"type": "integer", "value": 10}, "offset": 6},
+        {"opr": "load", "index": 0, "type": "int", "offset": 8},
+        {"opr": "invoke", "access": "static", "method": {"ref": {"kind": "class", "name": "ListingOne"}, "args": ["int"], "returns": "int", "name": "helperRev1", "is_interface": false}, "offset": 9},
+        {"opr": "push", "value": {"type": "integer", "value": 1}, "offset": 12},
+        {"opr": "binary", "operant": "sub", "type": "int", "offset": 13},
+        {"opr": "binary", "operant": "div", "type": "int", "offset": 14},
+        {"opr": "return", "type": "int", "offset": 15}
+      ]}
+    },
+    {
+      "name": "outerRev1",
+      "access": ["static"],
+      "params": [{"type": "int", "annotations": []}],
+      "returns": {"type": "int"},
+      "code": {"exceptions": [], "max_stack": 3, "max_locals": 1, "bytecode": [
+        {"opr": "load", "index": 0, "type": "int", "offset": 0},
+        {"opr": "push", "value": {"type": "integer", "value": 1}, "offset": 1},
+        {"opr": "binary", "operant": "add", "type": "int", "offset": 2},
+        {"opr": "invoke", "access": "static", "method": {"ref": {"kind": "class", "name": "ListingOne"}, "args": ["int"], "returns": "int", "name": "callerRev1", "is_interface": false}, "offset": 3},
+        {"opr": "return", "type": "int", "offset": 6}
+      ]}
+    },
+    {
+      "name": "helperRev2",
+      "access": ["static"],
+      "params": [{"type": "int", "annotations": []}],
+      "returns": {"type": "int"},
+      "code": {"exceptions": [], "max_stack": 3, "max_locals": 1, "bytecode": [
+        {"opr": "load", "index": 0, "type": "int", "offset": 0},
+        {"opr": "ifz", "condition": "le", "target": 4, "offset": 1},
+        {"opr": "push", "value": {"type": "integer", "value": 2}, "offset": 4},
+        {"opr": "goto", "target": 5, "offset": 5},
+        {"opr": "push", "value": {"type": "integer", "value": 5}, "offset": 8},
+        {"opr": "return", "type": "int", "offset": 9}
+      ]}
+    },
+    {
+      "name": "callerRev2",
+      "access": ["static"],
+      "params": [{"type": "int", "annotations": []}],
+      "returns": {"type": "int"},
+      "code": {"exceptions": [], "max_stack": 3, "max_locals": 1, "bytecode": [
+        {"opr": "load", "index": 0, "type": "int", "offset": 0},
+        {"opr": "ifz", "condition": "gt", "target": 4, "offset": 1},
+        {"opr": "push", "value": {"type": "integer", "value": 0}, "offset": 4},
+        {"opr": "return", "type": "int", "offset": 5},
+        {"opr": "push", "value": {"type": "integer", "value": 10}, "offset": 6},
+        {"opr": "load", "index": 0, "type": "int", "offset": 8},
+        {"opr": "invoke", "access": "static", "method": {"ref": {"kind": "class", "name": "ListingOne"}, "args": ["int"], "returns": "int", "name": "helperRev2", "is_interface": false}, "offset": 9},
+        {"opr": "push", "value": {"type": "integer", "value": 1}, "offset": 12},
+        {"opr": "binary", "operant": "sub", "type": "int", "offset": 13},
+        {"opr": "binary", "operant": "div", "type": "int", "offset": 14},
+        {"opr": "return", "type": "int", "offset": 15}
+      ]}
+    },
+    {
+      "name": "outerRev2",
+      "access": ["static"],
+      "params": [{"type": "int", "annotations": []}],
+      "returns": {"type": "int"},
+      "code": {"exceptions": [], "max_stack": 3, "max_locals": 1, "bytecode": [
+        {"opr": "load", "index": 0, "type": "int", "offset": 0},
+        {"opr": "push", "value": {"type": "integer", "value": 1}, "offset": 1},
+        {"opr": "binary", "operant": "add", "type": "int", "offset": 2},
+        {"opr": "invoke", "access": "static", "method": {"ref": {"kind": "class", "name": "ListingOne"}, "args": ["int"], "returns": "int", "name": "callerRev2", "is_interface": false}, "offset": 3},
+        {"opr": "return", "type": "int", "offset": 6}
+      ]}
+    }
+  ]
+}

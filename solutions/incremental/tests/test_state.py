@@ -206,3 +206,46 @@ def test_null_array_length():
     ref = static.Ref(True, DOMAIN.bot())
     state = static.State((ref,), ()).push(ref, 0)
     assert results(jvm.ArrayLength(offset=0), state) == ["null pointer"]
+
+
+def test_newarray_reports_negative_array_size():
+    new_int_array = jvm.NewArray(offset=0, type=jvm.Int(), dim=1)
+    top_outcomes = results(new_int_array, static.State((TOP,), ()).push(TOP))
+    assert "negative array size" in top_outcomes
+    assert any(isinstance(r, tuple) for r in top_outcomes)
+
+    neg = DOMAIN.abstract([jvms.StackInt(ab.MIN), jvms.StackInt(-1)])
+    assert results(new_int_array, static.State((neg,), ()).push(neg)) == [
+        "negative array size"
+    ]
+
+    pos_outcomes = results(new_int_array, static.State((LENGTH,), ()).push(LENGTH))
+    assert "negative array size" not in pos_outcomes
+    assert len(pos_outcomes) == 1
+
+
+def test_ifz_ref_is_and_isnot_narrow_null_and_nonnull():
+    ref = static.Ref(True, LENGTH)
+    state = static.State((ref,), ()).push(ref, 0)
+
+    is_branches = {
+        pc.offset: after.load(0)
+        for pc, after in results(
+            jvm.Ifz(offset=0, condition=jvm.CmpOpr.Is, target=10), state
+        )
+    }
+    assert is_branches == {
+        10: static.Ref(True, DOMAIN.bot()),
+        1: static.Ref(False, LENGTH),
+    }
+
+    isnot_branches = {
+        pc.offset: after.load(0)
+        for pc, after in results(
+            jvm.Ifz(offset=0, condition=jvm.CmpOpr.IsNot, target=10), state
+        )
+    }
+    assert isnot_branches == {
+        1: static.Ref(True, DOMAIN.bot()),
+        10: static.Ref(False, LENGTH),
+    }

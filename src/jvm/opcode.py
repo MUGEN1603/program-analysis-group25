@@ -810,6 +810,7 @@ class CmpOpr(enum.Enum):
     Ge = enum.auto()
     Gt = enum.auto()
     Is = enum.auto()
+    IsNot = enum.auto()
 
     @staticmethod
     def from_str(name: str) -> "CmpOpr":
@@ -838,6 +839,7 @@ CMP_OPRS = {
     "ge": CmpOpr.Ge,
     "gt": CmpOpr.Gt,
     "is": CmpOpr.Is,
+    "isnot": CmpOpr.IsNot,
 }
 
 
@@ -1071,7 +1073,7 @@ class If(Opcode):
         }
 
         # For reference comparisons
-        ref_cmp_map = {"is": "if_acmpeq", "isnot": "if_acmpne"}
+        ref_cmp_map = {CmpOpr.Is: "if_acmpeq", CmpOpr.IsNot: "if_acmpne"}
 
         if self.condition in int_cmp_map:
             return f"{int_cmp_map[self.condition]} {self.target}"
@@ -1201,8 +1203,8 @@ class Ifz(Opcode):
 
         # For reference comparisons against null
         ref_cmp_map = {
-            "is": "ifnull",  # value == null
-            "isnot": "ifnonnull",  # value != null
+            CmpOpr.Is: "ifnull",  # value == null
+            CmpOpr.IsNot: "ifnonnull",  # value != null
         }
 
         if self.condition in int_cmp_map:
