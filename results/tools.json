@@ -1,0 +1,1376 @@
+{
+  "spotbugs": {
+    "tool": "SpotBugs, -effort:max -low",
+    "baseline_warnings": [
+      [
+        "AA_ASSERTION_OF_ARGUMENTS",
+        "checkDate"
+      ],
+      [
+        "AA_ASSERTION_OF_ARGUMENTS",
+        "daysInMonth"
+      ],
+      [
+        "AA_ASSERTION_OF_ARGUMENTS",
+        "itemsOnPage"
+      ],
+      [
+        "AA_ASSERTION_OF_ARGUMENTS",
+        "pageCount"
+      ],
+      [
+        "PZLA_PREFER_ZERO_LENGTH_ARRAYS",
+        "makeBuckets"
+      ]
+    ],
+    "edits_checked": 100,
+    "edits_introducing_bugs": 11,
+    "introduced_bugs": 15,
+    "introduced_bugs_found": 0,
+    "edits_with_new_warnings": 3,
+    "new_warning_types": {
+      "UC_USELESS_CONDITION": 3
+    },
+    "edits": [
+      {
+        "edit": "checkDate-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "checkDate-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "checkDate-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "checkDate-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "checkDate-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "counts-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "counts-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "counts-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "counts-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "counts-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "dayOfYear-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "dayOfYear-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "dayOfYear-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "dayOfYear-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "dayOfYear-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "daysBetween-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "daysBetween-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "daysBetween-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "daysBetween-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "daysBetween-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "daysInMonth-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "daysInMonth-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "daysInMonth-3",
+        "introduced": {},
+        "new_warnings": [
+          [
+            "UC_USELESS_CONDITION",
+            "daysInMonth"
+          ]
+        ],
+        "found": []
+      },
+      {
+        "edit": "daysInMonth-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "daysInMonth-5",
+        "introduced": {},
+        "new_warnings": [
+          [
+            "UC_USELESS_CONDITION",
+            "daysInMonth"
+          ]
+        ],
+        "found": []
+      },
+      {
+        "edit": "digitCount-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "digitCount-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "digitCount-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "digitCount-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "digitCount-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "gcd-1",
+        "introduced": {
+          "gcd": [
+            "divide by zero"
+          ]
+        },
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "gcd-2",
+        "introduced": {
+          "gcd": [
+            "divide by zero"
+          ]
+        },
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "gcd-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "gcd-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "gcd-5",
+        "introduced": {
+          "gcd": [
+            "divide by zero"
+          ]
+        },
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "hexWidth-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "hexWidth-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "hexWidth-3",
+        "introduced": {
+          "hexWidth": [
+            "divide by zero"
+          ]
+        },
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "hexWidth-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "isLeap-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "isLeap-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "isLeap-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "isLeap-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "isLeap-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "itemsOnPage-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "itemsOnPage-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "itemsOnPage-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "itemsOnPage-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "itemsOnPage-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "itemsOnPage-6",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lastPageItems-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lastPageItems-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lastPageItems-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lastPageItems-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lastPageItems-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lcm-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lcm-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lcm-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lcm-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lcmOf-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lcmOf-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lcmOf-3",
+        "introduced": {
+          "lcmOf": [
+            "out of bounds"
+          ]
+        },
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lcmOf-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lcmOf-5",
+        "introduced": {
+          "lcmOf": [
+            "out of bounds"
+          ]
+        },
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "makeBuckets-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "makeBuckets-2",
+        "introduced": {
+          "counts": [
+            "negative array size"
+          ],
+          "makeBuckets": [
+            "negative array size"
+          ],
+          "mostCommon": [
+            "negative array size"
+          ]
+        },
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "makeBuckets-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "makeBuckets-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "makeBuckets-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "makeBuckets-6",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "mostCommon-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "mostCommon-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "mostCommon-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "mostCommon-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "mostCommon-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageCount-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageCount-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageCount-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageCount-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageCount-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageCount-6",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageSize-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageSize-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageSize-3",
+        "introduced": {
+          "itemsOnPage": [
+            "divide by zero"
+          ],
+          "lastPageItems": [
+            "divide by zero"
+          ],
+          "pageCount": [
+            "divide by zero"
+          ]
+        },
+        "new_warnings": [
+          [
+            "UC_USELESS_CONDITION",
+            "pageSize"
+          ]
+        ],
+        "found": []
+      },
+      {
+        "edit": "pageSize-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageSize-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageSize-6",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "prefixSums-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "prefixSums-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "prefixSums-3",
+        "introduced": {
+          "prefixSums": [
+            "out of bounds"
+          ]
+        },
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "prefixSums-4",
+        "introduced": {
+          "prefixSums": [
+            "out of bounds"
+          ]
+        },
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "prefixSums-5",
+        "introduced": {
+          "prefixSums": [
+            "out of bounds"
+          ]
+        },
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "prefixSums-6",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "rangeSum-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "rangeSum-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "width-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "width-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "width-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "width-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "width-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      }
+    ]
+  },
+  "infer": {
+    "tool": "Infer",
+    "baseline_warnings": [],
+    "edits_checked": 100,
+    "edits_introducing_bugs": 11,
+    "introduced_bugs": 15,
+    "introduced_bugs_found": 0,
+    "edits_with_new_warnings": 0,
+    "new_warning_types": {},
+    "edits": [
+      {
+        "edit": "checkDate-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "checkDate-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "checkDate-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "checkDate-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "checkDate-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "counts-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "counts-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "counts-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "counts-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "counts-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "dayOfYear-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "dayOfYear-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "dayOfYear-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "dayOfYear-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "dayOfYear-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "daysBetween-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "daysBetween-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "daysBetween-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "daysBetween-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "daysBetween-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "daysInMonth-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "daysInMonth-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "daysInMonth-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "daysInMonth-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "daysInMonth-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "digitCount-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "digitCount-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "digitCount-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "digitCount-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "digitCount-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "gcd-1",
+        "introduced": {
+          "gcd": [
+            "divide by zero"
+          ]
+        },
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "gcd-2",
+        "introduced": {
+          "gcd": [
+            "divide by zero"
+          ]
+        },
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "gcd-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "gcd-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "gcd-5",
+        "introduced": {
+          "gcd": [
+            "divide by zero"
+          ]
+        },
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "hexWidth-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "hexWidth-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "hexWidth-3",
+        "introduced": {
+          "hexWidth": [
+            "divide by zero"
+          ]
+        },
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "hexWidth-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "isLeap-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "isLeap-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "isLeap-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "isLeap-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "isLeap-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "itemsOnPage-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "itemsOnPage-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "itemsOnPage-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "itemsOnPage-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "itemsOnPage-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "itemsOnPage-6",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lastPageItems-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lastPageItems-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lastPageItems-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lastPageItems-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lastPageItems-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lcm-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lcm-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lcm-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lcm-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lcmOf-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lcmOf-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lcmOf-3",
+        "introduced": {
+          "lcmOf": [
+            "out of bounds"
+          ]
+        },
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lcmOf-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "lcmOf-5",
+        "introduced": {
+          "lcmOf": [
+            "out of bounds"
+          ]
+        },
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "makeBuckets-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "makeBuckets-2",
+        "introduced": {
+          "counts": [
+            "negative array size"
+          ],
+          "makeBuckets": [
+            "negative array size"
+          ],
+          "mostCommon": [
+            "negative array size"
+          ]
+        },
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "makeBuckets-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "makeBuckets-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "makeBuckets-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "makeBuckets-6",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "mostCommon-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "mostCommon-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "mostCommon-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "mostCommon-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "mostCommon-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageCount-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageCount-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageCount-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageCount-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageCount-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageCount-6",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageSize-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageSize-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageSize-3",
+        "introduced": {
+          "itemsOnPage": [
+            "divide by zero"
+          ],
+          "lastPageItems": [
+            "divide by zero"
+          ],
+          "pageCount": [
+            "divide by zero"
+          ]
+        },
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageSize-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageSize-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "pageSize-6",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "prefixSums-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "prefixSums-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "prefixSums-3",
+        "introduced": {
+          "prefixSums": [
+            "out of bounds"
+          ]
+        },
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "prefixSums-4",
+        "introduced": {
+          "prefixSums": [
+            "out of bounds"
+          ]
+        },
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "prefixSums-5",
+        "introduced": {
+          "prefixSums": [
+            "out of bounds"
+          ]
+        },
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "prefixSums-6",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "rangeSum-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "rangeSum-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "width-1",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "width-2",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "width-3",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "width-4",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      },
+      {
+        "edit": "width-5",
+        "introduced": {},
+        "new_warnings": [],
+        "found": []
+      }
+    ]
+  }
+}

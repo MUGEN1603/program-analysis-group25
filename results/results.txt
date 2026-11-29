@@ -1,0 +1,35 @@
+JPAMB validation: 134 of 165 methods pass
+100 edits: 100 edits
+  RQ1 same results as full re-analysis: 100
+  RQ2 full: 2000 summaries, 1603 methods fuzzed, 0 replays
+  RQ2 graph: 238 summaries, 219 methods fuzzed, 0 replays
+  RQ2 behaviour: 130 summaries, 202 methods fuzzed, 1174 replays
+  RQ2 Call graph vs Behaviour-based: 34.8 vs 34.6 ms, 1.00x, W=2380, p=0.62
+  RQ2 Full vs Behaviour-based: 86.2 vs 34.6 ms, 2.48x, W=0, p=3.9e-18
+  RQ2 analysis and fuzzing only, Call graph vs Behaviour-based: 12.8 vs 12.8 ms, 0.98x, W=1721, p=0.0057
+  RQ2 analysis and fuzzing only, Full vs Behaviour-based: 73.7 vs 12.8 ms, 5.71x, W=0, p=3.9e-18
+  RQ2 analysis and fuzzing only, Full vs Call graph: 73.7 vs 12.8 ms, 5.52x, W=0, p=3.9e-18
+  RQ2 full, total over the edits: summaries 1720 ms, replays 0 ms, fuzzing 5619 ms
+  RQ2 graph, total over the edits: summaries 219 ms, replays 0 ms, fuzzing 804 ms
+  RQ2 behaviour, total over the edits: summaries 143 ms, replays 138 ms, fuzzing 757 ms
+  RQ3 restructure (13 edits): summaries 45 vs 13, methods fuzzed 39 vs 25 (call graph vs behaviour-based)
+  RQ3 same summary (64 edits): summaries 135 vs 64, methods fuzzed 129 vs 126 (call graph vs behaviour-based)
+  RQ3 change summary (23 edits): summaries 58 vs 53, methods fuzzed 51 vs 51 (call graph vs behaviour-based)
+larger program (9 copies): 100 edits
+  RQ1 same results as full re-analysis: 100
+  RQ2 full: 20000 summaries, 16003 methods fuzzed, 0 replays
+  RQ2 graph: 238 summaries, 219 methods fuzzed, 0 replays
+  RQ2 behaviour: 130 summaries, 202 methods fuzzed, 1174 replays
+  RQ2 Call graph vs Behaviour-based: 270.0 vs 278.5 ms, 0.97x, W=1678, p=0.0036
+  RQ2 Full vs Behaviour-based: 862.9 vs 278.5 ms, 3.09x, W=0, p=3.9e-18
+  RQ2 analysis and fuzzing only, Call graph vs Behaviour-based: 50.4 vs 52.1 ms, 0.96x, W=1271, p=1.6e-05
+  RQ2 analysis and fuzzing only, Full vs Behaviour-based: 732.1 vs 52.1 ms, 14.07x, W=0, p=3.9e-18
+  RQ2 analysis and fuzzing only, Full vs Call graph: 732.1 vs 50.4 ms, 14.61x, W=0, p=3.9e-18
+  RQ2 full, total over the edits: summaries 17101 ms, replays 0 ms, fuzzing 56238 ms
+  RQ2 graph, total over the edits: summaries 351 ms, replays 0 ms, fuzzing 815 ms
+  RQ2 behaviour, total over the edits: summaries 290 ms, replays 143 ms, fuzzing 767 ms
+  RQ3 restructure (13 edits): summaries 45 vs 13, methods fuzzed 39 vs 25 (call graph vs behaviour-based)
+  RQ3 same summary (64 edits): summaries 135 vs 64, methods fuzzed 129 vs 126 (call graph vs behaviour-based)
+  RQ3 change summary (23 edits): summaries 58 vs 53, methods fuzzed 51 vs 51 (call graph vs behaviour-based)
+spotbugs: reports 0 of 15 introduced bugs, 3 edits with new warnings
+infer: reports 0 of 15 introduced bugs, 0 edits with new warnings

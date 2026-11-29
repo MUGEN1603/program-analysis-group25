@@ -5,81 +5,133 @@
   "rq2_totals": {
     "full": {
       "static": 2000,
-      "rerun": 1598,
+      "rerun": 1603,
       "replays": 0
     },
     "graph": {
       "static": 238,
-      "rerun": 218,
+      "rerun": 219,
       "replays": 0
     },
     "behaviour": {
-      "static": 238,
-      "rerun": 190,
-      "replays": 1894
+      "static": 130,
+      "rerun": 202,
+      "replays": 1174
     }
   },
   "rq2_tests": [
     {
       "pair": "Call graph vs Behaviour-based",
       "n": 100,
-      "median_a_ms": 175.43025,
-      "median_b_ms": 142.44575,
-      "median_speedup": 1.246795680241581,
-      "b_faster_on": 91,
-      "W": 142.0,
-      "p": 2.536781950250505e-16
+      "median_a_ms": 34.7739375,
+      "median_b_ms": 34.589979,
+      "median_speedup": 1.0002748153529524,
+      "b_faster_on": 51,
+      "W": 2380.0,
+      "p": 0.61809143216358
     },
     {
       "pair": "Full vs Behaviour-based",
       "n": 100,
-      "median_a_ms": 386.7252,
-      "median_b_ms": 142.44575,
-      "median_speedup": 2.906610208376243,
+      "median_a_ms": 86.22652049999999,
+      "median_b_ms": 34.589979,
+      "median_speedup": 2.480822235248702,
       "b_faster_on": 100,
       "W": 0.0,
-      "p": 3.896559845095909e-18
+      "p": 3.89655984509591e-18
     }
   ],
+  "rq2_work_tests": [
+    {
+      "pair": "Call graph vs Behaviour-based",
+      "n": 100,
+      "median_a_ms": 12.840229,
+      "median_b_ms": 12.849062499999999,
+      "median_speedup": 0.9803449026611344,
+      "b_faster_on": 28,
+      "W": 1721.0,
+      "p": 0.005702528121870084
+    },
+    {
+      "pair": "Full vs Behaviour-based",
+      "n": 100,
+      "median_a_ms": 73.6804165,
+      "median_b_ms": 12.849062499999999,
+      "median_speedup": 5.706252235838624,
+      "b_faster_on": 100,
+      "W": 0.0,
+      "p": 3.89655984509591e-18
+    },
+    {
+      "pair": "Full vs Call graph",
+      "n": 100,
+      "median_a_ms": 73.6804165,
+      "median_b_ms": 12.840229,
+      "median_speedup": 5.523658507413531,
+      "b_faster_on": 100,
+      "W": 0.0,
+      "p": 3.89655984509591e-18
+    }
+  ],
+  "rq2_time_parts_ms": {
+    "full": {
+      "work": 7363.73683,
+      "static": 1720.235622,
+      "replay": 0.0,
+      "fuzz": 5618.916582
+    },
+    "graph": {
+      "work": 1296.212418,
+      "static": 218.838958,
+      "replay": 0.0,
+      "fuzz": 803.820124
+    },
+    "behaviour": {
+      "work": 1326.360626,
+      "static": 142.879958,
+      "replay": 137.618162,
+      "fuzz": 756.920295
+    }
+  },
   "rq3_rules": [
     {
       "rule": "restructure",
-      "edits": 7,
-      "full_static": 140,
-      "graph_static": 30,
-      "behaviour_static": 30,
-      "full_rerun": 112,
-      "graph_rerun": 26,
-      "behaviour_rerun": 9,
-      "full_ms": 316.7309,
-      "graph_ms": 175.3565,
-      "behaviour_ms": 140.3524
+      "edits": 13,
+      "full_static": 260,
+      "graph_static": 45,
+      "behaviour_static": 13,
+      "full_rerun": 208,
+      "graph_rerun": 39,
+      "behaviour_rerun": 25,
+      "full_ms": 86.649375,
+      "graph_ms": 38.52925,
+      "behaviour_ms": 37.668
     },
     {
       "rule": "same summary",
-      "edits": 68,
-      "full_static": 1360,
-      "graph_static": 147,
-      "behaviour_static": 147,
-      "full_rerun": 1088,
-      "graph_rerun": 140,
-      "behaviour_rerun": 132,
-      "full_ms": 386.7252,
-      "graph_ms": 176.1607,
-      "behaviour_ms": 146.0038
+      "edits": 64,
+      "full_static": 1280,
+      "graph_static": 135,
+      "behaviour_static": 64,
+      "full_rerun": 1024,
+      "graph_rerun": 129,
+      "behaviour_rerun": 126,
+      "full_ms": 86.184625,
+      "graph_ms": 34.350416499999994,
+      "behaviour_ms": 34.296958000000004
     },
     {
       "rule": "change summary",
-      "edits": 25,
-      "full_static": 500,
-      "graph_static": 61,
-      "behaviour_static": 61,
-      "full_rerun": 398,
-      "graph_rerun": 52,
-      "behaviour_rerun": 49,
-      "full_ms": 412.2295,
-      "graph_ms": 169.2051,
-      "behaviour_ms": 136.9607
+      "edits": 23,
+      "full_static": 460,
+      "graph_static": 58,
+      "behaviour_static": 53,
+      "full_rerun": 371,
+      "graph_rerun": 51,
+      "behaviour_rerun": 51,
+      "full_ms": 86.058542,
+      "graph_ms": 33.881375,
+      "behaviour_ms": 33.546708
     }
   ]
 }

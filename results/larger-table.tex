@@ -1,13 +1,13 @@
 \begin{tabular}{lrrrrrr}
 \toprule
-Rule & Edits & \multicolumn{3}{c}{Campaigns run} & \multicolumn{2}{c}{Median ms} \\
+Rule & Edits & \multicolumn{3}{c}{Methods fuzzed} & \multicolumn{2}{c}{Median ms} \\
  & & Full & Call graph & Behaviour & Call graph & Behaviour \\
 \midrule
-restructure & 4 & 640 & 14 & 5 & 750.1 & 654.9 \\
-same summary & 10 & 1600 & 16 & 16 & 939.1 & 869.7 \\
-change summary & 6 & 960 & 12 & 12 & 822.8 & 809.5 \\
+restructure & 13 & 2080 & 39 & 25 & 268.0 & 283.0 \\
+same summary & 64 & 10240 & 129 & 126 & 272.7 & 285.1 \\
+change summary & 23 & 3683 & 51 & 51 & 269.4 & 272.9 \\
 \bottomrule
 \end{tabular}
 
-% Call graph vs Behaviour-based: n=20, medians 862.6 vs 809.5 ms, speed-up 1.02x, W=60, p=0.097
-% Full vs Behaviour-based: n=20, medians 3679.6 vs 809.5 ms, speed-up 4.54x, W=0, p=1.9e-06
+% Call graph vs Behaviour-based: n=100, medians 270.0 vs 278.5 ms, speed-up 0.97x, W=1678, p=0.0036
+% Full vs Behaviour-based: n=100, medians 862.9 vs 278.5 ms, speed-up 3.09x, W=0, p=3.9e-18

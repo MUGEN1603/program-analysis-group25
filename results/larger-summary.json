@@ -1,85 +1,137 @@
 {
-  "edits": 20,
+  "edits": 100,
   "failed": [],
-  "rq1_same_as_full": 20,
+  "rq1_same_as_full": 100,
   "rq2_totals": {
     "full": {
-      "static": 4000,
-      "rerun": 3200,
+      "static": 20000,
+      "rerun": 16003,
       "replays": 0
     },
     "graph": {
-      "static": 46,
-      "rerun": 42,
+      "static": 238,
+      "rerun": 219,
       "replays": 0
     },
     "behaviour": {
-      "static": 46,
-      "rerun": 33,
-      "replays": 488
+      "static": 130,
+      "rerun": 202,
+      "replays": 1174
     }
   },
   "rq2_tests": [
     {
       "pair": "Call graph vs Behaviour-based",
-      "n": 20,
-      "median_a_ms": 862.5976,
-      "median_b_ms": 809.4913,
-      "median_speedup": 1.0209041341488045,
-      "b_faster_on": 14,
-      "W": 60.0,
-      "p": 0.09730720520019531
+      "n": 100,
+      "median_a_ms": 270.0218335,
+      "median_b_ms": 278.544354,
+      "median_speedup": 0.9724199956633092,
+      "b_faster_on": 34,
+      "W": 1678.0,
+      "p": 0.003588225122873316
     },
     {
       "pair": "Full vs Behaviour-based",
-      "n": 20,
-      "median_a_ms": 3679.5922499999997,
-      "median_b_ms": 809.4913,
-      "median_speedup": 4.540912529000927,
-      "b_faster_on": 20,
+      "n": 100,
+      "median_a_ms": 862.9262085,
+      "median_b_ms": 278.544354,
+      "median_speedup": 3.0852596761855025,
+      "b_faster_on": 100,
       "W": 0.0,
-      "p": 1.9073486328125e-06
+      "p": 3.89655984509591e-18
     }
   ],
+  "rq2_work_tests": [
+    {
+      "pair": "Call graph vs Behaviour-based",
+      "n": 100,
+      "median_a_ms": 50.3554585,
+      "median_b_ms": 52.0731665,
+      "median_speedup": 0.962181713666963,
+      "b_faster_on": 28,
+      "W": 1271.0,
+      "p": 1.6203393318660428e-05
+    },
+    {
+      "pair": "Full vs Behaviour-based",
+      "n": 100,
+      "median_a_ms": 732.1134999999999,
+      "median_b_ms": 52.0731665,
+      "median_speedup": 14.066732177144145,
+      "b_faster_on": 100,
+      "W": 0.0,
+      "p": 3.89655984509591e-18
+    },
+    {
+      "pair": "Full vs Call graph",
+      "n": 100,
+      "median_a_ms": 732.1134999999999,
+      "median_b_ms": 50.3554585,
+      "median_speedup": 14.60732355255125,
+      "b_faster_on": 100,
+      "W": 0.0,
+      "p": 3.89655984509591e-18
+    }
+  ],
+  "rq2_time_parts_ms": {
+    "full": {
+      "work": 73660.912289,
+      "static": 17101.02204,
+      "replay": 0.0,
+      "fuzz": 56238.206585
+    },
+    "graph": {
+      "work": 5082.267122,
+      "static": 350.543875,
+      "replay": 0.0,
+      "fuzz": 814.86424
+    },
+    "behaviour": {
+      "work": 5309.414712,
+      "static": 290.276797,
+      "replay": 142.948418,
+      "fuzz": 766.554753
+    }
+  },
   "rq3_rules": [
     {
       "rule": "restructure",
-      "edits": 4,
-      "full_static": 800,
-      "graph_static": 16,
-      "behaviour_static": 16,
-      "full_rerun": 640,
-      "graph_rerun": 14,
-      "behaviour_rerun": 5,
-      "full_ms": 2985.79745,
-      "graph_ms": 750.1252999999999,
-      "behaviour_ms": 654.9158
+      "edits": 13,
+      "full_static": 2600,
+      "graph_static": 45,
+      "behaviour_static": 13,
+      "full_rerun": 2080,
+      "graph_rerun": 39,
+      "behaviour_rerun": 25,
+      "full_ms": 865.679125,
+      "graph_ms": 267.960583,
+      "behaviour_ms": 283.006042
     },
     {
       "rule": "same summary",
-      "edits": 10,
-      "full_static": 2000,
-      "graph_static": 16,
-      "behaviour_static": 16,
-      "full_rerun": 1600,
-      "graph_rerun": 16,
-      "behaviour_rerun": 16,
-      "full_ms": 4101.1242,
-      "graph_ms": 939.07475,
-      "behaviour_ms": 869.6785500000001
+      "edits": 64,
+      "full_static": 12800,
+      "graph_static": 135,
+      "behaviour_static": 64,
+      "full_rerun": 10240,
+      "graph_rerun": 129,
+      "behaviour_rerun": 126,
+      "full_ms": 863.2757085000001,
+      "graph_ms": 272.7474165,
+      "behaviour_ms": 285.08056250000004
     },
     {
       "rule": "change summary",
-      "edits": 6,
-      "full_static": 1200,
-      "graph_static": 14,
-      "behaviour_static": 14,
-      "full_rerun": 960,
-      "graph_rerun": 12,
-      "behaviour_rerun": 12,
-      "full_ms": 3741.4879,
-      "graph_ms": 822.80285,
-      "behaviour_ms": 809.4913
+      "edits": 23,
+      "full_static": 4600,
+      "graph_static": 58,
+      "behaviour_static": 53,
+      "full_rerun": 3683,
+      "graph_rerun": 51,
+      "behaviour_rerun": 51,
+      "full_ms": 860.964583,
+      "graph_ms": 269.398875,
+      "behaviour_ms": 272.858375
     }
   ]
 }
