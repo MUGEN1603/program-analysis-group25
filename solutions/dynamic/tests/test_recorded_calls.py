@@ -25,7 +25,7 @@ def run_helper(revision, method, arguments):
 
 
 def run_caller(revision, x):
-    """Emit the events of the fixture, independently of the replay decision."""
+    """Emit the events of the fixture, whatever the replay decision."""
     calls = []
     if x <= 0:
         path = (0, 1, 2, 3)
@@ -188,7 +188,7 @@ def test_only_jvm_ints_can_be_recorded_as_leaf_values(bad):
         RecordedCall(6, HELPER, (bad,), LeafReturn(5, 5))
 
 
-def test_serialized_handoff_matches_execution_and_replay():
+def test_serialized_record_matches_execution_and_replay():
     saved = run_caller("Rev0", 1)
     decision = check_leaf_edit(saved, "Rev1", HELPER, run_helper)
     example = Path(__file__).parent / "fixtures" / "listing_one_replay.json"

@@ -5,8 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "dynamic"
 version = "0.1.0"
-description = "The start of an interperter"
-readme = "README.md"
+description = "Interpreter and coverage-guided fuzzer that reuses saved campaigns"
 requires-python = ">=3.13"
 dependencies = [
   "jpamb",

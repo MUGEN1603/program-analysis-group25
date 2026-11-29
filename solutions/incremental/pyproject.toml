@@ -5,8 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "incremental"
 version = "0.1.0"
-description = "The start of an abstract interpreter"
-readme = "README.md"
+description = "Abstract interpreter with per-method summaries"
 requires-python = ">=3.13"
 dependencies = [
   "hypothesis>=6.168.2",

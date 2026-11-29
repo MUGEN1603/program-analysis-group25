@@ -1,4 +1,4 @@
-"""Versioned JSON exchange for the independent experiment's local campaign records."""
+"""Versioned JSON form of saved campaign records."""
 
 import hashlib
 import json
