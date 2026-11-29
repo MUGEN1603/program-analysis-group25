@@ -1,6 +1,7 @@
 """Incremental dynamic scheduling. The caller supplies the new eligible logical IDs."""
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
+from time import perf_counter_ns
 
 from campaign import (
     SCHEMA,
@@ -35,6 +36,8 @@ class Update:
     records: dict[str, Campaign]
     decisions: dict[str, Decision]
     evicted: list[str]
+    replay_ns: int = field(default=0, compare=False)
+    fuzz_ns: int = field(default=0, compare=False)
 
 
 def _compatible(record, old, key, config):
@@ -59,9 +62,19 @@ def _carry(record, old, new):
     """Rebind physical IDs on every occurrence, including repeated nested calls."""
     if old.identity == new.identity:
         return record
+    renamed = []
+    for physical, logical in old.logical.items():
+        if logical in new.physical:
+            renamed.append((physical, new.physical[logical]))
+    renamed.sort(key=lambda pair: len(pair[0]), reverse=True)
     trials = []
     for trial in record.trials:
         execution = trial.execution
+        diagnostic = execution.diagnostic
+        if diagnostic is not None:
+            for before, after in renamed:
+                diagnostic = diagnostic.replace(before, after)
+            execution = replace(execution, diagnostic=diagnostic)
         calls = tuple(
             replace(call, method=new.physical[old.logical[call.method]])
             for call in execution.calls
@@ -121,12 +134,6 @@ def _decide(key, mode, record, old, new, config, changed, affected):
     if key in old.unsupported:
         return Decision("rerun", "Previously unsupported dependencies", fallback=True)
     if key not in affected:
-        if old.physical != new.physical and any(
-            t.execution.outcome == "unsupported" for t in record.trials
-        ):
-            return Decision(
-                "rerun", "Refresh unsupported execution diagnostics", fallback=True
-            )
         return Decision("reuse", "Outside old and new caller closure")
     if mode == "graph":
         return Decision("rerun", "In old or new caller closure")
@@ -163,6 +170,7 @@ def update(
     affected = affected_methods(changed, old.graph if old else {}, new.graph)
     records = {}
     decisions = {}
+    replay_ns = fuzz_ns = 0
     for key in sorted(set(eligible) & new.methods.keys()):
         reason = new.unsupported.get(key)
         if reason or not supports_signature(jvm.AbsMethodID.decode(new.physical[key])):
@@ -173,11 +181,15 @@ def update(
         record = saved.get(key)
         decision = _decide(key, mode, record, old, new, config, changed, affected)
         if decision is None:
+            start = perf_counter_ns()
             decision, record = _check_campaign(record, old, new, affected)
+            replay_ns += perf_counter_ns() - start
         elif decision.action == "reuse":
             record = _carry(record, old, new)
         if decision.action == "rerun":
+            start = perf_counter_ns()
             record = runner(new, key, config)
+            fuzz_ns += perf_counter_ns() - start
         records[key] = record
         decisions[key] = replace(decision, complete=record.complete)
     return Update(
@@ -186,4 +198,6 @@ def update(
         records,
         decisions,
         sorted(saved.keys() - records.keys()),
+        replay_ns,
+        fuzz_ns,
     )
